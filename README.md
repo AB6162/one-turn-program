@@ -1,0 +1,63 @@
+# One-Turn Program
+
+New mathematics toward the *one-turn conjecture* (Sheth--Voo, arXiv:2611.12152) for the central
+even derivatives of completed quadratic Dirichlet L-functions, and its application to the binary
+Goldbach problem via Li--Liu (2026).
+
+**Author / credit:** Alejandro Blackburn (2026)
+
+## What is in this repository
+
+| Item | Statement | Status |
+|---|---|---|
+| `OneTurn/Harmonic.lean` | `star_harmonic`: for `y>0` and `E_m = y^m/(2m+1)!`, the sequence satisfies `(2m+4)(2m+3)(2m+2)(2m+1)E_{m+2} - 2(2m+2)(2m+1)E_{m+1} + E_m > 0` | **Lean-verified**, no `sorry`, axioms `[propext, Classical.choice, Quot.sound]` |
+| `OneTurn/AffineCore.lean` | `affine_m0_core`: if `p1>0`, `p3>=0`, `p3<=4 p1^2`, then `12(p1^2-p3/6)u^2-4p1 u+1 >= 0` for all real `u` | **Lean-verified**, same axioms |
+| Theorem H (paper) | For the harmonic zero sequence `gamma_k = c k`, `E_m = (pi/c)^{2m}/(2m+1)!` are the elementary symmetric functions of `1/(c k)^2`, by the Weierstrass product `prod(1+t^2/(c^2k^2)) = sinh(pi t/c)/(pi t/c)`; combined with `star_harmonic` this gives the convexity inequality | Paper identity + Lean core |
+| Theorem A0 (paper) | For affine zeros `gamma_k = c k + b`: `e_1 = psi'(A)/c^2`, `e_2 = (psi'(A)^2 - psi'''(A)/6)/(2c^4)` with `A=1+b/c`, and `psi'''(A) <= 4 psi'(A)^2` for `A>=1`; combined with `affine_m0_core` this proves the `m=0` inequality | Paper identities + Lean core |
+| Numerical evidence | Convexity for real quadratic L-zeros, discriminants up to 5003; monotonicity of `e_2^2/(e_1 e_3)`; D=5003 high-precision moments | Reproducible scripts, **not proofs** |
+| The main conjecture (star) | Convexity for every primitive even quadratic character | **Open** |
+
+Nothing in this repository is claimed beyond what is stated above. The Lean files contain no
+`sorry`, no custom axioms, no `native_decide`. The paper-level identities (Weierstrass product,
+polygamma series) are classical and are not formalized here.
+
+## The mathematical content
+
+Let `chi` be a primitive even quadratic character mod `N` with root number 1, and
+`W(t) = sum_{n>=1} chi(n) e^{-pi t n^2/N}`. Under the Riemann Hypothesis (now a theorem, Alpoge
+2026) all zeros are `1/2 + i gamma`, and the Hadamard product gives
+`Lambda(1/2+it) = Lambda(1/2) prod_{gamma>0}(1 - t^2/gamma^2)`. Consequently the moments
+`M_k = int_0^inf u^{2k} phi(u) du = (1/2) Lambda^{(2k)}(1/2)` satisfy
+`M_k = ((2k)!/2) Lambda(1/2) e_k`, where `e_k` are the elementary symmetric functions of
+`x_k = 1/gamma_k^2`.
+
+The central target is
+```
+(star)   (2m+4)(2m+3)(2m+2)(2m+1) e_{m+2} - 2(2m+2)(2m+1) e_{m+1} + e_m >= 0   for all m,
+```
+equivalently `M_{m+2} - 2M_{m+1} + M_m >= 0` (convexity). Convexity implies the one-turn property,
+and Li--Liu's theorem turns the one-turn property into Goldbach for all sufficiently large even
+integers (together with GRH).
+
+The verified harmonic case is the model in which the zeros are exactly `gamma_k = c k`; the
+verified affine core is the `m = 0` case for `gamma_k = c k + b`. The remaining work is the
+two-sided control of the actual zero sets.
+
+## Build and verification
+
+* Lean: `leanprover/lean4:v4.33.1`
+* Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`
+
+```
+lake exe cache get
+lake build
+```
+
+Verification record (commands and axioms) in [`VERIFICATION.md`](VERIFICATION.md).
+Numerical checks: `python3 scripts/numerics.py` (quick) and `--heavy` for the D=5003 moments.
+
+## License and credits
+
+Apache-2.0 (same as Mathlib). The author of this repository holds the credit for the new results
+(Theorem H, Theorem A0, the reductions and the program). Classical inputs are cited: Alpoge (RH),
+Sheth--Voo (arXiv:2611.12152), Li--Liu (2026), Riemann--von Mangoldt.

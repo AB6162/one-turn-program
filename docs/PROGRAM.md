@@ -1,0 +1,79 @@
+# Research program (status: partial)
+
+> This document describes a research program. Only the items explicitly marked
+> **Lean-verified** in `README.md` are formally proved. Everything else is a paper-level
+> argument, numerical evidence, or an open conjecture, and is labelled as such.
+
+# ONE-TURN PROGRAM (new mathematics, 2026-12-06)
+# Convexity of the central even derivatives of completed quadratic L-functions
+# Target: HasOneTurn (Sheth--Voo Conjecture 1.5) => (Li--Liu) Goldbach.
+
+## 0. Reduction to convexity
+Let chi be a primitive even quadratic character mod N with rootNumber 1, W(t)=sum_{n>=1}chi(n)e^{-pi t n^2/N},
+W(1/t)=sqrt(t)W(t), phi(u)=2e^{u/2}W(e^{2u}) (even), M_k = int_0^inf u^{2k}phi(u)du = (1/2)Lambda^{(2k)}(1/2)
+where Lambda(s)=(N/pi)^{s/2}Gamma(s/2)L(s,chi) is the completed L-function.
+If M_{m+2}-2M_{m+1}+M_m >= 0 for all m (convexity), then the sequence has at most one turn; eventual
+increase is unconditional. So convexity suffices for HasOneTurn.
+
+## 1. The algebraic target (star)
+Under RH (now a theorem, Alpoge 2026) all zeros are 1/2+i gamma, gamma real. Hadamard gives
+  Lambda(1/2+it) = Lambda(1/2) prod_{gamma>0}(1-t^2/gamma^2),
+hence with x_k=1/gamma_k^2 and e_k=e_k(x):
+  M_k = ((2k)!/2) Lambda(1/2) e_k.
+Then convexity is EXACTLY, for all m>=0,
+  (2m+4)(2m+3)(2m+2)(2m+1) e_{m+2} - 2(2m+2)(2m+1) e_{m+1} + e_m >= 0.     (star)
+Notice the FOUR factorial factors. Equivalent operator form: with P(t)=prod_k(1+x_k t^2),
+  (star)_m = [t^{2m}] (D^2-1)^2 P(t),  D=d/dt,
+so (star) <=> (D^2-1)^2 P has nonnegative coefficients.
+
+## 2. Theorem H (proved): exact harmonic zeros
+If gamma_k = c k (c>0), then (star) holds for every m, with a uniform margin.
+Proof: prod_{k>=1}(1+t^2/(c^2k^2)) = sinh(pi t/c)/(pi t/c) = sum (pi t/c)^{2m}/(2m+1)!,
+so e_m=(pi/c)^{2m}/(2m+1)!, and using (2m+3)!=(2m+1)!(2m+2)(2m+3),
+(2m+5)!=(2m+1)!(2m+2)(2m+3)(2m+4)(2m+5), one gets
+  (star)_m = e_m * [ (2m+1)( y^2/(2m+5) - 2y/(2m+3) ) + 1 ],   y=(pi/c)^2.
+The bracket times (2m+5)(2m+3)>0 is (2m+1)(2m+3)y^2-2(2m+1)(2m+5)y+(2m+5)(2m+3), with
+discriminant -16(2m+1)(2m+5)<0 and positive leading coefficient. Hence (star)_m>0. QED
+
+## 3. Theorem A0 (proved): affine zeros, m=0
+If gamma_k = c k + b (c>0, b>=0), then 24e_2-4e_1+1>0 (=(star)_0).
+Proof: A=1+b/c; e_1=psi'(A)/c^2, e_2=(psi'(A)^2-psi'''(A)/6)/(2c^4);
+24e_2-4e_1+1 = 12(psi'^2-psi'''/6)u^2-4psi'u+1, u=1/c^2; leading coeff 12psi'^2-2psi'''>0 and
+discriminant 8(psi'''-4psi'^2)<=0 because psi'''=6 sum(A+n)^{-4} <= 6psi'/A^2 and
+psi' >= A^{-2}+1/(A+1) >= 3/(2A^2) for A>=1. QED
+
+## 4. m=1 affine (reduced to a monotone ratio)
+(star)_1 = u[60u^2(p1^3-3p1p2+2p3)-12u(p1^2-p2)+p1], p_j=psi^{(2j-1)}(A)/(2j-1)!.
+Discriminant<=0 <=> 2e_2^2 <= 5e_1e_3 <=> R(A):=e_2^2/(e_1e_3) <= 5/2.
+Exact value R(1)=21/10 (e_1=pi^2/6, e_2=pi^4/120, e_3=pi^6/5040). Numerically R(A) decreases
+monotonically to 3/2 as A->inf. So the m=1 affine case follows from monotonicity of R.
+
+## 5. Mixed vertex (first zero dense, tail harmonic)
+x_1=a in [0,1], x_k=1/(ck)^2 (k>=2), c<=2:
+P(t)=(1+at^2)/(1+t^2/c^2)*sinh(pi t/c)/(pi t/c); with y=pi/c, gamma=1/c^2, s_m=y^{2m}/(2m+1)!,
+b_m=s_m-gamma b_{m-1} (b_0=1), we have e_m=b_m+a b_{m-1}; hence (star)_m=F_m+aG_m is LINEAR in a.
+Suffices: F_m>=0 and F_m+G_m>=0 for y^2>=pi^2/4. Verified with exact polynomials for m=0..12;
+shifted coefficients in w=y^2-pi^2/4 are all positive for m>=1 (F_0 has one negative coefficient but
+is still positive on the interval).
+
+## 6. Structural facts
+- Concave sequences (gamma_k/k non-increasing) satisfy (star) numerically: k/(1+a log k),
+  k/log(k+b), k^p (p<1), ck+d(1-e^{-k/tau}) (this last one models L-zeros: they sit above the
+  asymptotic line and approach it). These are the natural shapes for L-zeros.
+- Concavity alone is NOT sufficient: dangerous configurations with gamma_1 << gamma_2 fail, e.g.
+  gamma_1=0.1, rest 2k gives -12.5; gamma_1=1, rest 100+k gives -2.8. So the correct hypothesis
+  must control the first zeros, consistent with the m=0 analysis (first zero is dangerous).
+- Log-convexity (H_k=M_kM_{k+2}-M_{k+1}^2 >=0) is NOT universal: H_0<0 for D=293,1397,1493,1877,
+  1997 and H_0,H_1<0 for D=5003. So the "ratios increasing" route is dead. Convexity (star) survives.
+- No counterexample to one-turn: D=5003 high-precision moments are M_0=3.810, M_1=56.107,
+  M_2=780.663, M_3=10690.32, M_4=149838 (all differences positive).
+
+## 7. Remaining targets
+(T1) Prove (star) for the actual zero sets: via concavity + first-zero control (mixed vertex +
+     induction on initial-segment perturbations), or via a direct analytic argument.
+(T2) Prove the required zero structure for L(s,chi) (Riemann-von Mangoldt explicit: density
+     pi/log N, increasing with height, control of gamma_1, gamma_2).
+(H3) Odd characters: same architecture with weight t^{-1/4} and n chi(n).
+(Assembly) (star) => convexity => HasOneTurn => (Li--Liu, published 2026) Goldbach.
+(Formalization) The LTS checker pins Mathlib 0df444a3 (2026-08-21), before the RH proof; a Lean
+submission would need the platform to update Mathlib or an RH-free proof of (star).
