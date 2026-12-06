@@ -106,3 +106,17 @@ regime in which the harmonic comparison is favourable.
 Status: OPEN. This is now the primary mathematical target of the program, because (M) is a
 first-order (monotonicity) statement rather than a second-order convexity statement, and because
 the finite range is genuinely finite.
+
+### Refined structural hypothesis (2026-12-06)
+
+The model experiments indicate that (M) is a statement about *concave and dense* zero sets:
+
+* concave shapes (gamma_k/k non-increasing): k^p (p<1), k/(1+a log k), c(k + a k/(k+a)), and
+  ck + d(1-e^{-k/tau}) with moderate d/tau, all satisfy (M);
+* sparse/concentrated shapes (a single very large first zero, or a large offset d with small tau)
+  fail (M) at k=0, but they have S = sum 1/gamma^2 small, whereas for N > 97,
+  S ~ (log N)^2/24 and M_1/M_0 = 2S > 1.
+
+So the refined hypothesis is: for N > 97, the zero set is concave (gamma_k/k non-increasing) and
+dense (S >= 1/2). Proving (M) under this hypothesis, plus a finite check for the characters of
+conductor at most 97, would give the one-turn property.
