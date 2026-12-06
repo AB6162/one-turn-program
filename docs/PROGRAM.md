@@ -120,3 +120,28 @@ The model experiments indicate that (M) is a statement about *concave and dense*
 So the refined hypothesis is: for N > 97, the zero set is concave (gamma_k/k non-increasing) and
 dense (S >= 1/2). Proving (M) under this hypothesis, plus a finite check for the characters of
 conductor at most 97, would give the one-turn property.
+
+### Sharp thresholds and the refined conjecture M'' (2026-12-06)
+
+In the affine family `gamma_k = k + A - 1`, the monotonicity inequality fails only at `k = 0`,
+exactly when `2S < 1` with `S = psi'(A)`. The thresholds `S_k = psi'(A_k)` (smallest `S` above
+which the inequality at index `k` holds) are
+
+  k :    0      1       2       3       4       5
+  S_k:  0.5000 0.1770  0.1075  0.0771  0.0601  0.0493
+
+(decreasing roughly like `1/(4k)`). Hence `S >= 1/2` covers every `k` in this family.
+
+Sweeps over concave shapes (`k^p`, `k/(1+a log k)`, `k + b sqrt(k)`, `k + d(1-e^{-k/tau})`, and
+random sequences with non-increasing gaps), rescaled to `S` in `[0.5, 3]`, produced no failure of
+the monotonicity inequality; every observed failure has `S < 0.5`. Slow variation alone is not
+enough (a non-concave random sequence with `S = 1.08` fails at `k = 12`); the concavity of the zero
+sequence is essential.
+
+In the model shapes the minimum of `R_k = (2k+2)(2k+1) e_{k+1}/e_k` is attained at `k = 0`, where
+`R_0 = 2S`, so `R_k >= 2S` for all `k`. For actual L-zeros with large `Q/S^2` this stronger bound
+can fail (e.g. `Q/S^2 = 0.79` for D=293), but `R_k >= 1` still holds with a large margin.
+
+**Conjecture M'' (primary target).** If the zero sequence is concave (`gamma_k/k` non-increasing)
+and `S = sum 1/gamma_k^2 >= 1/2`, then `(M)` holds. For L-zeros with conductor `N > 97` one has
+`c = pi/log N <= 0.69` and `S ~ (log N)^2/24 >> 1/2`, so the hypothesis is expected to hold.
