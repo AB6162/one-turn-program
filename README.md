@@ -16,6 +16,7 @@ Goldbach problem via Li--Liu (2026).
 | Theorem A0 (paper) | For affine zeros `gamma_k = c k + b`: `e_1 = psi'(A)/c^2`, `e_2 = (psi'(A)^2 - psi'''(A)/6)/(2c^4)` with `A=1+b/c`, and `psi'''(A) <= 4 psi'(A)^2` for `A>=1`; combined with `affine_m0_core` this proves the `m=0` inequality | Paper identities + Lean core |
 | Numerical evidence | Convexity for real quadratic L-zeros, discriminants up to 5003; monotonicity of `e_2^2/(e_1 e_3)`; D=5003 high-precision moments | Reproducible scripts, **not proofs** |
 | The main conjecture (star) | Convexity for every primitive even quadratic character | **Open** |
+| Weaker target (M) | `M_{k+1} >= M_k` for all k, for conductor > 97 (then finitely many small conductors) | **Open** (see `docs/PROGRAM.md` §8) |
 
 Nothing in this repository is claimed beyond what is stated above. The Lean files contain no
 `sorry`, no custom axioms, no `native_decide`. The paper-level identities (Weierstrass product,

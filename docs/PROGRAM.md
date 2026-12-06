@@ -77,3 +77,32 @@ is still positive on the interval).
 (Assembly) (star) => convexity => HasOneTurn => (Li--Liu, published 2026) Goldbach.
 (Formalization) The LTS checker pins Mathlib 0df444a3 (2026-08-21), before the RH proof; a Lean
 submission would need the platform to update Mathlib or an RH-free proof of (star).
+
+## 8. Weaker target (2026-12-06): monotonicity for large conductor
+
+Sheth--Voo (arXiv:2611.12152) state in their numerical section: they verified the conjecture for
+the first ten derivatives for all quadratic characters of conductor up to 10,000, and "did not
+find any example [of a turning point] once the conductor exceeds 97". Since eventual increase is
+unconditional, this means that for conductor > 97 the moment sequence is expected to be
+monotonically increasing, i.e.
+
+  (M)  M_{k+1} >= M_k for all k >= 0, equivalently  (2k+2)(2k+1) e_{k+1} >= e_k,
+
+with e_k the elementary symmetric functions of 1/gamma_k^2. This is strictly weaker than the
+convexity inequality (star) and it suffices for the one-turn property (a monotone sequence has no
+turn). The remaining small conductors (N <= 97) form a finite set in which at most one turn is
+expected; this is a finite check.
+
+Evidence collected here: for all fundamental discriminants D <= 100 the sign pattern of
+M_{k+1}-M_k (k=0..4) has the form (-...-)(+...+), i.e. at most one turn; for D >= 53 the pattern is
++++++ (already increasing from k=0); for the tested D > 97 (152, 197, 293, 397, 1397, 1493, 1877,
+1997, 2029, 2503, 3001, 4001, 5003) the sequence increases (in the cases where all differences were
+computed) and no +->- transition was observed.
+
+In the harmonic model gamma_k = c k, (M) reads (pi/c)^2 (2k+1)/(2k+3) >= 1, which holds for all k
+as soon as c < pi/sqrt(3) ~ 1.81; for L-zeros c = pi/log N, so c <= 0.69 for N > 97. This is the
+regime in which the harmonic comparison is favourable.
+
+Status: OPEN. This is now the primary mathematical target of the program, because (M) is a
+first-order (monotonicity) statement rather than a second-order convexity statement, and because
+the finite range is genuinely finite.
