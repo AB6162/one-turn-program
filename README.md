@@ -53,6 +53,8 @@ lake exe cache get
 lake build
 ```
 
+or simply `./check.sh`.
+
 Verification record (commands and axioms) in [`VERIFICATION.md`](VERIFICATION.md).
 Numerical checks: `python3 scripts/numerics.py` (quick) and `--heavy` for the D=5003 moments.
 
