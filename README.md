@@ -4,7 +4,7 @@ New mathematics toward the *one-turn conjecture* (Sheth--Voo, arXiv:2611.12152) 
 even derivatives of completed quadratic Dirichlet L-functions, and its application to the binary
 Goldbach problem via Li--Liu (2026).
 
-**Author / credit:** Alejandro Blackburn (2026)
+**Author / credit:** Alejandro Blackburn (@AB6162), 2026
 
 ## What is in this repository
 
