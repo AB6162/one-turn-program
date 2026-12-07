@@ -13,6 +13,7 @@ lake env lean -j 1 -o OneTurn/AffineCore.olean OneTurn/AffineCore.lean
 lake env lean -j 1 -o OneTurn/Convexity.olean OneTurn/Convexity.lean
 lake env lean -j 1 -o OneTurn/DenseLimit.olean OneTurn/DenseLimit.lean
 lake env lean -j 1 -o OneTurn/AffineKernel.olean OneTurn/AffineKernel.lean
+lake env lean -j 1 -o OneTurn/HarmonicCushion.olean OneTurn/HarmonicCushion.lean
 ```
 
 Both exit with code `0`. The axiom audit was run with
@@ -27,6 +28,8 @@ Both exit with code `0`. The axiom audit was run with
 #print axioms OneTurn.star_continuum
 #print axioms OneTurn.moment_second_difference_nonneg
 #print axioms OneTurn.star_affine_kernel
+#print axioms OneTurn.hF_nonneg
+#print axioms OneTurn.middle_quad_nonneg
 ```
 
 ## Output (verbatim)
@@ -41,6 +44,8 @@ Both exit with code `0`. The axiom audit was run with
 'OneTurn.star_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.moment_second_difference_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.star_affine_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.hF_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.middle_quad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Statements (verbatim from Lean)
@@ -74,7 +79,13 @@ OneTurn.quadratic_core_cont : forall (m : Nat) (S : Real),
 OneTurn.star_affine_kernel : forall (k m : Nat),
   0 <= ∫ (u : Real) in -Real.pi..Real.pi,
     (u^2 - 1)^2 * u^(2*m) * (1 + Real.cos u)^k
+
+OneTurn.hF_nonneg : forall (y : Real), 1 <= y -> forall (m s : Nat), s <= m + 1 ->
+  0 <= OneTurn.hF y m s
 ```
+
+where `OneTurn.hF y m s = starA m * E y (s+1) - starB m * E y s + E y (s-1)`
+(with the `s=0` term interpreted as `0`).
 
 ## Scope
 

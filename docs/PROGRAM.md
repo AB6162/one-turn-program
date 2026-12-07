@@ -546,3 +546,127 @@ viable proof path at present; the uniform statement "affine `(star)` for all `A>
 range where the F-family is positive; it does not extend the affine `(star)` to sparse `(A,c)`.
 This is consistent with the explicit failures at `(A,c) = (0.341,3)`, `(0.131,4.032)`,
 `(0.096,5.486)` recorded above.
+
+## 18. The harmonic cushion, explicit zero counting, and Chowla (2026-12-07)
+
+This section records a new proof architecture for the one-turn conjecture in the range
+`conductor > 97`, and a structural consequence which changes the status of the conjecture.
+
+### 18.1 The harmonic cushion (Lean-verified)
+
+Let `y >= 1`, `E_s = y^s/(2s+1)!`, and for `0 <= s <= m+1` put
+
+    F_{s,m} = A_m E_{s+1} - B_m E_s + E_{s-1},     E_{-1}=0,
+
+with `A_m=(2m+4)(2m+3)(2m+2)(2m+1)`, `B_m=2(2m+2)(2m+1)`.  Then `F_{s,m} >= 0`.
+
+The case `s=m+1` is exactly the `(star)` inequality for the harmonic model, already
+proved (`star_harmonic`).  For `1 <= s <= m` the expression, after multiplying by the
+positive factor `(2s+3)!`, becomes `y^{s-1} Q(y)` with
+
+    Q(y) = A_m y^2 - B_m (2s+2)(2s+3) y + (2s)(2s+1)(2s+2)(2s+3).
+
+Writing `u=2s+2`, `w=2m+2` (so `u <= w`), one has the exact decomposition
+
+    Q(y) = A_m (y-1)^2 + (2A_m - B_m u(u+1)) (y-1) + Q(1),
+
+and both `2A_m - B_m u(u+1) >= 0` (because `u <= w < w+2`) and
+
+    Q(1) = (w-u)(w-u+1) ((u+w)^2 - (u-w) - 2) >= 0.
+
+Hence `Q(y) >= 0` for `y >= 1`, and `F_{s,m} >= 0`.  The case `s=0` is
+`A_m y/6 - B_m >= 0`, again for `y >= 1`.
+
+This is formalized in `OneTurn/HarmonicCushion.lean`
+(`OneTurn.hF_nonneg`, axioms `[propext, Classical.choice, Quot.sound]`).
+
+### 18.2 Monotone extension
+
+For a positive summable sequence `x=(x_k)`, let `e_s(x)` be its elementary symmetric
+functions and `F_{s,m}(x)=A_m e_{s+1}(x)-B_m e_s(x)+e_{s-1}(x)`.  If `x=(a,y)` with
+`a>=0`, then `e_s(x)=e_s(y)+a e_{s-1}(y)`, hence
+
+    F_{s,m}(x) = F_{s,m}(y) + a F_{s-1,m}(y),     F_{-1,m}(y)=A_m.
+
+Therefore, if a base sequence `z` satisfies `F_{s,m}(z)>=0` for all `0<=s<=m+1`, then
+every sequence `x` with `x_k >= z_k` for all `k` also satisfies `F_{s,m}(x)>=0` for all
+`0<=s<=m+1` (add the nonnegative differences one coordinate at a time; the finite
+truncations converge, and `F` is continuous in the summable coordinates).
+
+In particular, if `x_k >= 1/(pi^2 k^2)` for all `k`, then with the harmonic base
+`z_k=1/(pi^2 k^2)` (`y=1`) we obtain `F_{m+1,m}(x)>=0`, i.e. the `(star)` inequality
+
+    A_m e_{m+2}(x) - B_m e_{m+1}(x) + e_m(x) >= 0     for every m.
+
+### 18.3 The explicit zero bound `gamma_k <= pi k`
+
+Let `chi` be a primitive quadratic character of conductor `q>97`, and let
+`gamma_1<gamma_2<...` be the positive ordinates of its nontrivial zeros (under RH).
+We claim `gamma_k <= pi k` for every `k>=1`.
+
+* For `k>=2`, use Bennett--Martin--O'Bryant--Rechnitzer, *Counting zeros of Dirichlet
+  L-functions*, Math. Comp. 90 (2021), Theorem 1.1.  For `T=pi k`, `q>=97`, their lower
+  bound is
+
+      N(T,chi) >= (T/pi) log(qT/(2 pi e)) - 1/4
+                    - (0.22737 ell + 2 log(1+ell) - 0.5),
+      ell = log(q(T+2)/(2 pi)).
+
+  At `q=97` and `k=2` this is `2.763... > 2`; it increases with `q` and with `k`.
+  Since `N(T,chi)` is an even integer for a real character (zeros are symmetric
+  `+/- gamma`, and a central zero has even multiplicity), `N(pi k) >= 2k`, hence
+  `gamma_k <= pi k`.
+* For `k=1`, the same bound is positive for `q>=1323`, hence `N(pi)>=2` and
+  `gamma_1<=pi`.  For `97<q<1323` there are 498 fundamental discriminants; the
+  theta-kernel zero computation in `scripts/zero_bound.py --quick` gives
+  `max gamma_1 = 2.208...` at `D=145`, with no failure.
+
+Thus `1/gamma_k^2 >= 1/(pi^2 k^2)` for all `k`.  By 18.2, the actual elementary
+symmetric sequence satisfies `(star)` for every `m`.
+
+### 18.4 Main conditional theorem
+
+Assume RH (a theorem, Alpoge 2026) and let `chi` be a primitive quadratic character of
+conductor `q>97` with `Lambda(1/2,chi)>0` (in particular `L(1/2,chi) != 0`).  Then the
+central even derivatives `M_m = Lambda^{(2m)}(1/2)` satisfy
+
+    M_{m+2} - 2 M_{m+1} + M_m = Lambda(1/2) (2m)! ((star)_m) >= 0,
+
+so the moment sequence is discretely convex.  Since it is eventually strictly
+increasing (Sheth--Voo, unconditional), `HasOneTurn` follows.  This proves Conjecture
+1.5 for all primitive quadratic characters of conductor `>97`, modulo the finite check
+`97<q<1323` and the sign/positivity of the central value.  (The finite range `q<=97` is
+the finite check of the LTS reduction PR 218309.)
+
+### 18.5 The equivalence with Chowla's conjecture
+
+The converse is a new structural observation.  Suppose `Lambda(1/2,chi)=0`.  Under RH,
+the zero at `s=1/2` has even order `2r` (`r>=1`), and the Hadamard product gives
+
+    Lambda(1/2+it) = C t^{2r} prod_{gamma>0} (1 - t^2/gamma^2),    C != 0.
+
+Hence `M_m=0` for `m<r`, while for `m=r+k`,
+
+    M_{r+k} = C (2r+2k)! (-1)^k e_k,
+
+with `e_k>0`.  Thus the moment sequence is eventually alternating in sign, so it has
+infinitely many turns and `HasOneTurn` fails.  Therefore, under RH,
+
+> **One-turn for all primitive quadratic characters of conductor `q>97`
+> is equivalent to `L(1/2,chi) != 0` for all such characters.**
+
+The latter is Chowla's conjecture for quadratic Dirichlet characters (with the
+additional sign requirement for `HasOneTurn`, which is satisfied in all computed cases
+and is expected/known in the even case by Waldspurger positivity).
+
+**Consequence.**  The Sheth--Voo one-turn conjecture is not a purely analytic positivity
+statement: it implies the nonvanishing of the central values of quadratic Dirichlet
+L-functions.  An unconditional proof would therefore solve a well-known open problem
+(Chowla for quadratic characters).  Conversely, the harmonic cushion plus the explicit
+zero bound reduces the one-turn conjecture, in the range `q>97`, exactly to that
+nonvanishing.  This is the precise sense in which the conjecture is currently out of
+reach: the remaining gap is not a technical zero estimate, but a central nonvanishing
+theorem.
+
+The finite checks are reproducible with `scripts/zero_bound.py`; the algebraic core is
+`OneTurn/HarmonicCushion.lean`.
