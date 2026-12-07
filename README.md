@@ -66,7 +66,8 @@ nonvanishing `L(1/2,chi) != 0`, the one-turn conjecture holds for `q>97`.
 Conversely, if `L(1/2,chi)=0`, the central zero has even order `2r` and the moment sequence is
 eventually alternating in sign, so it has infinitely many turns.  Therefore, for `q>97`,
 the one-turn conjecture is *equivalent* to Chowla's nonvanishing conjecture for quadratic
-Dirichlet characters.  This is the precise remaining obstruction; see `docs/PROGRAM.md` §18.
+Dirichlet characters.  This is the precise remaining obstruction; see `docs/PROGRAM.md` §18
+and the short proof in [`docs/CHOWLA_OBSTRUCTION.md`](docs/CHOWLA_OBSTRUCTION.md).
 
 ## Build and verification
 
