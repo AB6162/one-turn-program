@@ -401,10 +401,13 @@ kernel and `(star)` follows.  QED.
   case `A = 1` (Theorem H) and the numerical checks for `A > 1`.  This removes the numerical gap
   in the affine base of the box/comparison program.
 * **Mixed vertex.**  Adding a zero at `z^2 = -1/a` multiplies `G` by `1 + a z^2`, which applies
-  the operator `1 - a d^2/du^2` to the kernel.  For `A = 2` (first zero plus harmonic tail) the
-  kernel is `(1 + cos u)/(2 pi)`, and `(1 - a d^2/du^2)(1 + cos u) = 1 + (1+a) cos u`, which is
-  nonnegative on `[-pi,pi]` exactly when `a <= 1`.  This is the exact threshold observed
-  numerically; for `a > 1` (e.g. `a = 5`, `c = 2`) `(star)` can fail.
+  the operator `phi -> phi + a phi''` to the kernel.  For `A = 2` (first zero plus harmonic tail)
+  the kernel is `phi(u) = (c/(2 pi))(1 + cos(cu))` on `|u| < pi/c`, so
+  `phi + a phi'' = (c/(2 pi))[1 + (1 - a c^2) cos(cu)]`, which is nonnegative on the support
+  exactly when `a c^2 <= 2`, i.e. `a <= 2/c^2`.  This is a *proved* mixed-vertex range
+  (`a <= 2/c^2`); the numerical range is larger (`a in [0,1]` passes for `c <= 2`, and `c=2,
+  a=3.6` passes) because `(star)` is weaker than kernel positivity.  For `a` large enough
+  (e.g. `c=2`, `a=5`) `(star)` does fail.
 * The affine kernel is nonnegative, but the actual theta weight is signed (`theta(1) < 0` for many
   characters, e.g. `D = 293`), so the general conjecture is not a special case.  The affine
   theorem supplies the base models for the tail comparison, not the full proof.
