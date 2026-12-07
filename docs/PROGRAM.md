@@ -363,3 +363,52 @@ range; the method treats the density as a *small signed perturbation* of an all-
 with an error bound independent of the order.  This is conceptually close to the dense-tail
 perturbation we need, but no implication for `(star)` is established here: the objects (`Xi` versus
 its reciprocal) and the inequalities are different.  It is recorded as a lead, not as a result.
+
+## 15. The affine kernel theorem (proved, 2026-12-07)
+
+**Theorem.**  Let `A > 1/2`, `c > 0`, and let `e_m` be the elementary symmetric functions of
+`x_n = 1/(c^2 (A+n)^2)`, `n >= 0` (so the zero ordinates are `gamma_n = c (A+n)`).  Then `(star)`
+holds for every `m`.  More precisely, with
+
+    G_{A,c}(z) = Gamma(A)^2 / (Gamma(A + i z / c) Gamma(A - i z / c))
+               = prod_{n >= 0} (1 + z^2 / (c^2 (A+n)^2))
+
+and `I_A = int_{-pi}^{pi} (1 + cos u)^{A-1} du`,
+
+    G_{A,c}(z) = (1/I_A) int_{-pi}^{pi} e^{z u / c} (1 + cos u)^{A-1} du,
+
+    (2m)! e_m = (1/I_A) int_{-pi}^{pi} (u/c)^{2m} (1 + cos u)^{A-1} du,
+
+and therefore
+
+    A_m e_{m+2} - B_m e_{m+1} + e_m
+      = (1/I_A) int_{-pi}^{pi} ((u/c)^2 - 1)^2 (u/c)^{2m} (1 + cos u)^{A-1} du  >= 0.
+
+**Proof.**  Cauchy's beta integral, for `Re x, Re y > 0`, `Re(x+y) > 1`,
+
+    int_R dt / ((1+it)^x (1-it)^y) = 2^{2-x-y} pi Gamma(x+y-1) / (Gamma(x) Gamma(y)).
+
+Take `x = A + i z / c`, `y = A - i z / c` and substitute `t = tan(u/2)`, `u in (-pi, pi)`.
+Then `1 + t^2 = 2/(1 + cos u)` and `dt = (1+t^2) du / 2`, so the left side becomes
+`2^{-A} int e^{zu/c} (1+cos u)^{A-1} du`.  Comparing with the right side and using Legendre's
+duplication formula `Gamma(A) Gamma(A-1/2) = 2^{2-2A} sqrt(pi) Gamma(2A-1)` gives the identity.
+Since `(1+cos u)^{A-1} >= 0` on `[-pi,pi]` for `A >= 1`, the moments are those of a nonnegative
+kernel and `(star)` follows.  QED.
+
+**Consequences.**
+
+* The affine model is now proved for every `A > 1/2` and every `c > 0`, not only the harmonic
+  case `A = 1` (Theorem H) and the numerical checks for `A > 1`.  This removes the numerical gap
+  in the affine base of the box/comparison program.
+* **Mixed vertex.**  Adding a zero at `z^2 = -1/a` multiplies `G` by `1 + a z^2`, which applies
+  the operator `1 - a d^2/du^2` to the kernel.  For `A = 2` (first zero plus harmonic tail) the
+  kernel is `(1 + cos u)/(2 pi)`, and `(1 - a d^2/du^2)(1 + cos u) = 1 + (1+a) cos u`, which is
+  nonnegative on `[-pi,pi]` exactly when `a <= 1`.  This is the exact threshold observed
+  numerically; for `a > 1` (e.g. `a = 5`, `c = 2`) `(star)` can fail.
+* The affine kernel is nonnegative, but the actual theta weight is signed (`theta(1) < 0` for many
+  characters, e.g. `D = 293`), so the general conjecture is not a special case.  The affine
+  theorem supplies the base models for the tail comparison, not the full proof.
+
+**Verification.**  `scripts/affine_kernel.py 6` checks the generating identity and the moment
+identity to relative error below `1e-38` for `A = 1, 1.5, 2, 2.5, 3, 3.7, 5`, `z = 0.3, 1, 2` and
+`m <= 6` (50-digit arithmetic; mpmath).
