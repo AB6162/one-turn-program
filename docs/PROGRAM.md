@@ -415,3 +415,14 @@ kernel and `(star)` follows.  QED.
 **Verification.**  `scripts/affine_kernel.py 6` checks the generating identity and the moment
 identity to relative error below `1e-38` for `A = 1, 1.5, 2, 2.5, 3, 3.7, 5`, `z = 0.3, 1, 2` and
 `m <= 6` (50-digit arithmetic; mpmath).
+
+**Lean verification of the analytic core.**  `OneTurn/AffineKernel.lean` verifies, with only the
+standard axioms, that the moments of a nonnegative weight are convex
+(`moment_second_difference_nonneg`) and, in particular, that
+
+    star_affine_kernel : 0 <= int_{-pi}^{pi} (u^2-1)^2 u^{2m} (1 + cos u)^k du   for all k, m,
+
+which is the analytic positivity at the heart of the affine kernel theorem for `A = k+1`.  The
+generating-function identity itself (Cauchy's beta integral, relating these moments to the
+elementary symmetric functions of `1/(c^2(A+n)^2)`) is paper-level and checked numerically in
+`scripts/affine_kernel.py`.
