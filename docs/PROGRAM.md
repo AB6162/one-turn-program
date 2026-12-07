@@ -298,3 +298,20 @@ monotonicity target `(M)`; the latter does fail for large `A`.
 coefficients are `(-1)^m (star)_m`, is *not* real-rooted even for the harmonic model (numerical
 root test on the truncated series); so `(star)` is strictly weaker than the Pólya-frequency /
 Jensen hyperbolicity of `h`.  The route through real-rootedness of `h` is therefore closed.
+
+**Profile sensitivity (60-digit checks).**  The algebraic statement "`(star)` holds for every
+positive sequence with `max x_k <= 1/4` and `sum x_k >= 1/6`" is *false*.  For the normalized
+power profile `x_k ∝ (k+1)^{-p}`:
+`p = 2.0, 2.1` pass at `T = 0.2, 0.3, 0.5`; `p = 2.2, T = 0.3` fails for `m = 5..8`;
+`p = 3, T = 0.5` fails for `m = 0,1` (mpmath, 60 digits).  The actual L-profile
+`x_k ≈ (log(Dk/2pi))^2/(pi^2 k^2)` has `p ≈ 2` with a slowly varying numerator, in the safe class,
+but the smooth density model does not reproduce the low-lying zeros: for `D = 293` the model gives
+`S = 3.39`, `M_1 = 6.78`, while the actual values are `S = 4.06`, `M_1 = 21.4` (the first zero
+0.527 is much smaller than the model's 0.818).  Hence a proof must combine (i) the exact treatment
+of the first few zeros via the splitting identity, and (ii) a density/profile estimate for the
+tail.  This is the precise remaining analytic content.
+
+**Equivalence of the two formulations.**  Under RH the moments are `M_m = (2m)! e_m` (up to the
+positive constant `Lambda(1/2)`), so `(star)` is exactly `M_{m+2} - 2 M_{m+1} + M_m >= 0`; this is
+the discrete convexity verified numerically for every fundamental discriminant with `|D| <= 500`
+and `m <= 8` (`scripts/convexity_audit.py`).
