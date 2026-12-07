@@ -488,3 +488,35 @@ Consequently the matching strategy is **not dead**, but it now requires:
 continuation, or a splitting induction using the F-family); and
 (ii) proving the existence of the moment matching with `A_i in (0, 1/2]` for every `J`.
 Both are open; the numerical evidence is recorded, not claimed as proof.
+
+## 17. Extending the affine theorem below `A = 1/2`: the F-family induction (2026-12-07)
+
+**Exact recurrence.**  For the affine sequence `x_n = 1/(c^2 (A+n)^2)` one has
+`G_A(z) = G_{A+1}(z) (1 + z^2/(c^2 A^2))`, hence, with `x = 1/(c^2 A^2)`,
+
+    e_m(A) = e_m(A+1) + x e_{m-1}(A+1).
+
+Substituting into `(star)` gives the exact identity
+
+    (star)_m(A) = (star)_m(A+1) + x * F_{m,m}(A+1),
+
+where `F_{s,m} = A_m e_{s+1} - B_m e_s + e_{s-1}` is the F-family of §14 (and `F_{m,m}` is the
+derivative of `(star)_m` with respect to adding the zero `gamma = cA`).
+
+**Conditional extension.**  If the F-family satisfies `F_{m,m}(A) >= 0` for every `A > 1/2` and
+every `m`, then `(star)_m(A) >= 0` for every `A > 0`: choose `A_0 = A + N > 1/2`, use the proven
+affine theorem at `A_0`, and iterate the recurrence downward:
+
+    (star)_m(A) = (star)_m(A+N) + sum_{j=0}^{N-1} (1/(c^2 (A+j)^2)) F_{m,m}(A+j+1)  >= 0.
+
+**Numerical status of the F-family.**  For `c = 1`, `m <= 10` and
+`A in {0.51, 0.55, 0.60, 0.70, 0.80, 0.90, 1.00}`, all `F_{s,m}` with `0 <= s <= m` are positive,
+with relative margins around `3.3e2`.  So the induction hypothesis is numerically very safe; the
+open point is its proof.  Note that `F_{m,m}(A)` is the second difference of the shifted moment
+sequence `e_{k-1}`, whose generating function is `z^2 G_A(z)` and whose kernel is the second
+derivative of the positive affine kernel; that kernel changes sign, so kernel positivity alone
+does not prove it.  This is the next concrete target.
+
+**Consequence for the moment-matching lead (§16).**  If §17 is completed, the affine `(star)` holds
+for all `A > 0`, and the matching fits with `A = 0.341` (D = 293) become admissible.  The remaining
+open step is then the existence of the matching for every `J` (Hurwitz-zeta approximation).
