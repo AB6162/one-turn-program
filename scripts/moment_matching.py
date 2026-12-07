@@ -27,6 +27,14 @@ existence of the matching for every J and every character is open, and it
 cannot hold for arbitrary zero sequences (the power-law profile p=2.2 fails
 `(star)`, so it cannot be matched).
 
+Important: the affine kernel proof requires A_i > 1/2.  With that constraint
+the matching is impossible for D = 293 already at J = 2: for A >= 1/2 one has
+r(A) = (psi'''(A)/6)/(psi'(A))^2 <= 2/3, so for a union of progressions
+p_2/p_1^2 <= 2/3, while the true zeros of D = 293 give 0.791.  The fits below
+therefore use A_i < 1/2 (see docs/PROGRAM.md section 16, correction); the
+affine `(star)` is numerically positive there but not proved.  Handle this
+script as an exploratory tool, not as evidence for the proven affine range.
+
 Usage: python3 scripts/moment_matching.py [D]
 """
 
