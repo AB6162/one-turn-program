@@ -426,3 +426,37 @@ which is the analytic positivity at the heart of the affine kernel theorem for `
 generating-function identity itself (Cauchy's beta integral, relating these moments to the
 elementary symmetric functions of `1/(c^2(A+n)^2)`) is paper-level and checked numerically in
 `scripts/affine_kernel.py`.
+
+## 16. Moment matching by unions of arithmetic progressions (lead, 2026-12-07)
+
+**Logic.**  Under RH, `G(z) = Lambda(1/2+z)/Lambda(1/2) = prod_k (1 + z^2/gamma_k^2)`.  For a
+finite union of arithmetic progressions `gamma_n = c_i (A_i+n)` (`i=1..N`, `n>=0`), the
+generating function is a product of affine factors, whose kernel is the convolution of the
+positive affine kernels (Theorem in §15); hence the model moments satisfy `(star)` for every `m`.
+
+The power sums `p_j = sum_k 1/gamma_k^{2j}` determine `e_m` for `m <= J` by Newton's identities.
+Therefore, if a model has the same `p_1,...,p_J` as the true zeros, it has the same
+`e_m, e_{m+1}, e_{m+2}` for `m <= J-2`, hence the same `(star)_m`; since the model satisfies
+`(star)`, so do the true zeros.  Consequently:
+
+> If for every `J` the first `J` power sums of the true zero sequence can be matched (or
+> approximated) by a finite union of arithmetic progressions, then the one-turn conjecture
+> follows from the affine kernel theorem.
+
+**Numerical evidence (D = 293, 60-digit theta moments, corrected normalisation).**  The true
+power sums are
+
+    p_1..p_6 = 4.055252, 13.019442, 46.792598, 168.59447, 607.507601, 2189.081613
+
+(with `p_1 = S = sum 1/gamma^2 = 4.05525`, matching the independent zero-sum computation).  A fit
+with `N = 2` progressions matches `p_1..p_4` to machine precision (relative residual `0`); the
+parameters are `(c_1,A_1) = (1.91814, 0.27464)`, `(c_2,A_2) = (2.05619, 2.20529)`.  Note
+`c_1 A_1 = 0.5267`, exactly the first zero `gamma_1 = 0.527` of `L(s,chi_293)`.  A fit with
+`N = 3` progressions matches `p_1..p_6` with relative residual `6.1e-9`.
+Reproducible: `scripts/moment_matching.py 293`.
+
+**Caveat.**  This cannot hold for arbitrary zero sequences: the power-law profile
+`x_k ∝ (k+1)^{-p}` with `p = 2.2` fails `(star)` at `m = 5..8` (60-digit check), so it admits no
+such matching for `J = 10`.  The actual L-zero structure is essential.  The existence of the
+matching for every `J` and every character is **open**; it is a finite-dimensional approximation
+problem for Hurwitz-zeta moment vectors.  This is recorded as a lead, not as a result.
