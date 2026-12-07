@@ -93,3 +93,14 @@ These Lean theorems verify the algebraic cores only. The identification of `E y 
 elementary symmetric functions of the harmonic zero sequence uses the Weierstrass product for
 `sinh` (classical, not formalized here). The identification of `p1, p3` with `psi'(A), psi'''(A)`
 uses the polygamma series (classical, not formalized here). The numerical evidence is not a proof.
+
+The harmonic-cushion application additionally uses, at paper level:
+
+* the multi-affine identity `F_{s,m}(a,y) = F_{s,m}(y) + a F_{s-1,m}(y)` and its limiting
+  extension from finite truncations to summable sequences;
+* the explicit zero bound `gamma_k <= pi*k` (BMOB Theorem 1.1 plus the finite check in
+  `scripts/zero_bound.py`);
+* the Hadamard product under RH and the central nonvanishing/positivity discussed in
+  `docs/CHOWLA_OBSTRUCTION.md`.
+
+None of these paper-level steps is claimed as Lean-verified.
