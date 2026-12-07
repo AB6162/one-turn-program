@@ -460,3 +460,31 @@ Reproducible: `scripts/moment_matching.py 293`.
 such matching for `J = 10`.  The actual L-zero structure is essential.  The existence of the
 matching for every `J` and every character is **open**; it is a finite-dimensional approximation
 problem for Hurwitz-zeta moment vectors.  This is recorded as a lead, not as a result.
+
+**Correction and obstruction (same day).**  The fits above use `A_1 = 0.2746 < 1/2`, which is
+*outside* the range of the affine kernel proof (`A > 1/2`).  Imposing `A_i >= 1/2` makes the
+matching of `p_1, p_2` impossible.  Indeed, for one progression define
+
+    r(A) = p_2 / p_1^2 = (psi'''(A)/6) / (psi'(A))^2,
+
+which is decreasing on `(0, inf)` with maximum `r(1/2) = (pi^4/6)/(pi^2/2)^2 = 2/3`.  For a union
+of progressions with `A_i >= 1/2`,
+
+    (sum_i p_2^{(i)}) / (sum_i p_1^{(i)})^2
+      = sum_i r(A_i) (p_1^{(i)})^2 / (sum_j p_1^{(j)})^2  <=  max_i r(A_i) <= 2/3.
+
+But for `D = 293` the true power sums give `p_2/p_1^2 = 13.019442 / 4.055252^2 = 0.791 > 2/3`.
+Hence no union of progressions with all `A_i >= 1/2` can match even the first two power sums; the
+unconstrained fit found `A = 0.341`, below the proof range.
+
+**The affine `(star)` beyond the kernel range.**  The affine inequality itself is numerically
+positive for all `A in (0, 1]`: checking `A = 0.10, 0.20, 0.25, 0.30, 0.34, 0.40, 0.45, 0.49,
+0.50, 0.60, 1.00`, `c = 1`, `m <= 11`, gives all signs positive, with relative margins >= 78 for
+`A < 1/2` (and >= 14 at `A = 1`).  The kernel proof does not apply below `1/2` (the integral of
+`(1+cos u)^{A-1}` diverges at the endpoints), but the algebraic inequality seems to survive.
+
+Consequently the matching strategy is **not dead**, but it now requires:
+(i) extending the affine `(star)` theorem to `A in (0, 1/2]` by another argument (analytic
+continuation, or a splitting induction using the F-family); and
+(ii) proving the existence of the moment matching with `A_i in (0, 1/2]` for every `J`.
+Both are open; the numerical evidence is recorded, not claimed as proof.
