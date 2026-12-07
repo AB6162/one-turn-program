@@ -225,19 +225,21 @@ the paper's proof.
 (`OneTurn/Convexity.lean`) that discrete convexity together with eventual strict increase implies
 `HasOneTurn`; therefore `(star)` for all characters would prove `H2` and `H3`.
 
-**Continuous convexity fails for some odd characters.**  The continuous second derivative is
-`f_chi''(x) = 4 int_0^inf phi(u) (log u)^2 u^{2x} du`.  It is numerically positive for every even
-fundamental discriminant tested (`D <= 300`), but it is *negative* for some odd characters, e.g.
-`D = -267` at `x = 0.05, 0.1, 0.15` and `D = -291` at `x = 0.05`.  Hence the paper's continuous
-convexity argument cannot be extended to all characters; the discrete inequality `(star)`, which
+**Continuous convexity fails.**  The continuous second derivative is
+`f_chi''(x) = 4 int_0^inf phi(u) (log u)^2 u^{2x} du`.  It is *negative at small real `x`* for
+8 even characters with `|D| <= 300` (`D = 53, 77, 152, 173, 188, 237, 248, 293`, minimum at
+`x = 0.05`; for `D = 293` confirmed at 40 digits: `-0.4607...` at `x = 0.05`, `-0.1182...` at
+`x = 0.1`, positive at `x = 0.2`) and for 14 odd characters (`D = -19, -40, -43, -52, -67, -88,
+-123, -148, -163, -228, -232, -247, -267, -291`).  Hence the paper's continuous convexity argument
+cannot be extended to all characters, in either parity; the *discrete* inequality `(star)`, which
 the audit does not see failing, is the correct target.
 
 **A sufficient condition.**  If `2 e_{m+1} <= (2m+4)(2m+3) e_{m+2}` (equivalently
 `M_{m+2} >= 2 M_{m+1}` when `M_m = (2m)! e_m`), then
 `A_m e_{m+2} - B_m e_{m+1} + e_m >= e_m >= 0`, with `A_m = (2m+4)(2m+3)(2m+2)(2m+1)` and
 `B_m = 2(2m+2)(2m+1)`.  This implication is verified in Lean (`star_of_ratio`,
-`star_of_moment_doubling`).  The doubling condition fails for 32 of the 185 audited characters
-(all with small `|D|`, starting 1, 5, 8, 12, 13, ...); proving it for large conductor is one
+`star_of_moment_doubling`).  The doubling condition fails for 32 of the 185 audited characters,
+all with `|D| <= 73` (starting 1, 5, 8, 12, 13, ...); proving it for large conductor is one
 possible route to `(star)`.
 
 **Audit (numerical, not a proof).**  `scripts/convexity_audit.py 300 8` checks all 185 fundamental
