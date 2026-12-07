@@ -10,6 +10,7 @@ The two files were checked against the pinned Mathlib with
 ```
 lake env lean -j 1 -o OneTurn/Harmonic.olean OneTurn/Harmonic.lean
 lake env lean -j 1 -o OneTurn/AffineCore.olean OneTurn/AffineCore.lean
+lake env lean -j 1 -o OneTurn/Convexity.olean OneTurn/Convexity.lean
 ```
 
 Both exit with code `0`. The axiom audit was run with
@@ -17,6 +18,10 @@ Both exit with code `0`. The axiom audit was run with
 ```
 #print axioms OneTurn.star_harmonic
 #print axioms OneTurn.affine_m0_core
+#print axioms OneTurn.hasOneTurn_of_convex
+#print axioms OneTurn.hasOneTurn_of_second_difference_nonneg
+#print axioms OneTurn.star_of_ratio
+#print axioms OneTurn.star_of_moment_doubling
 ```
 
 ## Output (verbatim)
@@ -24,6 +29,10 @@ Both exit with code `0`. The axiom audit was run with
 ```
 'OneTurn.star_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.affine_m0_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.hasOneTurn_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.hasOneTurn_of_second_difference_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.star_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.star_of_moment_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Statements (verbatim from Lean)
@@ -35,6 +44,17 @@ OneTurn.star_harmonic : forall (y : Real), 0 < y -> forall (m : Nat),
 
 OneTurn.affine_m0_core : forall (p1 p3 u : Real),
   0 < p1 -> 0 <= p3 -> p3 <= 4*p1^2 -> 0 <= 12*(p1^2 - p3/6)*u^2 - 4*p1*u + 1
+
+OneTurn.hasOneTurn_of_convex : forall {a : Nat -> Real},
+  (forall m, a (m+1) - a m <= a (m+2) - a (m+1)) ->
+  (exists N, forall m, N <= m -> a m < a (m+1)) ->
+  OneTurn.HasOneTurn a
+
+OneTurn.star_of_moment_doubling : forall (M : Nat -> Real),
+  (forall m, 0 <= M m) ->
+  (forall m, 2 * M (m+1) <= M (m+2)) ->
+  forall m, 0 <= OneTurn.starA m * (M (m+2) / (2*(m+2))!)
+    - OneTurn.starB m * (M (m+1) / (2*(m+1))!) + M m / (2*m)!
 ```
 
 ## Scope

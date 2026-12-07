@@ -195,3 +195,53 @@ the first zero handled separately:
   (empirically `A <= 2.5` for `c <= 1`), which is a concrete polygamma inequality.
 
 This correction does not change Theorem H or Theorem A0; it changes the hypothesis needed for (M).
+
+## 12. The exact remaining core, and why continuous convexity is not enough (2026-12-07)
+
+**Status of the LTS decomposition.**  The reduction `arxiv-2611.12152.R1` splits the conjecture
+into `H1` (root number one), `H2` (even characters, theta not everywhere positive) and `H3`
+(odd characters).  `H1` has been proved on Left to Solve (merged
+`proofs/arxiv-2611.12152.R1.H1.lean`).  The only open nodes are `H2` and `H3`; our conductor-97
+reduction of `H2` is PR 218309 (open).  Numerically, no turning point of the *max* type exists
+for any tested character, including small conductors (small conductors do show *min*-type turns,
+which `HasOneTurn` allows).
+
+**The paper's mechanism.**  Sheth--Voo set
+`f_chi(x) = 2 int_1^inf theta(t,chi) ((1/2) log t)^{2x} t^{-3/4} dt`, so `f_chi(m) =
+Lambda^{(2m)}(1/2,chi)`.  If `theta >= 0` on `[1,inf)` then `f_chi''(x) = 8 int theta (log log
+sqrt t)^2 ((1/2)log t)^{2x} t^{-3/4} dt >= 0`, hence `f_chi` is convex, eventually increasing, with
+at most one turn.
+
+**Evenness.**  Put `u = (log t)/2` and `phi(u) = 2 e^{u/2} theta(e^{2u})`.  The automorphy relation
+`theta(t) = t^{-1/2} theta(1/t)` gives `phi(-u) = phi(u)`; the central derivatives are
+`M_m = int_0^inf phi(u) u^{2m} du`.  This evenness is an exact structural constraint not used in
+the paper's proof.
+
+**The exact missing statement.**  The *discrete* convexity of the moment sequence is
+
+    (star)   M_{m+2} - 2 M_{m+1} + M_m = int_0^inf phi(u) (u^2-1)^2 u^{2m} du >= 0,   all m >= 0.
+
+`phi` is even but not nonnegative, so `(star)` is not immediate.  We verified in Lean
+(`OneTurn/Convexity.lean`) that discrete convexity together with eventual strict increase implies
+`HasOneTurn`; therefore `(star)` for all characters would prove `H2` and `H3`.
+
+**Continuous convexity fails for some odd characters.**  The continuous second derivative is
+`f_chi''(x) = 4 int_0^inf phi(u) (log u)^2 u^{2x} du`.  It is numerically positive for every even
+fundamental discriminant tested (`D <= 300`), but it is *negative* for some odd characters, e.g.
+`D = -267` at `x = 0.05, 0.1, 0.15` and `D = -291` at `x = 0.05`.  Hence the paper's continuous
+convexity argument cannot be extended to all characters; the discrete inequality `(star)`, which
+the audit does not see failing, is the correct target.
+
+**A sufficient condition.**  If `2 e_{m+1} <= (2m+4)(2m+3) e_{m+2}` (equivalently
+`M_{m+2} >= 2 M_{m+1}` when `M_m = (2m)! e_m`), then
+`A_m e_{m+2} - B_m e_{m+1} + e_m >= e_m >= 0`, with `A_m = (2m+4)(2m+3)(2m+2)(2m+1)` and
+`B_m = 2(2m+2)(2m+1)`.  This implication is verified in Lean (`star_of_ratio`,
+`star_of_moment_doubling`).  The doubling condition fails for 32 of the 185 audited characters
+(all with small `|D|`, starting 1, 5, 8, 12, 13, ...); proving it for large conductor is one
+possible route to `(star)`.
+
+**Audit (numerical, not a proof).**  `scripts/convexity_audit.py 300 8` checks all 185 fundamental
+discriminants with `|D| <= 300` (91 even, 94 odd), moments `k = 0..8`:
+no one-turn violation, no `(star)` violation; the smallest relative convexity margin is 9.3%
+(`D = -4`).  An earlier run with `|D| <= 500` (307 characters) and the same moment range also found
+no violation.

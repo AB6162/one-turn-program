@@ -12,9 +12,10 @@ Goldbach problem via Li--Liu (2026).
 |---|---|---|
 | `OneTurn/Harmonic.lean` | `star_harmonic`: for `y>0` and `E_m = y^m/(2m+1)!`, the sequence satisfies `(2m+4)(2m+3)(2m+2)(2m+1)E_{m+2} - 2(2m+2)(2m+1)E_{m+1} + E_m > 0` | **Lean-verified**, no `sorry`, axioms `[propext, Classical.choice, Quot.sound]` |
 | `OneTurn/AffineCore.lean` | `affine_m0_core`: if `p1>0`, `p3>=0`, `p3<=4 p1^2`, then `12(p1^2-p3/6)u^2-4p1 u+1 >= 0` for all real `u` | **Lean-verified**, same axioms |
+| `OneTurn/Convexity.lean` | `hasOneTurn_of_convex`: discrete convexity plus eventual strict increase implies `HasOneTurn`; `star_of_ratio` and `star_of_moment_doubling`: the ratio bound `M_{m+2} >= 2 M_{m+1}` implies the `(star)` inequality | **Lean-verified**, same axioms |
 | Theorem H (paper) | For the harmonic zero sequence `gamma_k = c k`, `E_m = (pi/c)^{2m}/(2m+1)!` are the elementary symmetric functions of `1/(c k)^2`, by the Weierstrass product `prod(1+t^2/(c^2k^2)) = sinh(pi t/c)/(pi t/c)`; combined with `star_harmonic` this gives the convexity inequality | Paper identity + Lean core |
 | Theorem A0 (paper) | For affine zeros `gamma_k = c k + b`: `e_1 = psi'(A)/c^2`, `e_2 = (psi'(A)^2 - psi'''(A)/6)/(2c^4)` with `A=1+b/c`, and `psi'''(A) <= 4 psi'(A)^2` for `A>=1`; combined with `affine_m0_core` this proves the `m=0` inequality | Paper identities + Lean core |
-| Numerical evidence | Convexity for real quadratic L-zeros, discriminants up to 5003; monotonicity of `e_2^2/(e_1 e_3)`; D=5003 high-precision moments | Reproducible scripts, **not proofs** |
+| Numerical evidence | Convexity for real quadratic L-zeros, discriminants up to 5003; one-turn and convexity audit for all fundamental discriminants with `|D| <= 300` (185 characters, moments up to `k=8`): no violations; D=5003 high-precision moments | Reproducible scripts, **not proofs** |
 | The main conjecture (star) | Convexity for every primitive even quadratic character | **Open** |
 | Weaker target (M) | `M_{k+1} >= M_k` for all k, for conductor > 97 (then finitely many small conductors) | **Open** (see `docs/PROGRAM.md` §8) |
 
@@ -57,7 +58,9 @@ lake build
 or simply `./check.sh`.
 
 Verification record (commands and axioms) in [`VERIFICATION.md`](VERIFICATION.md).
-Numerical checks: `python3 scripts/numerics.py` (quick) and `--heavy` for the D=5003 moments.
+Numerical checks: `python3 scripts/numerics.py` (quick) and `--heavy` for the D=5003 moments;
+`python3 scripts/convexity_audit.py 300 8` for the one-turn/convexity audit of all fundamental
+discriminants with `|D| <= 300`. The audit is numerical evidence, not a proof.
 
 ## License and credits
 
