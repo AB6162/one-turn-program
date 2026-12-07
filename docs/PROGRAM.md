@@ -539,3 +539,10 @@ So for `A < 1/2` there is a boundary `c_max(A)` (dense models pass, sparse ones 
 region; only the `N = 2` fit `(0.2746, 1.918)` is numerically admissible, and it covers
 `p_1..p_4` (`m <= 2`).  Consequently the moment-matching lead is heavily constrained and is not a
 viable proof path at present; the uniform statement "affine `(star)` for all `A>0, c>0`" is false.
+
+**Caveat on §17.**  The induction hypothesis `F_{m,m}(A) >= 0` for *every* `A > 1/2` and *every*
+`c` is false for sparse models: `F_{0,0}(A) = 24 psi'(A)/c^2 - 4` becomes negative once
+`c^2 > 6 psi'(A)`.  The conditional implication is still correct, but it applies only in the dense
+range where the F-family is positive; it does not extend the affine `(star)` to sparse `(A,c)`.
+This is consistent with the explicit failures at `(A,c) = (0.341,3)`, `(0.131,4.032)`,
+`(0.096,5.486)` recorded above.
