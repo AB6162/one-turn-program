@@ -315,3 +315,37 @@ tail.  This is the precise remaining analytic content.
 positive constant `Lambda(1/2)`), so `(star)` is exactly `M_{m+2} - 2 M_{m+1} + M_m >= 0`; this is
 the discrete convexity verified numerically for every fundamental discriminant with `|D| <= 500`
 and `m <= 8` (`scripts/convexity_audit.py`).
+
+## 14. The F-family certificate and where the proof must use the zero profile (2026-12-07)
+
+**Definition.**  For a positive sequence `x` with elementary symmetric functions `e_s`, define
+for `0 <= s <= m`
+
+    F_{s,m} = A_m e_{s+1} - B_m e_s + e_{s-1},    e_{-1} = 0.
+
+Then `F_{m,m}` is exactly the `(star)` expression.  `F` is multi-affine in the coordinates:
+`d/dx_j F_{s,m}` is `F_{s-1,m}` evaluated on the sequence with `x_j` removed.
+
+**Numerical fact (both parities).**  For the actual moment sequences (computed from the theta
+integrals with mpmath), `F_{s,m} >= 0` for all `0 <= s <= m <= 14` and all tested discriminants
+(`53, 197, 293, -4, -163, ...`).  The worst relative margin is 21.7 at `D = -4`; for even
+`D >= 53` it is 230--300.  The full sequence therefore satisfies a much stronger, coordinate-
+monotone family than `(star)` alone.  The audit is reproducible with the moment part of
+`scripts/convexity_audit.py`; the affine part is `scripts/family_audit.py`.
+
+**Where the uniform box argument fails.**  On the affine lower box
+`x_k >= 1/(c^2 (k+A-1)^2)` the family propagates from the lower corner if the boxes with a
+removed coordinate also satisfy it.  This fails once the box is sparse: `A = 10, c = 2` gives
+`F_{1,3} < 0` (`F = -0.2636`), and `A = 15, c = 1.2` gives `F_{0,1} < 0`.  The reason is simple:
+the lower-corner mass is `psi'(A)/c^2`, which drops below the threshold `B_m/A_m ~ 1/(2m)` for
+large `A`.  The actual zero tail has a much larger mass than this affine minorant (e.g. for
+`D = 293` the tail after the first zero still has mass 0.45 against the affine corner value
+`~0.33` for `A=2, c=1.4`), which is why the actual `F` values are safely positive.
+
+**Consequence for the program.**  The proof of `(star)` must use the true zero profile (mass and
+density of the tail), not just the crude bound `gamma_k <= Ck`.  The F-family is the right
+certificate to aim at: it is equivalent to coordinatewise monotonicity of `(star)` at the actual
+sequence, and it is numerically far from equality.  The remaining analytic inputs are:
+(i) an explicit lower bound for the tail mass `sum_{k>J} 1/gamma_k^2` (Riemann--von Mangoldt),
+and (ii) the positivity of the F-family for the actual sequence, which the box method reduces to
+the dense-tail regime where `max x_k` is small.
