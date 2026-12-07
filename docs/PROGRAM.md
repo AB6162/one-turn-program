@@ -145,3 +145,16 @@ can fail (e.g. `Q/S^2 = 0.79` for D=293), but `R_k >= 1` still holds with a larg
 **Conjecture M'' (primary target).** If the zero sequence is concave (`gamma_k/k` non-increasing)
 and `S = sum 1/gamma_k^2 >= 1/2`, then `(M)` holds. For L-zeros with conductor `N > 97` one has
 `c = pi/log N <= 0.69` and `S ~ (log N)^2/24 >> 1/2`, so the hypothesis is expected to hold.
+
+## 9. First LTS submission (2026-12-06)
+
+A verified reduction of the LTS step `arxiv-2611.12152.R1.H2` (the at-most-one-turn statement of
+Sheth--Voo for even quadratic characters) was submitted: it splits the statement by conductor into
+
+* `H1`: conductors `> 97` (the analytic range in which Sheth--Voo report no turning point), and
+* `H2`: conductors `<= 97` (a finite range, where turning points do occur).
+
+The implication `H1 -> H2 -> H2` is a case split and is fully proved; the local official check
+accepted it with axioms `[propext, Classical.choice, Quot.sound]`. Submission:
+<https://github.com/lefttosolve2/open-math-agents/pull/218309>. This is a reduction, not a proof of
+the one-turn conjecture: the two hypotheses are the remaining open sub-goals.
