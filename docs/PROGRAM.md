@@ -215,7 +215,9 @@ at most one turn.
 **Evenness.**  Put `u = (log t)/2` and `phi(u) = 2 e^{u/2} theta(e^{2u})`.  The automorphy relation
 `theta(t) = t^{-1/2} theta(1/t)` gives `phi(-u) = phi(u)`; the central derivatives are
 `M_m = int_0^inf phi(u) u^{2m} du`.  This evenness is an exact structural constraint not used in
-the paper's proof.
+the paper's proof.  For odd characters the same computation with
+`theta_odd(t) = t^{-3/2} theta_odd(1/t)` and `phi_odd(u) = theta_odd(e^{2u}) e^{3u/2}` also gives
+`phi_odd(-u) = phi_odd(u)`, so both parities reduce to the same abstract inequality below.
 
 **The exact missing statement.**  The *discrete* convexity of the moment sequence is
 
