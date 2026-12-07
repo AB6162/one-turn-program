@@ -249,3 +249,52 @@ discriminants with `|D| <= 300` (91 even, 94 odd), moments `k = 0..8`:
 no one-turn violation, no `(star)` violation; the smallest relative convexity margin is 9.3%
 (`D = -4`).  An earlier run with `|D| <= 500` (307 characters) and the same moment range also found
 no violation.
+
+## 13. The dense-limit model and the correct tail comparison (2026-12-07, second session)
+
+**Dense limit, verified in Lean.**  Besides the harmonic model `e_m = y^m/(2m+1)!`
+(`star_harmonic`), the opposite extreme is the *dense limit* `e_m = S^m/m!`, which is the
+elementary symmetric sequence of infinitely many infinitesimal coordinates with total mass `S`.
+In `OneTurn/DenseLimit.lean` we prove
+
+    star_continuum :  0 < S  ->  forall m,
+      A_m (S^{m+2}/(m+2)!) - B_m (S^{m+1}/(m+1)!) + S^m/m!  >  0,
+
+equivalently `S^m/m! * (4(2m+3)(2m+1) S^2 - 4(2m+1) S + 1) > 0`; the quadratic has negative
+discriminant, with completing square
+`4A(AS^2-BS+1) = (2AS-B)^2 + 32(2m+1)`, `A = 4(2m+3)(2m+1)`, `B = 4(2m+1)`.
+This shows that `(star)` is stable in the dense (infinitesimal) limit; the tail of the actual
+zero set is expected to be in this regime after the first few zeros are removed.
+
+**Coordinate splitting identity (exact).**  If `y` is a sequence and `x = (a, y)`, then
+`e_m(x) = e_m(y) + a e_{m-1}(y)` and therefore
+
+    (star)_m(x) = (star)_m(y) + a * ( A_m e_{m+1}(y) - B_m e_m(y) + e_{m-1}(y) ).
+
+So adding a coordinate preserves `(star)` whenever the tail satisfies `(star)` and the bracket
+inequality `A_m e_{m+1} - B_m e_m + e_{m-1} >= 0`.  The bracket inequality is implied by the
+ratio bound `A_m e_{m+1} >= B_m e_m`.
+
+**The mixed vertex needs a dense tail.**  The model with first coordinate `a` and harmonic tail
+`x_k = 1/(c^2 k^2)`, `k >= 2`, has (for `m = 0`)
+
+    (star)_0 = a (24 T - 4) + (24 E_2 - 4 T + 1),    T = (pi^2/6 - 1)/c^2,
+
+so the slope in `a` is nonnegative exactly when `c^2 <= 24 (pi^2/6 - 1)`, i.e.
+`c <= 1.9667...`.  For `c = 2` the slope is negative and `(star)_0` fails for `a >= 5`
+(checked numerically); for `c = 1.5` it holds for all tested `a <= 8`.  This corrects the earlier
+mixed-vertex test, which only covered `a in [0,1]`: actual first zeros can give `a = 1/gamma_1^2`
+as large as ~8.5 (e.g. `D = 1877`), so the comparison model must use the true (much denser) tail,
+not a `c = 2` harmonic tail.  For actual zero sets the effective tail spacing is
+`c = pi/log N <= 0.69` for `N > 97`, well inside the safe range.
+
+**Affine model.**  For `gamma_k = c(k + A - 1)` the generating function is
+`Gamma(A)^2/(Gamma(A+iz/c) Gamma(A-iz/c))` and `(star)` was verified numerically for
+`A in {1, 1.25, 1.5, 2, 3, 5, 8, 12, 20, 50}`, `c in {0.3, 0.5, 0.8, 1, 1.5, 2, 3, 5}` and
+`m <= 11` (all positive; margins decrease as `A` grows).  Note this is `(star)`, not the stronger
+monotonicity target `(M)`; the latter does fail for large `A`.
+
+**Negative result on the PF/Jensen route.**  The polynomial `h = (D^2+1)^2 F`, whose Taylor
+coefficients are `(-1)^m (star)_m`, is *not* real-rooted even for the harmonic model (numerical
+root test on the truncated series); so `(star)` is strictly weaker than the Pólya-frequency /
+Jensen hyperbolicity of `h`.  The route through real-rootedness of `h` is therefore closed.

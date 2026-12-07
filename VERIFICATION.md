@@ -11,6 +11,7 @@ The two files were checked against the pinned Mathlib with
 lake env lean -j 1 -o OneTurn/Harmonic.olean OneTurn/Harmonic.lean
 lake env lean -j 1 -o OneTurn/AffineCore.olean OneTurn/AffineCore.lean
 lake env lean -j 1 -o OneTurn/Convexity.olean OneTurn/Convexity.lean
+lake env lean -j 1 -o OneTurn/DenseLimit.olean OneTurn/DenseLimit.lean
 ```
 
 Both exit with code `0`. The axiom audit was run with
@@ -22,6 +23,7 @@ Both exit with code `0`. The axiom audit was run with
 #print axioms OneTurn.hasOneTurn_of_second_difference_nonneg
 #print axioms OneTurn.star_of_ratio
 #print axioms OneTurn.star_of_moment_doubling
+#print axioms OneTurn.star_continuum
 ```
 
 ## Output (verbatim)
@@ -33,6 +35,7 @@ Both exit with code `0`. The axiom audit was run with
 'OneTurn.hasOneTurn_of_second_difference_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.star_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.star_of_moment_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.star_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Statements (verbatim from Lean)
@@ -55,6 +58,13 @@ OneTurn.star_of_moment_doubling : forall (M : Nat -> Real),
   (forall m, 2 * M (m+1) <= M (m+2)) ->
   forall m, 0 <= OneTurn.starA m * (M (m+2) / (2*(m+2))!)
     - OneTurn.starB m * (M (m+1) / (2*(m+1))!) + M m / (2*m)!
+
+OneTurn.star_continuum : forall (S : Real), 0 < S -> forall (m : Nat),
+  0 < (2*m+4)*(2*m+3)*(2*m+2)*(2*m+1) * OneTurn.Econt S (m+2)
+    - 2*(2*m+2)*(2*m+1) * OneTurn.Econt S (m+1) + OneTurn.Econt S m
+
+OneTurn.quadratic_core_cont : forall (m : Nat) (S : Real),
+  0 < 4*(2*m+3)*(2*m+1)*S^2 - 4*(2*m+1)*S + 1
 ```
 
 ## Scope
