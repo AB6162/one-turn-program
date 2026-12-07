@@ -349,3 +349,17 @@ sequence, and it is numerically far from equality.  The remaining analytic input
 (i) an explicit lower bound for the tail mass `sum_{k>J} 1/gamma_k^2` (Riemann--von Mangoldt),
 and (ii) the positivity of the F-family for the actual sequence, which the box method reduces to
 the dense-tail regime where `max x_k` is small.
+
+**High-order audit.**  `scripts/high_m_moments.py 20` reaches `k = 20` (the paper checked ten
+derivatives) for `D = 5, 53, 77, 293, -4, -19, -163` with 60-digit mpmath arithmetic.  No
+`+ -> -` pattern of the first differences appears and `(star)` is positive in every case; the only
+initial decreases are the min-type ones for `D = 5` and `D = -4` (`k = 0..4`).  This is evidence,
+not a proof.
+
+**Lead (unverified connection).**  Sra, *On some positivity properties of the Riemann Xi function*
+(arXiv:2611.02944, 2 Nov 2026), proves strict log-concavity (PF_2) of the positive functions whose
+Laplace transforms are `1/xi(1/2+sqrt s)` and `1/Xi`, and PF_k for a huge `k` using the verified RH
+range; the method treats the density as a *small signed perturbation* of an all-orders PF density
+with an error bound independent of the order.  This is conceptually close to the dense-tail
+perturbation we need, but no implication for `(star)` is established here: the objects (`Xi` versus
+its reciprocal) and the inequalities are different.  It is recorded as a lead, not as a result.
