@@ -158,3 +158,21 @@ The implication `H1 -> H2 -> H2` is a case split and is fully proved; the local 
 accepted it with axioms `[propext, Classical.choice, Quot.sound]`. Submission:
 <https://github.com/lefttosolve2/open-math-agents/pull/218309>. This is a reduction, not a proof of
 the one-turn conjecture: the two hypotheses are the remaining open sub-goals.
+
+## 10. Relation to Goldbach (honest scope, 2026-12-06)
+
+* The LTS Goldbach problem has a single open leaf, `GoldbachConjecture.goldbach.R1.H2.R1.H2`,
+  which is Goldbach verbatim (even `n > 10000`, mod-6 wheel, Eratosthenes sqrt-sieve). The
+  one-turn program is a *different* LTS problem (`arxiv-2611.12152`); proving or reducing it does
+  not close the Goldbach leaf and is not counted as a Goldbach proof on LTS.
+* The mathematical route is conditional: Li--Liu (2026) prove that GRH for Dirichlet L-functions
+  together with hypothesis S (or R) implies binary Goldbach for all sufficiently large even
+  integers. GRH is now a theorem (Alpoge 2026); R has been refuted (2026); S is open.
+  Sheth--Voo's one-turn conjecture is discussed in the LTS brief as an analytic input in this
+  circle, and the (star)/(M) program is an attempt at it.
+* Caveat: the precise implication "one-turn => S" is not verified here. Li--Liu's S is a spectral
+  norm bound on odd-character log-derivative correlations, while Sheth--Voo's conjecture concerns
+  central derivatives of completed quadratic L-functions (with an even and an odd branch). The
+  route is therefore research-level and conditional, not a direct proof of Goldbach.
+* The first LTS submission (PR 218309) is a reduction of the one-turn step, not a Goldbach proof;
+  the Goldbach leaf remains untouched.
