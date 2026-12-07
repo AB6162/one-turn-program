@@ -82,3 +82,12 @@ for conductor `>97`), which is a well-known open problem.  This is the precise
 sense in which the one-turn conjecture is currently beyond the available
 technology: the missing input is not a zero-density estimate but a central
 nonvanishing theorem.
+
+## Recent context (verified)
+
+Durkan--Pearce-Crump (*Central non-vanishing of Dirichlet L-functions*, arXiv:2609.06167v3,
+2026) prove that for every sufficiently large modulus `q != 2 mod 4`, at least `3/8 - o(1)`
+of the primitive characters modulo `q` have `L(1/2,chi) != 0`.  This is a positive-proportion
+result, not Chowla's conjecture for all characters.  The equivalence above therefore places
+the one-turn conjecture strictly beyond the current positive-proportion technology: it needs
+the remaining cases of central nonvanishing.
