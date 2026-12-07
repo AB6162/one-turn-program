@@ -520,3 +520,22 @@ does not prove it.  This is the next concrete target.
 **Consequence for the moment-matching lead (§16).**  If §17 is completed, the affine `(star)` holds
 for all `A > 0`, and the matching fits with `A = 0.341` (D = 293) become admissible.  The remaining
 open step is then the existence of the matching for every `J` (Hurwitz-zeta approximation).
+
+**Further correction: the `A < 1/2` range is not uniform in `c`.**  Checking the fitted parameters
+directly shows that the affine `(star)` for `A < 1/2` can fail when the spacing `c` is large:
+
+| `A` | `c` | signs of `(star)_m`, `m<=9` | minimum |
+|---|---|---|---|
+| 0.27464 | 1.91814 | all `+` | `2.77e-11` |
+| 0.341 | 1 | all `+` | `4.47e-5` |
+| 0.341 | 2 | all `+` | `4.82e-12` |
+| 0.341 | 3 | `--++++++++` | `-0.413` |
+| 0.13064 | 4.03230 | `---+++++++` | `-6.367` |
+| 0.09603 | 5.48601 | `-+++++++++` | `-9.447` |
+
+So for `A < 1/2` there is a boundary `c_max(A)` (dense models pass, sparse ones fail), and the
+`A < 1/2` extension would have to respect it.  The `N = 3` matching fit of §16 uses
+`(A,c) = (0.131,4.032)` and `(0.096,5.486)`, which are **outside** the numerically admissible
+region; only the `N = 2` fit `(0.2746, 1.918)` is numerically admissible, and it covers
+`p_1..p_4` (`m <= 2`).  Consequently the moment-matching lead is heavily constrained and is not a
+viable proof path at present; the uniform statement "affine `(star)` for all `A>0, c>0`" is false.
