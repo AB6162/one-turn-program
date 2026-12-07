@@ -176,3 +176,22 @@ the one-turn conjecture: the two hypotheses are the remaining open sub-goals.
   route is therefore research-level and conditional, not a direct proof of Goldbach.
 * The first LTS submission (PR 218309) is a reduction of the one-turn step, not a Goldbach proof;
   the Goldbach leaf remains untouched.
+
+## 11. Correction: L-zeros are not concave at the start (2026-12-06)
+
+Direct computation of the first zero ordinates shows that the ratio `gamma_k / k` is not
+non-increasing at the start. For D = 293 (fundamental discriminant) the first ordinates are
+0.527, 2.453, 3.836, 5.339, 6.467, so `gamma_k/k` = 0.527, 1.226, 1.279, 1.335, 1.293:
+it rises and then falls. The first zero is much smaller than the linear trend (the "mixed
+vertex" case). Hence the concavity hypothesis M'' must be applied to the **tail** (k >= 2), with
+the first zero handled separately:
+
+* split off the first zero: the moments are `e_m = b_m + a b_{m-1}` with `b` the tail and
+  `a = 1/gamma_1^2`;
+* the tail (with `A` close to 2 and `c = pi/log N <= 0.69` for N > 97) satisfies the affine
+  monotonicity, and the `a`-term is dominated by the previous step, so the mixed vertex reduces to
+  the affine tail;
+* the remaining task is the affine-tail monotonicity for `A` in the relevant range
+  (empirically `A <= 2.5` for `c <= 1`), which is a concrete polygamma inequality.
+
+This correction does not change Theorem H or Theorem A0; it changes the hypothesis needed for (M).
