@@ -67,9 +67,10 @@ strict decrease.  This contradicts the second clause of `HasOneTurn`.  QED.
   immediate.  In the present program RH is a theorem (Alpoge 2026).
 * The positivity `Lambda(1/2)>0` is necessary for `HasOneTurn` for the same
   reason: if `Lambda(1/2)<0`, then `M_m = Lambda(1/2)(2m)! e_m` is negative and
-  eventually decreasing, so there is no eventual strict increase.  In the
-  computed range the central value is positive, and for even `chi` Waldspurger's
-  formula gives nonnegativity.
+  eventually decreasing, so there is no eventual strict increase.  Under GRH
+  (Alpoge 2026) one has `Lambda(1/2)>=0` for primitive quadratic characters
+  (Waldspurger in the even case; the odd case follows from GRH), so positivity is
+  equivalent to nonvanishing.  In the computed range the central value is positive.
 * The equivalence for `q>97` is the content of `docs/PROGRAM.md` §18: the
   harmonic-cushion theorem (Lean-verified in `OneTurn/HarmonicCushion.lean`)
   transfers the `(star)` inequality from the harmonic model to the actual zeros,

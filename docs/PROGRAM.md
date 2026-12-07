@@ -626,8 +626,10 @@ symmetric sequence satisfies `(star)` for every `m`.
 
 ### 18.4 Main conditional theorem
 
-Assume RH (a theorem, Alpoge 2026) and let `chi` be a primitive quadratic character of
-conductor `q>97` with `Lambda(1/2,chi)>0` (in particular `L(1/2,chi) != 0`).  Then the
+Assume RH/GRH (a theorem, Alpoge 2026) and let `chi` be a primitive quadratic character of
+conductor `q>97` with `L(1/2,chi) != 0`.  Under GRH one has `Lambda(1/2,chi) >= 0` for primitive
+quadratic characters (the even case is Waldspurger positivity; the odd case follows from GRH),
+so nonvanishing gives `Lambda(1/2,chi)>0`.  Then the
 central even derivatives `M_m = Lambda^{(2m)}(1/2)` satisfy
 
     M_{m+2} - 2 M_{m+1} + M_m = Lambda(1/2) (2m)! ((star)_m) >= 0,
@@ -655,9 +657,8 @@ infinitely many turns and `HasOneTurn` fails.  Therefore, under RH,
 > **One-turn for all primitive quadratic characters of conductor `q>97`
 > is equivalent to `L(1/2,chi) != 0` for all such characters.**
 
-The latter is Chowla's conjecture for quadratic Dirichlet characters (with the
-additional sign requirement for `HasOneTurn`, which is satisfied in all computed cases
-and is expected/known in the even case by Waldspurger positivity).
+The latter is Chowla's conjecture for quadratic Dirichlet characters.  The sign condition
+`Lambda(1/2,chi)>0` is automatic from GRH (Alpoge 2026), so no extra hypothesis is needed.
 
 **Consequence.**  The Sheth--Voo one-turn conjecture is not a purely analytic positivity
 statement: it implies the nonvanishing of the central values of quadratic Dirichlet

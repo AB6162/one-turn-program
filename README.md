@@ -60,8 +60,8 @@ F_{s,m}(a,y) = F_{s,m}(y) + a F_{s-1,m}(y)
 transfers this to any zero sequence with `gamma_k <= pi*k`.  The explicit
 Bennett--Martin--O'Bryant--Rechnitzer zero-counting bound gives exactly this inequality for
 all primitive quadratic characters of conductor `q>97` (with a finite check for
-`97<q<1323`; `scripts/zero_bound.py`).  Hence, under the Riemann Hypothesis and the
-nonvanishing `L(1/2,chi) != 0`, the one-turn conjecture holds for `q>97`.
+`97<q<1323`; `scripts/zero_bound.py`).  Hence, under the Riemann/Generalized Riemann Hypothesis (a theorem, Alpoge 2026) and the
+nonvanishing `L(1/2,chi) != 0` (which gives positivity), the one-turn conjecture holds for `q>97`.
 
 Conversely, if `L(1/2,chi)=0`, the central zero has even order `2r` and the moment sequence is
 eventually alternating in sign, so it has infinitely many turns.  Therefore, for `q>97`,
