@@ -137,11 +137,12 @@ lake env lean -j 1 -o OneTurn/HarmonicCushion.olean OneTurn/HarmonicCushion.lean
 lake env lean -j 1 -o OneTurn/LiuLiuProjection.olean OneTurn/LiuLiuProjection.lean
 lake env lean -j 1 -o OneTurn/HostGroup.olean OneTurn/HostGroup.lean
 lake env lean -j 1 -o OneTurn/ParityConstant.olean OneTurn/ParityConstant.lean
+lake env lean -j 1 -o OneTurn/TotientMoebius.olean OneTurn/TotientMoebius.lean
 ```
 
-All nine exit with code `0` (only style warnings in `LiuLiuProjection.lean`
+All ten exit with code `0` (only style warnings in `LiuLiuProjection.lean`
 and `HostGroup.lean`).  The `#print axioms` audit over the fifteen theorems
-listed above plus the three new parity-constant theorems again gives
+listed above plus the five new theorems again gives
 
 ```
 [propext, Classical.choice, Quot.sound]
@@ -156,9 +157,19 @@ OneTurn.ParityConstant.special_powers
 ```
 
 and formalizes the local-factor/Euler-product core of the parity-constant
-decomposition (Lemma 3.1 of `parity-constant/paper/parity_constant.md`).  The
-`.olean` files were placed in `.lake/build/lib/lean/OneTurn/` for the audit and
-are not committed.
+decomposition (Lemma 3.1 of `parity-constant/paper/parity_constant.md`).
+
+The new file `OneTurn/TotientMoebius.lean` contains
+
+```
+OneTurn.TotientMoebius.sum_moebius_sq_div_totient
+OneTurn.TotientMoebius.g_zeta_eq_h
+```
+
+and proves the Möbius--totient divisor identity
+`∑_{e ∣ d} μ(e)^2 / φ(e) = d / φ(d)` for `d > 0`, over `ℚ`.  This was the
+small missing lemma identified in the Mathlib audit.  The `.olean` files were
+placed in `.lake/build/lib/lean/OneTurn/` for the audit and are not committed.
 
 The numerical scripts of the companion repository `parity-constant` were also
 re-run:

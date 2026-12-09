@@ -27,6 +27,7 @@ dependen sólo de `[propext, Classical.choice, Quot.sound]`:
 | `OneTurn/LiuLiuProjection.lean` | `oddCharSum_projection`, `oddCharSum_weighted`, `oddCharPlancherel` | Lean verificado |
 | `OneTurn/HostGroup.lean` | `inflateDirichlet_injective` | Lean verificado |
 | `OneTurn/ParityConstant.lean` | `local_factor`, `special_multiplicative`, `special_powers` | Lean verificado (nuevo) |
+| `OneTurn/TotientMoebius.lean` | `sum_moebius_sq_div_totient`, `g_zeta_eq_h` | Lean verificado (nuevo) |
 
 Comando de auditoría usado: compilación secuencial de los ocho archivos y
 `#print axioms` sobre los quince teoremas.  El alcance es el que declara
@@ -273,28 +274,65 @@ El segundo sumando es una cola **firmada**; numéricamente es
 M_1(t)=∑_{e≤t} μ(e)/e,   M_2(t)=∑_{e≤t} μ(e)log(e)/e.
 ```
 
-Bajo GRH, `ε(y)=O(y^{-1/2} log^2 y)`; la cola firmada se espera
-`O(X^{-1/2+ε})`.  Esto sugiere un error `O(D^{-1/4+ε})` para `B(D)+2C_2`.
-El paper concluye que para `D≥10^6` el error sería `<0.01` si las constantes
-se controlan, dando
+### 4.1 Corrección importante (2026-12-09): la tasa no está en la literatura
+
+El paper escribe `ε(y)=O(y^{-1/2} log^2 y)` bajo GRH.  Una búsqueda de fuentes
+primarias (subagente, PDFs abiertos; re-verificar antes de publicar) muestra
+que **esa cota no es un teorema conocido**: es más fuerte que el estado del
+arte condicional a RH.
+
+Argumento decisivo: si `|M_1(t)|≤C t^{-1/2}(log t)^A`, la sumación por partes
+`M(x)=xM_1(x)-∫_1^x M_1(t)dt` da `M(x)≪x^{1/2}(log x)^A`.  Pero la mejor cota
+conocida bajo RH es
 
 ```
-B(D) ≤ -2C_2 + 0.01 = -1.3103... < -1.254.
+M(x) ≪ x^{1/2} exp( (log x)^{1/2} (log log x)^{5/2+ε} )
 ```
 
-**Tarea analítica central:** convertir este esquema en un teorema explícito.
-Hay dos variantes:
+(Balazard–Roton 2008, mejorando Soundararajan 2009), que **no** es
+`O(x^{1/2}(log x)^A)` para ningún `A` fijo.  Por tanto la cota de `ε` del
+paper implica una cota de `M` mejor que la conocida; es un problema abierto,
+no una consecuencia de RH/GRH.
 
-* **A (GRH):** usar la GRH verificada para acotar `ε(y)` y la cola firmada
-  con constantes explícitas.  Target: `B(D)≤-1.254` para `D≥10^6`.
-* **B (incondicional):** usar una región libre de ceros explícita para `ζ`
-  (y las cotas de Ramaré) para obtener `B(D)≤-1.254` para `D≥D_0`, con
-  `D_0` quizá `10^8` o `10^9`.  La parte finita se cubre con el escaneo
-  certificado.
+Lo que sí está disponible:
 
-La variante A es preferible porque la GRH ya es un teorema formal.  La
-dificultad es extraer constantes explícitas del proof de Alpöge; si no es
-posible, la variante B usa la literatura clásica explícita.
+| Cota | Fuente | Estado |
+|---|---|---|
+| `ε(y) ≪ 1/log y` (explícita, incondicional) | JLT 2025 Thm A.2 + Ramaré 2015 Thm 1.5 | PDFs abiertos; constante ~15 para `y≥e^{390}` |
+| `M(x) ≪ x^{1/2} exp((log x)^{1/2}(log log x)^{5/2+ε})` | Balazard–Roton 2008 | RH-condicional; PDF abierto |
+| `M(x) ≪ x^{1/2}(log x)^{3/2}` | Ng 2004, bajo RH + Gonek–Hejjal | condicional extra |
+| `B(x)` con tasa `x^{-1/2}log^2 x` | — | **no encontrada; abierta** |
+
+Consecuencia: la ruta “GRH ⇒ `B(x)≤-1.254` para `x≥10^6`” **no está
+disponible** con la literatura actual.  El límite exacto y la descomposición
+siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
+`B(x)≤-1.254` hasta `10^9` es evidencia, no una prueba para todo `x`.
+
+### 4.2 Las tres rutas reales que quedan
+
+* **A′ (extensión de `transfer_large`):** el archivo `R2` ya prueba la
+  desigualdad de paridad para `D≥10^9` usando sólo `H1`/`H2` de Ramaré y `H4`.
+  El escaneo cubre `n≤3·10^8`, que corresponde a `D≤1500`.  Si se extiende
+  `transfer_large`/`H4` a `D≥1500` (o a un umbral `D_0` factible), `H3` queda
+  cerrado sin necesidad de la tasa de `B(x)`.  Target concreto: reproducir las
+  cotas de `boxed_coefficients` para `D_0=1500` y ver si las constantes
+  alcanzan; si no, bajar el umbral del escaneo con bloques.
+* **B′ (dominación directa):** probar `R(n,D)≤R_max(D)` sin pasar por la cota
+  uniforme de `B(x)`, usando cotas directas de `A(k;m)` y `C(k;m)` para
+  `k=D/p`.  La cota cruda `A≤1/12` es la que fuerza `B(x)≤-1.254`; una cota
+  más fina de `A(k;m)` para `k` grande puede evitar ese cuello de botella.
+  El contraejemplo de acoplamiento con `3,5,7` (§3.1) muestra que hay que
+  tratar el término completo, no el primo medio aislado.
+* **C′ (nueva tasa de Mertens):** demostrar la cota `ε(y)=O(y^{-1/2}log^2 y)`
+  (o una suficiente) sería un teorema nuevo más fuerte que el estado del arte
+  condicional a RH.  Es la ruta más ambiciosa; sólo tiene sentido si A′/B′
+  fallan.  No se presenta como disponible.
+
+La variante A′ es la más concreta y no requiere matemática nueva profunda:
+usa la maquinaria `R2` ya verificada y sólo hay que recalibrar las constantes
+de `H4`/`transfer_large` para un `D_0` menor.  La variante B′ es la que más
+probablemente requiere una idea nueva, pero está bien acotada por el
+contraejemplo y la estructura de `A(k;m)`.
 
 ---
 
@@ -394,9 +432,9 @@ analítica de la fórmula (1.1).  Resultado:
   (`tendsto_tsum_of_dominated_convergence`), y cotas explícitas de Chebyshev
   (`Chebyshev.theta_le_log4_mul_x`, `psi_le`, `theta_ge`, etc.).
 * **No hay** PNT (`ψ ~ x`, `π ~ x/log x`); sólo cotas tipo Chebyshev.
-* La identidad `1/φ(d) = (1/d)∑_{e|d} μ(e)^2/φ(e)` no está empaquetada, pero
-  es una prueba corta con `moebius_sq`, `prodPrimeFactors_one_add_of_squarefree`
-  y `totient_mul_prod_primeFactors`.
+* La identidad `1/φ(d) = (1/d)∑_{e|d} μ(e)^2/φ(e)` no estaba empaquetada en
+  Mathlib; ahora está formalizada en `OneTurn/TotientMoebius.lean`
+  (`sum_moebius_sq_div_totient`, `g_zeta_eq_h`), con axiomas estándar.
 
 Consecuencia: la fórmula exacta (1.1) **no se puede probar en Lean sólo con
 Mathlib**; requiere PNT/Mertens, que no está formalizado.  Por eso la ruta `R2`
@@ -450,20 +488,26 @@ Es un track paralelo; no bloquea la ruta principal.
 
 | Gate | Criterio | Si falla |
 |---|---|---|
-| G1 | `B(x)≤-1.254` para `x≥X_0` con `X_0≤10^6` | Subir `X_0`; usar la variante incondicional; o el método de bloques |
-| G2 | Primos medios inofensivos (3.1) | Reforzar el análisis de pares/triples; o usar la ruta PTT |
-| G3 | Trade-off de 8 casos (3.3) | Verificación finita más fina; es el gate más probable de pasar |
+| G0 | Tasa de Mertens `ε(y)=O(y^{-1/2}log^2 y)` | Es una cota nueva más fuerte que el estado del arte; sólo ruta C′ |
+| G1 | A′: extender `transfer_large`/`H4` a `D_0≤1500` | Bajar `D_0` con bloques; o pasar a B′ |
+| G2 | B′: dominación directa `R(n,D)≤R_max(D)` sin `B(x)` uniforme | Reforzar cotas de `A(k;m)`; tratar el acoplamiento `3,5,7` |
+| G3 | Trade-off de 8 casos (3.3) | Verificación finita más fina |
 | G4 | Envolvente `B(D)+R_max(D)<-1` para `D≥59` | Certificado de intervalos en una variable |
 | G5 | `H3` formalizado en Lean | Reducción LTS con `H3` como hipótesis (no cierra Goldbach) |
 | G6 | `H4` + ensamblaje | Reducción con `H4` como hipótesis |
+
+El orden de prioridad es **G1 > G2 > G4 > G3 > G5 > G6**.  G0 no es un gate
+operativo: es la ruta de investigación a largo plazo si G1/G2 fallan.
 
 Tests de falsación:
 
 * Ejecutar `scan_parity.py` hasta `3·10^8` y comparar el mínimo.
 * Buscar violaciones de (2.2) para `n>3·10^8` con `D` grande y primos
   pequeños; el paper ya hizo tests aleatorios hasta `D=10^5`.
-* Comprobar `B(x)≤-1.254` en el mayor rango posible.
+* Comprobar `B(x)≤-1.254` en el mayor rango posible (ya hasta `10^9`).
 * Comprobar el trade-off de los 8 casos para `D` en una malla amplia.
+* Comprobar numéricamente las cotas de `H4`/`boxed_coefficients` para
+  `D_0=1500, 10^4, 10^5` y ver a partir de qué `D_0` se cumplen.
 
 ---
 
@@ -471,19 +515,25 @@ Tests de falsación:
 
 * La fórmula exacta del límite y la descomposición `S=B+R` están probadas a
   nivel paper (PNT); no están en Lean.
-* La dominación de la corrección (2.2), la cota uniforme `B(x)≤-1.254` y la
-  envolvente son los huecos reales.
-* El escaneo numérico hasta `3·10^8` es evidencia, no prueba.
+* **La tasa `ε(y)=O(y^{-1/2}log^2 y)` no está en la literatura**; es más
+  fuerte que el estado del arte condicional a RH.  El paper la usaba como si
+  fuera un teorema; queda corregido en §4.1.
+* La cota `B(x)≤-1.254` está verificada numéricamente hasta `10^9`, con el
+  máximo en `x=1417` (margen `1.41·10^{-4}`).  Es evidencia, no prueba para
+  todo `x`.
+* La dominación de la corrección (2.2) y la envolvente siguen abiertas.
 * La reducción `R2` es kernel-checked; `H1/H2` son teoremas publicados;
   `H4` es analítico.
-* Goldbach sigue abierto.  La diferencia con la v1 es que ahora la ruta tiene
-  una descomposición exacta, un minimizador conocido y una literatura numérica
-  reproducible, en lugar de una conjetura de Perron sin constantes.
+* Goldbach sigue abierto.  La ruta principal ya no es “GRH ⇒ tasa”: es
+  **A′ (extender `transfer_large`/`H4` a `D_0≤1500`)** o **B′ (dominación
+  directa con cotas finas de `A(k;m)`)**.  La ruta C′ (nueva tasa de Mertens)
+  es un teorema nuevo, no una consecuencia de RH.
 
 El objetivo del plan es producir una cadena verificada que termine en Goldbach:
 `H1_Ramaré + H2_Ramaré + H3_probado + H4_probado → Goldbach`.  La matemática
-nueva necesaria es la cota explícita de `B(x)` y la dominación de la corrección;
-ambas tienen un enunciado preciso y datos numéricos que las hacen falsables.
+nueva necesaria es la extensión cuantitativa de `transfer_large`/`H4` o la
+dominación directa de la corrección; ambas tienen un enunciado preciso y datos
+numéricos que las hacen falsables.
 
 ---
 
