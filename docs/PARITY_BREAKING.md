@@ -313,6 +313,49 @@ full-family average, is the Li--Liu singular series and whether the error is sti
 This is the most optimistic reading of the host-group adaptation, and it is the next
 calculation to attempt.
 
+## 3.10 Quantitative obstruction: individual bounds are not enough
+
+The host-group adaptation cannot work by applying the GRH prime-sum bound to each
+character separately.  The sizes are decisive.
+
+For `s = c/log N`, the Li--Liu moment is
+
+```
+A_N(s) = (2/N) sum_{chi odd} |S_chi|^2,
+S_chi = sum_n Lambda(n) chi(n) n^{-1/2-s}.
+```
+
+The main term is `D_N(2s) = O((log N)^2)`.  On the other hand, the trivial bound is
+
+```
+|S_chi| <= sum_{n <= N} Lambda(n) n^{-1/2} = O(N^{1/2}),
+```
+
+so the sum of squares over `phi(N)/2 ~ N/2` characters is `O(N^2)`, and after the
+`2/N` normalization one gets `O(N)`.  This is larger than the main term
+`O((log N)^2)` by a factor `N/(log N)^2`.
+
+The Alpöge--Claude bound is `|S_chi| = O(N^{1/2+eps})`, which is the same as the
+trivial bound up to `N^eps`.  It is **not enough** to control `A_N`.  One needs the
+average square `|S_chi|^2` to be `O((log N)^2)`, i.e.
+
+```
+|S_chi| = O(log N)
+```
+
+on average over the odd-character family.  This is a square-root cancellation of
+order `N^{1/2}` in the character sum, which is exactly the prime-pair/parity input.
+
+Consequently:
+
+* the host-group adaptation is not a consequence of the verified GRH prime-sum bound;
+* it requires a genuine second-moment estimate for `S_chi` over the odd-character
+  family;
+* that second moment is the Li--Liu moment, i.e. the parity-barrier object itself.
+
+This is the precise quantitative reason why individual GRH-strength estimates cannot
+break the parity barrier.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
