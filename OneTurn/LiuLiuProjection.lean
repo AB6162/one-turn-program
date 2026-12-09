@@ -3,6 +3,8 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
+set_option maxHeartbeats 4000000
+
 /-!
 # The Li--Liu odd-character projection identity
 
@@ -112,5 +114,99 @@ theorem oddCharSum_projection (n m : ZMod N) (hm : IsUnit m) :
   rw [hcomm, hcomm2, h1', h2']
   by_cases hnm : n = m <;> by_cases hneg : n = -m <;>
     simp [hnm, hneg]
+
+/-- Weighted Plancherel identity for the odd-character family (the finite content of
+Li--Liu (2.1)--(2.2)).  The indicator `IsUnit m` is the extension by zero at nonunits. -/
+theorem oddCharSum_weighted (a b : ZMod N → ℂ) :
+    2 * (∑ m : ZMod N,
+          if IsUnit m then b m * ∑ n, a n * oddCharSum N n m else 0)
+      = (N.totient : ℂ) *
+          ((∑ m : ZMod N, if IsUnit m then a m * b m else 0)
+            - (∑ m : ZMod N, if IsUnit m then a (-m) * b m else 0)) := by
+  classical
+  have hsum1 : ∀ m : ZMod N,
+      (∑ n : ZMod N, a n * (if n = m then (1 : ℂ) else 0)) = a m := by
+    intro m
+    simp_rw [mul_ite, mul_one, mul_zero]
+    simpa using Finset.sum_ite_eq' Finset.univ m a
+  have hsum2 : ∀ m : ZMod N,
+      (∑ n : ZMod N, a n * (if n = -m then (1 : ℂ) else 0)) = a (-m) := by
+    intro m
+    simp_rw [mul_ite, mul_one, mul_zero]
+    simpa using Finset.sum_ite_eq' Finset.univ (-m) a
+  have hterm : ∀ m : ZMod N,
+      2 * (if IsUnit m then b m * ∑ n, a n * oddCharSum N n m else 0)
+        = (N.totient : ℂ) *
+            ((if IsUnit m then a m * b m else 0)
+              - (if IsUnit m then a (-m) * b m else 0)) := by
+    intro m
+    by_cases hm : IsUnit m
+    · simp only [hm, if_true]
+      have hpoint : ∀ n : ZMod N,
+          2 * (a n * b m * oddCharSum N n m)
+            = (N.totient : ℂ) *
+                (a n * b m * ((if n = m then (1 : ℂ) else 0)
+                  - (if n = -m then (1 : ℂ) else 0))) := by
+        intro n
+        rw [show 2 * (a n * b m * oddCharSum N n m)
+            = a n * b m * (2 * oddCharSum N n m) by ring]
+        rw [oddCharSum_projection n m hm]
+        have hif1 : (if n = m then (N.totient : ℂ) else 0)
+            = (N.totient : ℂ) * (if n = m then (1 : ℂ) else 0) := by
+          by_cases h : n = m <;> simp [h]
+        have hif2 : (if n = -m then (N.totient : ℂ) else 0)
+            = (N.totient : ℂ) * (if n = -m then (1 : ℂ) else 0) := by
+          by_cases h : n = -m <;> simp [h]
+        rw [hif1, hif2]
+        ring
+      calc
+        2 * (b m * ∑ n, a n * oddCharSum N n m)
+          = ∑ n, 2 * (a n * b m * oddCharSum N n m) := by
+              rw [Finset.mul_sum, Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro n _
+              ring
+        _ = ∑ n, (N.totient : ℂ) *
+              (a n * b m * ((if n = m then (1 : ℂ) else 0)
+                - (if n = -m then (1 : ℂ) else 0))) := by
+              apply Finset.sum_congr rfl
+              intro n _
+              exact hpoint n
+        _ = (N.totient : ℂ) * (b m *
+              ((∑ n, a n * (if n = m then (1 : ℂ) else 0))
+                - (∑ n, a n * (if n = -m then (1 : ℂ) else 0)))) := by
+              rw [← Finset.mul_sum]
+              congr 1
+              rw [show (∑ n, a n * b m * ((if n = m then (1 : ℂ) else 0)
+                    - (if n = -m then (1 : ℂ) else 0)))
+                  = ∑ n, b m * (a n * ((if n = m then (1 : ℂ) else 0)
+                    - (if n = -m then (1 : ℂ) else 0))) by
+                    apply Finset.sum_congr rfl
+                    intro n _
+                    ring]
+              rw [← Finset.mul_sum]
+              congr 1
+              simp_rw [mul_sub]
+              rw [Finset.sum_sub_distrib]
+        _ = (N.totient : ℂ) * (a m * b m - a (-m) * b m) := by
+              rw [hsum1, hsum2]
+              ring
+    · simp [hm]
+  calc
+    2 * (∑ m : ZMod N,
+          if IsUnit m then b m * ∑ n, a n * oddCharSum N n m else 0)
+      = ∑ m : ZMod N,
+          2 * (if IsUnit m then b m * ∑ n, a n * oddCharSum N n m else 0) := by
+          rw [Finset.mul_sum]
+    _ = ∑ m : ZMod N, (N.totient : ℂ) *
+          ((if IsUnit m then a m * b m else 0)
+            - (if IsUnit m then a (-m) * b m else 0)) := by
+          apply Finset.sum_congr rfl
+          intro m _
+          exact hterm m
+    _ = (N.totient : ℂ) *
+          ((∑ m : ZMod N, if IsUnit m then a m * b m else 0)
+            - (∑ m : ZMod N, if IsUnit m then a (-m) * b m else 0)) := by
+          rw [← Finset.mul_sum, Finset.sum_sub_distrib]
 
 end OneTurn

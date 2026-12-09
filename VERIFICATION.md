@@ -32,6 +32,7 @@ Both exit with code `0`. The axiom audit was run with
 #print axioms OneTurn.hF_nonneg
 #print axioms OneTurn.middle_quad_nonneg
 #print axioms OneTurn.oddCharSum_projection
+#print axioms OneTurn.oddCharSum_weighted
 ```
 
 ## Output (verbatim)
@@ -49,6 +50,7 @@ Both exit with code `0`. The axiom audit was run with
 'OneTurn.hF_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.middle_quad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.oddCharSum_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.oddCharSum_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Statements (verbatim from Lean)
