@@ -14,6 +14,7 @@ lake env lean -j 1 -o OneTurn/Convexity.olean OneTurn/Convexity.lean
 lake env lean -j 1 -o OneTurn/DenseLimit.olean OneTurn/DenseLimit.lean
 lake env lean -j 1 -o OneTurn/AffineKernel.olean OneTurn/AffineKernel.lean
 lake env lean -j 1 -o OneTurn/HarmonicCushion.olean OneTurn/HarmonicCushion.lean
+lake env lean -j 1 -o OneTurn/LiuLiuProjection.olean OneTurn/LiuLiuProjection.lean
 ```
 
 Both exit with code `0`. The axiom audit was run with
@@ -30,6 +31,7 @@ Both exit with code `0`. The axiom audit was run with
 #print axioms OneTurn.star_affine_kernel
 #print axioms OneTurn.hF_nonneg
 #print axioms OneTurn.middle_quad_nonneg
+#print axioms OneTurn.oddCharSum_projection
 ```
 
 ## Output (verbatim)
@@ -46,6 +48,7 @@ Both exit with code `0`. The axiom audit was run with
 'OneTurn.star_affine_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.hF_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.middle_quad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.oddCharSum_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Statements (verbatim from Lean)
@@ -86,6 +89,14 @@ OneTurn.hF_nonneg : forall (y : Real), 1 <= y -> forall (m s : Nat), s <= m + 1 
 
 where `OneTurn.hF y m s = starA m * E y (s+1) - starB m * E y s + E y (s-1)`
 (with the `s=0` term interpreted as `0`).
+
+```
+OneTurn.oddCharSum_projection : forall (N : Nat) [NeZero N] (n m : ZMod N),
+  IsUnit m ->
+  2 * OneTurn.oddCharSum N n m =
+    (if n = m then (N.totient : Complex) else 0) -
+      (if n = -m then (N.totient : Complex) else 0)
+```
 
 ## Scope
 
