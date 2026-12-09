@@ -178,6 +178,28 @@ The open hope is that this divisibility controls the analogue of the minor arcs,
 that the diagonal theta lift produces the singular series with an `N^{1/2+eps}`
 remainder.  This is not proved.
 
+## 3.6 A negative check: the diagonal integral of `u` is not a pair sum
+
+In the rank-one toy, `u(z)` has a simple pole at `0` with residue one.  The diagonal
+integral of the product of two derivatives is a convolution of derivatives of `u`.
+For the simplest case,
+
+```
+int u(z) u(N-z) dz = 2 u(N)
+```
+
+(up to the period normalization), which is a **one-variable** quantity.  More
+generally, the convolution of `u^{(j_1)}` and `u^{(j_2)}` is a derivative of `u(N)`,
+not a sum over pairs of primes.
+
+This is the same collapse as in 3.3, seen at the level of the diagonal integral.  The
+reason is that `u` is a formal logarithm, not the logarithmic derivative of the theta
+function.  In the actual proof, the primes enter through the **logarithmic derivative**
+of the theta lift, whose Fourier coefficients are `Lambda(n)`.  The correct toy must
+therefore use the log-derivative of the theta function, and the diagonal integral of
+the product of two log-derivatives is the convolution of the two prime measures.  This
+is the Rankin--Selberg object of 3.4.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
