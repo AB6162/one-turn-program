@@ -26,6 +26,7 @@ dependen sólo de `[propext, Classical.choice, Quot.sound]`:
 | `OneTurn/HarmonicCushion.lean` | `hF_nonneg`, `middle_quad_nonneg` | Lean verificado |
 | `OneTurn/LiuLiuProjection.lean` | `oddCharSum_projection`, `oddCharSum_weighted`, `oddCharPlancherel` | Lean verificado |
 | `OneTurn/HostGroup.lean` | `inflateDirichlet_injective` | Lean verificado |
+| `OneTurn/ParityConstant.lean` | `local_factor`, `special_multiplicative`, `special_powers` | Lean verificado (nuevo) |
 
 Comando de auditoría usado: compilación secuencial de los ocho archivos y
 `#print axioms` sobre los quince teoremas.  El alcance es el que declara
@@ -41,6 +42,7 @@ de Hadamard ni la aplicación aritmética completa.
 | Fórmula exacta del límite de `S(n,D)` | `parity-constant/paper/parity_constant.md` §4 | Paper-level, usa PNT |
 | Descomposición exacta `S=B+R` | `parity-constant/paper/parity_constant.md` §5.2.2 | Paper-level |
 | Reducción `R2` de Goldbach a `H1,H2,H3,H4` | wiki LTS, declaraciones 959600/959520 | Kernel-checked en Lean (wiki) |
+| Núcleo algebraico de `parity-constant` (convolución, factores locales, hipérbola) | R2, declaraciones 959470–959512 | Kernel-checked en Lean (wiki) |
 | Reducción de Bombieri–Vinogradov a `H1,H2` | wiki LTS, declaración 842942 | Kernel-checked en Lean (wiki) |
 
 ### 0.3 Numérico verificado en esta sesión
@@ -206,6 +208,22 @@ B(x) ≤ -1.254        para todo x ≥ 59.                  (3.2)
 Numéricamente `B(x)≤-1.254` para `59≤x≤2·10^7`; el límite es `-1.3203`, así
 que el margen es `0.066`.  **Este es el input analítico central.**
 
+La verificación segmentada en Python (`numerics/verify_B_python.py`) da un
+detalle importante: el máximo de `B(x)` para `x≥59` es
+
+```
+B(1417) = -1.254140965...,
+```
+
+es decir, el margen sobre `-1.254` es sólo `1.4·10^{-4}`.  El punto ajustado es
+`x=1417`, no el rango asintótico.  Por tanto la estrategia debe ser:
+
+* verificación finita/certificada para `59≤x≤X_0` (incluye `x=1417`);
+* cota analítica para `x≥X_0`, donde el error es pequeño (`≈0.003` en `10^6`).
+
+No se puede debilitar la constante `-1.254` sin rehacer la reducción de primos
+medios; el margen es genuinamente fino.
+
 ### 3.2 Trade-off de primos pequeños
 
 Para cada uno de los ocho subconjuntos `S⊆{3,5,7}`, hay que comprobar que
@@ -305,6 +323,49 @@ Una vez probado `H3` (vía §2–§5):
    `H1_Ramaré → H2_Ramaré → Goldbach` usando `R2.main`, `H3` probado y `H4`
    probado.
 4. Se compila sólo el archivo nuevo y se ejecuta `tools/oma.sh check` una vez.
+
+### 6.1 Lo que ya está formalizado en `R2` (no hay que rehacerlo)
+
+El núcleo algebraico de la descomposición de `parity-constant` ya está
+kernel-checked en el archivo `R2.H2.R1.H1.R1.H2.R3.lean`:
+
+| Paper `parity_constant.md` | Declaración Lean en `R2` | Estado |
+|---|---|---|
+| `f_n = h_n * μ` (conv. de Dirichlet) | `mobius_factorization` (959473) | probado |
+| Regla del producto logarítmico | `log_product_rule` (959470) | probado |
+| Identidad de hipérbola de Ramaré | `ramare_hyperbola` (959474) | probado |
+| `h_n` multiplicativa y factores locales | `special_multiplicative` (959510) | probado |
+| Valores en potencias de primos (Lemma 3.1) | `special_powers` (959511) | probado |
+| Producto de Euler local `F * ζ` | `local_factor` (959476) | probado |
+| Producto de Euler finito sobre divisores | `divisor_euler` (959509) | probado |
+| Cotas de los coeficientes en caja | `boxed_coefficients` (959512) | probado |
+
+Las declaraciones de `R2` usan la normalización `h(r)/r` (dividen por `r`); la
+identidad del paper se recupera multiplicando por `r`.  No es una diferencia
+matemática, pero hay que tenerla en cuenta al citar los lemas: `mobius_factorization`
+prueba `h * (μ/id) = f`, que es equivalente a `f_n = h_n * μ` tras multiplicar
+por `id`.
+
+Además, el repo `one-turn-program` tiene ahora su propia copia adaptada y
+verificada de esos tres lemas en `OneTurn/ParityConstant.lean`
+(`local_factor`, `special_multiplicative`, `special_powers`), con axiomas
+estándar.  Así el núcleo algebraico no depende del archivo LTS.
+
+Por tanto la parte algebraica de la fórmula exacta y de la descomposición
+`S=B+R` **ya está verificada en Lean** (con la notación de `R2`).  Lo que falta
+no es reescribir esos lemas, sino:
+
+* la parte analítica del límite (PNT: `∑ μ(e)/e → 0`,
+  `∑ μ(e)log e/e → -1`), que no está en Mathlib;
+* la cota explícita `B(x) ≤ -1.254`;
+* la dominación de la corrección y la envolvente;
+* `H4` y el ensamblaje final.
+
+Esto reduce el trabajo formal pendiente de "formalizar toda la fórmula" a
+"formalizar la cola analítica y el certificado finito", que es mucho más
+acotado.  Si se quiere evitar el PNT en Lean, la ruta `R2` puede usar `H1`/`H2`
+de Ramaré directamente (como ya hace `transfer_large`) y dejar la fórmula
+exacta como guía paper-level.
 
 Si se quiere Goldbach incondicional en Lean, falta formalizar `H1`/`H2`
 (Ramaré).  Es un proyecto separado, pero la reducción ya sería un avance

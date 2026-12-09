@@ -136,18 +136,29 @@ lake env lean -j 1 -o OneTurn/AffineKernel.olean OneTurn/AffineKernel.lean
 lake env lean -j 1 -o OneTurn/HarmonicCushion.olean OneTurn/HarmonicCushion.lean
 lake env lean -j 1 -o OneTurn/LiuLiuProjection.olean OneTurn/LiuLiuProjection.lean
 lake env lean -j 1 -o OneTurn/HostGroup.olean OneTurn/HostGroup.lean
+lake env lean -j 1 -o OneTurn/ParityConstant.olean OneTurn/ParityConstant.lean
 ```
 
-All eight exit with code `0` (only style warnings in `LiuLiuProjection.lean`
+All nine exit with code `0` (only style warnings in `LiuLiuProjection.lean`
 and `HostGroup.lean`).  The `#print axioms` audit over the fifteen theorems
-listed above again gives
+listed above plus the three new parity-constant theorems again gives
 
 ```
 [propext, Classical.choice, Quot.sound]
 ```
 
-for every theorem.  The `.olean` files were placed in
-`.lake/build/lib/lean/OneTurn/` for the audit and are not committed.
+for every theorem.  The new file `OneTurn/ParityConstant.lean` contains
+
+```
+OneTurn.ParityConstant.local_factor
+OneTurn.ParityConstant.special_multiplicative
+OneTurn.ParityConstant.special_powers
+```
+
+and formalizes the local-factor/Euler-product core of the parity-constant
+decomposition (Lemma 3.1 of `parity-constant/paper/parity_constant.md`).  The
+`.olean` files were placed in `.lake/build/lib/lean/OneTurn/` for the audit and
+are not committed.
 
 The numerical scripts of the companion repository `parity-constant` were also
 re-run:
