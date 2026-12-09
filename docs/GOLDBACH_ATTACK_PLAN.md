@@ -343,6 +343,13 @@ siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
   cerrado sin necesidad de la tasa de `B(x)`.  Target concreto: reproducir las
   cotas de `boxed_coefficients` para `D_0=1500` y ver si las constantes
   alcanzan; si no, bajar el umbral del escaneo con bloques.
+
+  **Obstrucción cuantitativa verificada:** la cota `combined_constant` del
+  propio archivo `R2` vale `12.45` en `D=1500`, `6.94` en `10^4`, `1.55` en
+  `10^6`, `0.377` en `10^8` y `0.217` en `10^9`.  El umbral `10^9` está
+  forzado por esas estimaciones; bajarlo a `1500` requiere cotas de Mertens
+  nuevas, no sólo recalibrar `H4`.  Por eso A′ no es un simple cambio de
+  constantes: es un proyecto analítico.
 * **B′ (dominación directa):** probar `R(n,D)≤R_max(D)` sin pasar por la cota
   uniforme de `B(x)`, usando cotas directas de `A(k;m)` y `C(k;m)` para
   `k=D/p`.  La cota cruda `A≤1/12` es la que fuerza `B(x)≤-1.254`; una cota
