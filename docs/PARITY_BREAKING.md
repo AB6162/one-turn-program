@@ -356,6 +356,41 @@ Consequently:
 This is the precise quantitative reason why individual GRH-strength estimates cannot
 break the parity barrier.
 
+## 3.11 Toric adaptation: an abelian target group
+
+The quantitative obstruction of 3.10 says that the target second moment must be a
+second moment over the **Dirichlet characters**, not over a nonabelian `GL_r` group.
+One way to force this is to replace the high-rank target unitary group by a product
+of rank-one unitary groups (a torus):
+
+```
+U(Y_0)  ->  U(1) x ... x U(1)   (r factors).
+```
+
+Then the finite group is
+
+```
+Gbar = prod_w GL_1(F_w) = prod_w F_w^x,
+```
+
+which is **abelian**.  Its characters are products of Dirichlet characters of the
+residue fields.  If the residue fields are chosen so that one factor is `Z/N`, the
+characters include the full odd-character family modulo `N`.  The second moment over
+`Gbar` is then a character second moment, exactly the object needed in 3.10.
+
+The theta-lift chain can be applied factor by factor: each rank-one factor carries a
+single theta lift, and the chain length `m` is distributed across the `r` factors.
+The local divisibility at inert primes is additive across the factors, and the product
+formula sees the total order.  The main term is the product of the local densities,
+i.e. the Goldbach singular series.
+
+The potential obstruction is the same one that makes the rank-one toy fail (Banks
+2.3): a single rank-one theta lift loses a factor two in the divisibility, and the
+spanning/nonvanishing theorem may require a genuinely higher-rank unitary group.  The
+toric product might not have enough theta correspondence to make Theorem B true.  This
+is the next thing to check: whether the spanning argument survives on
+`U(1) x ... x U(1)`.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
