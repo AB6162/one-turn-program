@@ -463,3 +463,39 @@ No step of BSH is proved.  The current verified mathematics gives GRH and the fo
 Li--Liu reduction, but not the bilinear estimate.  The parity barrier is still unbroken.
 This note records the precise target and the proposed mechanism so that the next attempt
 can be judged against a concrete statement rather than a vague hope.
+
+## 7. Wiki update (2026-12-09): a concrete parity certificate
+
+The wiki review (`docs/WIKI_REVIEW.md`) found a second, more concrete route that
+does not require the high-rank theta lift.  The `R2` Goldbach reduction reduces
+Goldbach to Ramaré's two explicit Mertens estimates, a finite Euler-product
+bound, and a parity certificate `H3`.  The certificate is equivalent to the
+weighted Möbius inequality
+
+```
+- ∑_{d ≤ D, (d,2m)=1} μ(d) log d/φ(d) > 1,
+D = D(m) = sqrt((2m)/sqrt(sqrt(2m))).
+```
+
+The infinite sum is an Euler product with constant `c(m) ≥ c(2) ≈ 1.32`; the
+finite sum is minimized at small `D`.  The wiki checks the numerical worst point
+`m = 92537 = 37·41·61`, `D = 96` (margin `≈ 0.103`) and all `m ≤ 40000`, and
+has an analytic transfer for `D ≥ 10^9`.  The remaining gap is a certified
+global minimization for the intermediate range, or an RH-strength tail bound
+that lowers the analytic threshold.  This is a different parity-breaking
+mechanism from BSH: it lives on the multiplicative `μ` side, not on the prime
+pair side.
+
+The wiki also contains a kernel-checked reduction of Bombieri--Vinogradov to a
+pointwise GRH-strength bound (available from the verified GRH) and a
+large-sieve second-moment `H2`.  That second moment is not the Li--Liu `S`, but
+it is the right kind of character-average input and is recorded as a parallel
+lead.
+
+The `R1.H2.R1` wiki frontier is not a genuine reduction: its `H1` is the hard
+implication from a squarefree-pair statement to Goldbach, and the frontier's
+`solved def` label is a status artifact.  Do not treat its `H2` as the remaining
+Goldbach target.  The Liouville--Goldbach theorem is a real parity-breaking
+theorem for `λ`, but its rigidity proof uses complete multiplicativity and
+`λ(2n) = -λ(n)`, so it does not transfer to the prime indicator; see
+`docs/WIKI_REVIEW.md` §2.

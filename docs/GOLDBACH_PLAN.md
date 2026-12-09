@@ -187,3 +187,46 @@ Any claimed proof of S, abc, Vojta, etc. must pass the same tests as the RH proo
 * a readable paper or outline.
 
 Until then, statements-only archives are contracts, not theorems.
+
+## 5. Wiki update (2026-12-09): the `R2` parity certificate
+
+The Left to Solve wiki contains a genuine, kernel-checked Goldbach reduction that
+is more concrete than the Li--Liu route.  The `R2` chain
+
+```
+R2.main              : H1 → H2 → H3 → Goldbach
+R2.H2.R1.main        : H1 → H2 → R2.H2
+R2.H2.R1.H1.R1.main  : H1 → H2 → R2.H2.R1.H1
+R2.H2.R1.H1.R1.H2.R3.main : H1 → H2 → H3 → H4 → R2.H2.R1.H1.R1.H2
+```
+
+reduces Goldbach to four statements.  `H1` and `H2` are Ramaré's explicit
+Mertens estimates; `H4` is a finite Euler-product bound.  The only genuinely new
+parity statement is `H3`, an integer-only certificate equivalent (via
+`finite_box`) to
+
+```
+1 + ∑_{d ≤ D, (d,2m)=1, Ω(d) even} log d/φ(d)
+  < ∑_{d ≤ D, (d,2m)=1, Ω(d) odd} log d/φ(d),        (P)
+D = D(m) = sqrt((2m)/sqrt(sqrt(2m))).
+```
+
+Equivalently, `-∑ μ(d) log d/φ(d) > 1`.  The infinite version is the Euler
+product `F_m(s) = ∏_{p∤2m}(1 - 1/((p-1)p^s)) ~ c(m)s`; numerically
+`c(m) ≥ c(2) ≈ 1.32`, and the finite sum is minimized at small `D`.
+
+The wiki file checks the numerical worst point `m = 92537 = 37·41·61`,
+`D = 96`, where the margin is `≈ 0.103`, and it checks all `m ≤ 40000` by
+blocks.  The analytic transfer `transfer_large` covers `D ≥ 10^9`.  The gap is
+a proof that no intermediate `m` gives a smaller margin.  This is a concrete
+computer-assisted target: a certified global minimization over the excluded
+prime sets, or an RH-strength tail bound that lowers the analytic threshold
+below `10^9`.
+
+The full review, including the `R1` status artifact and the Liouville--Goldbach
+non-transfer argument, is in `docs/WIKI_REVIEW.md`.  The numerical audit is
+`scripts/parity_minimizer.py`.
+
+This does not prove Goldbach.  It identifies the `R2` parity certificate as the
+most direct remaining target, and it explains why the wiki frontier's
+`R1.H2.R1.H2` leaf is not a genuine reduction.
