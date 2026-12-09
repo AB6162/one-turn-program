@@ -241,6 +241,47 @@ The open points are:
 This is the most concrete route we have found because it reuses the verified GRH
 machinery instead of inventing a new theta lift from scratch.
 
+## 3.8 Two-stage adaptation: source average and target spanning
+
+The host-group idea separates into two independent stages.
+
+**Source stage (arithmetic).**  The host Galois group
+`Gal(E/K) = (Z/q_1 Z)^x` acts on the source forms.  If `N | q_1`, the odd
+characters modulo `N` are characters of this group (Lean: `inflateDirichlet_injective`).
+Averaging the source forms over the full odd-character family produces the Li--Liu
+moment
+
+```
+A_N(s) = (2/N) sum_{chi odd} |(L'/L)(1/2+s, chi)|^2.
+```
+
+The finite algebraic content of this average is already verified in Lean:
+`oddCharPlancherel` is exactly the projection `G(N) = D(N) - P(N)` for the odd-character
+family.
+
+**Target stage (geometry).**  The target forms live on a unitary group and carry a
+separate finite group `Gbar = prod_w GL_r(F_w)`.  Theorem B of the GRH proof is a
+second-moment/spanning statement for the translates of the Poincaré series by `Gbar`.
+It does not involve the Dirichlet characters directly; it is a geometric statement
+about the target.
+
+If both stages can be run with uniform local data, the covolume comparison of the GRH
+proof bounds the source-side arithmetic sum, i.e. `A_N`.  The `1/m` factor with
+`m ~ sqrt(N)` then gives the `N^{1/2+eps}` bound.
+
+The two open points are now cleanly separated:
+
+1. **Source uniformity.**  The ramified source forms, the good forms and the twists
+   must vary uniformly over the full odd-character family.  The local data in the GRH
+   proof depend on a fixed character; extending them to a family is the arithmetic
+   work.
+2. **Target spanning.**  Theorem B must hold uniformly for the family.  Its proof is
+   a second moment of Poincaré series over `Gbar`; the character family does not enter
+   this second moment, so this may be the easier of the two stages.
+
+This separation is useful: it says the parity-barrier term is localized in the
+**source** average, while the target geometry is character-independent.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
