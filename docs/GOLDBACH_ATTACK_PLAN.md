@@ -395,12 +395,15 @@ siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
   forzado por esas estimaciones; bajarlo a `1500` requiere cotas de Mertens
   nuevas, no sólo recalibrar `H4`.  Por eso A′ no es un simple cambio de
   constantes: es un proyecto analítico.
-* **B′ (dominación directa):** probar `R(n,D)≤R_max(D)` sin pasar por la cota
-  uniforme de `B(x)`, usando cotas directas de `A(k;m)` y `C(k;m)` para
-  `k=D/p`.  La cota cruda `A≤1/12` es la que fuerza `B(x)≤-1.254`; una cota
-  más fina de `A(k;m)` para `k` grande puede evitar ese cuello de botella.
-  El contraejemplo de acoplamiento con `3,5,7` (§3.1) muestra que hay que
-  tratar el término completo, no el primo medio aislado.
+* **B′ (dominación directa):** probar la versión **restringida**
+  `R(n,D(n))≤R_max(D(n))` para `50000<n≤3·10^8` (y el tail por separado), sin
+  pasar por la cota uniforme de `B(x)`, usando cotas directas de `A(k;m)` y
+  `C(k;m)` para `k=D/p`.  Hay que cubrir los gaps del referee
+  (`PARITY_CONSTANT_ERRATA.md`): `11≤p≤√D`, la desigualdad `A(x;2)≤1/12`, y
+  los cross terms small–middle como `{3,11}`.  La cota cruda `A≤1/12` es la
+  que fuerza `B(x)≤-1.254`; una cota más fina de `A(k;m)` para `k` grande
+  puede evitar ese cuello de botella.  El contraejemplo de acoplamiento con
+  `3,5,7` (§3.1) muestra que hay que tratar el término completo.
 * **C′ (nueva tasa de Mertens):** demostrar la cota `ε(y)=O(y^{-1/2}log^2 y)`
   (o una suficiente) sería un teorema nuevo más fuerte que el estado del arte
   condicional a RH.  Es la ruta más ambiciosa; sólo tiene sentido si A′/B′
