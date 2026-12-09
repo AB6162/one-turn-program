@@ -202,8 +202,8 @@ R2.H2.R1.H1.R1.H2.R3.main : H1 → H2 → H3 → H4 → R2.H2.R1.H1.R1.H2
 
 reduces Goldbach to four statements.  `H1` and `H2` are Ramaré's explicit
 Mertens estimates; `H4` is a finite Euler-product bound.  The only genuinely new
-parity statement is `H3`, an integer-only certificate equivalent (via
-`finite_box`) to
+parity statement is `H3`, an integer-only certificate which implies (via
+`finite_box`) the clean inequality
 
 ```
 1 + ∑_{d ≤ D, (d,2m)=1, Ω(d) even} log d/φ(d)

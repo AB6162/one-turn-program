@@ -469,8 +469,8 @@ can be judged against a concrete statement rather than a vague hope.
 The wiki review (`docs/WIKI_REVIEW.md`) found a second, more concrete route that
 does not require the high-rank theta lift.  The `R2` Goldbach reduction reduces
 Goldbach to Ramaré's two explicit Mertens estimates, a finite Euler-product
-bound, and a parity certificate `H3`.  The certificate is equivalent to the
-weighted Möbius inequality
+bound, and a parity certificate `H3`.  The certificate implies the weighted
+Möbius inequality
 
 ```
 - ∑_{d ≤ D, (d,2m)=1} μ(d) log d/φ(d) > 1,
