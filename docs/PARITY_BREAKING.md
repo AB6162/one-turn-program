@@ -152,6 +152,32 @@ The tensor-product collapse shows that step 1 cannot be a product of two indepen
 one-variable lifts.  The interaction must be built into the theta correspondence, and
 the Rankin--Selberg local factor is the natural candidate.
 
+## 3.5 The diagonal cycle and the additive obstruction
+
+The global constraint `n + m = N` should be imposed by a **diagonal cycle**, not by a
+product of two independent lifts.  In the formal-group picture, let
+
+```
+Delta_N = { (z_1, z_2) : z_1 + z_2 = N }.
+```
+
+The two-variable theta lift is the period integral of
+`vartheta_{j_1}(z_1) vartheta_{j_2}(z_2)` over `Delta_N`.  The local factors at the
+primes are the Rankin--Selberg factors `|1 - chi(p)p^{-s}|^{-2}`; the diagonal cycle
+is what turns the product of two one-variable sums into a convolution with the
+constraint `n+m=N`.
+
+In the **additive formal group** `G_a`, where `u(z)=z`, this construction reduces to
+the classical circle method: the diagonal integral is the Fourier transform of the
+prime measure, and the binary convolution is exactly the minor-arc problem.  The
+minor arcs are where the parity barrier lives; the additive toy cannot prove BSH.
+
+The CM case is different because the formal group is a Lubin--Tate group of height
+two, and the derivatives have the divisibility at inert primes described in 3.1.
+The open hope is that this divisibility controls the analogue of the minor arcs, and
+that the diagonal theta lift produces the singular series with an `N^{1/2+eps}`
+remainder.  This is not proved.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
