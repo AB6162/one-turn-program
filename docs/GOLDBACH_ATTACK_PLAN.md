@@ -154,6 +154,13 @@ principal sigue siendo `R2`/`parity-constant`, pero el input analítico que hay
 que probar es A′ (extender `transfer_large`/`H4` a `D_0≤1500`) o B′
 (dominación directa con cotas finas de `A(k;m)`).
 
+**Progreso en `H4`:** `docs/H4_PROOF_SKETCH.md` prueba a nivel paper el primer
+clause, `131/100 < E(w)`, para todo `m≥1` y `D≥10^9`.  La idea es
+`E(w) ≥ 2C_2` (el factor `p=2` es `2`; quitar primos aumenta el producto) y
+`2C_2 = 1.3203236... > 1.31`.  La cota inferior de `C_2` usa el producto finito
+hasta `10^6` (`P_0=0.6601618605898382...`) más una cola
+`≤1.000001·10^{-6}`.  Los clauses segundo y tercero de `H4` siguen abiertos.
+
 Definir
 
 ```
