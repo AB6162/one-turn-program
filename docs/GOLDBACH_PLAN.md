@@ -96,7 +96,9 @@ The finite character-orthogonality identity at the start of Li–Liu is
 
 This is a finite algebraic statement, provable in Lean from Mathlib's
 `DirichletCharacter.sum_char_inv_mul_char_eq`.  It is the first link of the chain and
-is independent of GRH.  Target file: `OneTurn/LiuLiuProjection.lean`.
+is independent of GRH.  **Done in Lean**: `OneTurn/LiuLiuProjection.lean`, theorem
+`OneTurn.oddCharSum_projection`, verified with axioms
+`[propext, Classical.choice, Quot.sound]`.
 
 ### B. Isolate the moment asymptotic
 
@@ -107,7 +109,10 @@ A_N(s) = (2/N) ∑_{χ odd} |(L'/L)(1/2+s, χ)|².
 ```
 
 A necessary condition for S is a two-term asymptotic for `A_N(c/log N)` matching the
-Conrey–Farmer–Zirnbauer ratios recipe.  Work items:
+Conrey–Farmer–Zirnbauer ratios recipe.  Recent partial work toward S includes Yangbo Ye,
+*Zero density in short strips and short-interval bounds toward Hypothesis S*
+(arXiv:2610.15989, October 2026); it gives zero-density and short-interval estimates, not S.
+Work items:
 
 1. Compute `A_N(c/L)` numerically for small dyadic N and compare with
    `D_N(2c/L) + K_N(c/L,c/L)`.  This tests the model, not S.
