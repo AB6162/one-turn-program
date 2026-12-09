@@ -202,6 +202,16 @@ one-variable envelope `B(D)+R_max(D)<-1`, and the uniform odd-sum bound
 `docs/GOLDBACH_ATTACK_PLAN.md` (v2); its primary analytic target is
 `B(x) ≤ -1.254`, not a generic global minimization.
 
+**Referee corrections (2026-12-09).**  The exact limit and the decomposition
+are correct, but the Goldbach half of the parity-constant note contains
+false/overstrong claims: (5.9) for all `D≥59` is false (`n=510510`, `D=59`,
+`R=0.5034... > R_max=0.3772...`); (5.5) is false for general `n`; the claim
+“every subset `|E|≥2` has `e>D`” is false (`n=210012`, `D=100`, `E={3,11}`,
+term `0.1748...`); the signed-tail bound and the scan range are wrong; and the
+middle-prime lemma has gaps (`p≤√D`, `A≤1/12`, small–middle cross terms).
+Therefore the note does **not** prove `H3`; the restricted conjecture for
+`D=D(n)` remains numerical/open.  See `docs/PARITY_CONSTANT_ERRATA.md`.
+
 ### 1.4 What the `R2` reduction does and does not give
 
 The `R2` chain is a genuine reduction of Goldbach to `H1`, `H2`, `H3`, `H4`.

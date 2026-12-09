@@ -219,6 +219,34 @@ que es `H3`.  Por tanto la ruta principal se reduce a:
 
 ## 3. Los dos lemas combinatorios
 
+### 3.0 Correcciones del referee (2026-12-09)
+
+El informe completo está en `docs/PARITY_CONSTANT_ERRATA.md`.  Resumen:
+
+* El teorema límite (1.1), Lemma 3.1, (4.1)–(4.6), (5.1), (5.3) y (5.7) son
+  correctos.
+* Lemma 3.2 tiene un gap menor: la serie no es multiplicativa; falta la
+  dominación \(1+\log d\le\prod(1+a\log p)\).
+* (5.5) es falsa para \(n\) general (suma primos \(p\mid n\) que el lado
+  izquierdo excluye).
+* (5.9) es falsa para todo \(D\ge59\): \(n=510510\), \(D=59\),
+  \(R=0.5034055\ldots>R_{\max}=0.3772492\ldots\).  La versión restringida a
+  \(D=D(n)\) no está refutada; es la que el argumento final usa.
+* “Todo \(E\) con \(|E|\ge2\) tiene \(e>D\)” es falsa:
+  \(n=210012\), \(D=100\), \(E=\{3,11\}\), término \(0.174825\ldots\).
+* La cota de cola firmada \(3\cdot10^{-5}\) es falsa: el máximo es
+  \(1.728\cdot10^{-3}\) en \(X=1150\).  El scan cubre \(D\le1513\), no
+  \(D\le10^6\).  \(n>50000\) no implica \(D\ge59\) (\(n=50626\), \(D=58\)).
+  “Todo \(n\le3\cdot10^8\)” es falso para \(n\) pequeño.
+* El lema de primos medios tiene gaps: \(A(x;2)\le1/12\) no está probado,
+  \(11\le p\le\sqrt D\) no está cubierto, y los cross terms small–middle no
+  están cubiertos.
+
+Consecuencia: la ruta `parity-constant` **no prueba `H3`**; es una colección de
+identidades exactas, escaneos numéricos y lemas parciales.  `H3` sigue abierto.
+La conjetura restringida a \(D=D(n)\), \(50000<n\le3\cdot10^8\), sigue siendo
+numérica y no refutada; el tail \(n>3\cdot10^8\) queda abierto.
+
 El paper §5.2.3 descompone `P = S ∪ M ∪ L`, con
 `S⊆{3,5,7}`, `M⊆[11,D/10]`, `L⊆(D/10,D]`.  Para `m∈M`, `ℓ∈L` se tiene
 `mℓ>D`, así que `M` no interactúa con `L`; sólo `S` se acopla con `L`.
@@ -572,6 +600,13 @@ Tests de falsación:
   máximo en `x=1417` (margen `1.41·10^{-4}`).  Es evidencia, no prueba para
   todo `x`.
 * La dominación de la corrección (2.2) y la envolvente siguen abiertas.
+* **El referee encontró errores en la mitad Goldbach del paper
+  `parity-constant`** (ver `docs/PARITY_CONSTANT_ERRATA.md`): (5.9) es falsa
+  para todo `D≥59` (`n=510510`, `D=59`: `R=0.5034>R_max=0.3772`), (5.5) es
+  falsa para `n` general, el lema de primos medios tiene gaps (`p≤√D`,
+  `A≤1/12`, cross terms small–middle), y el scan cubre `D≤1513`, no `D≤10^6`.
+  Por tanto la ruta `parity-constant` **no prueba `H3`**; la conjetura
+  restringida a `D=D(n)` sigue abierta y es numérica, no probada.
 * La reducción `R2` es kernel-checked; `H4` es una **hipótesis analítica
   abierta, no falsa**.  Para `m=1`, el factor `p=2` es `2`, así que
   `E(w)=2C_2=1.3203236...>1.31`; el `main` es condicional a `H4`, no vacuo.
