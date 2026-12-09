@@ -282,6 +282,37 @@ The two open points are now cleanly separated:
 This separation is useful: it says the parity-barrier term is localized in the
 **source** average, while the target geometry is character-independent.
 
+## 3.9 Why the source stage may be feasible
+
+In the GRH proof the source forms and the twist are built from the host field and the
+integer `pi` with `pi * conjugate(pi) = N`.  They do **not** depend on the particular
+Dirichlet character whose prime sum is being extracted.  The Dirichlet character enters
+only at the final character average, through the choice of the retained family `K`
+inside the host group.
+
+In the released argument the retained family is a cyclic level: the primitive powers
+of one fixed character, with weights `1` and `c = 1/(3o+1)`.  For the Goldbach problem
+we want the retained family to be the **full odd-character group modulo N**.  The
+orthogonality identity for the full group is exactly the Plancherel identity verified
+in Lean (`oddCharPlancherel`); the weights become uniform, and the final average is the
+Li--Liu moment `A_N`.
+
+This suggests that the source stage is a finite character-count problem, not a new
+theta-lift construction:
+
+1. keep the source forms, the twist and the theta-lift chain of the GRH proof;
+2. replace the cyclic retained family by the full odd-character group modulo `N`;
+3. redo the orthogonality/weights (finite algebra, Plancherel);
+4. the resulting prime sum is `A_N`.
+
+The analytic input (divisibility, heights, covolume comparison) is unchanged.  The
+remaining question is whether the main term of the covolume comparison, after the
+full-family average, is the Li--Liu singular series and whether the error is still
+`N^{1/2+eps}`.
+
+This is the most optimistic reading of the host-group adaptation, and it is the next
+calculation to attempt.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
