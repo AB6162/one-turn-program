@@ -125,6 +125,33 @@ precisely the structure of the Li--Liu kernel
 two-variable theta lift whose archimedean/height comparison has the same main-term
 cancellation as the GRH proof.
 
+## 3.4 The Rankin--Selberg theta lift
+
+The local factor of the Li--Liu kernel is
+
+```
+(L'/L)(s, chi) * (L'/L)(z, chi^{-1}),
+```
+
+whose local factor at an unramified prime is `|1 - chi(p) p^{-s}|^{-2}`.  This is the
+Rankin--Selberg local factor of `chi x chi^{-1}`, not the square of a single
+one-variable lift.  The correct two-variable construction should therefore be a
+theta lift for the Rankin--Selberg product, with the diagonal cycle in
+`U(1) x U(1)` (or a higher-rank unitary group) as the arithmetic input.
+
+The open comparison is:
+
+1. construct the two-variable theta lift whose Fourier coefficients are
+   `Lambda(n) Lambda(m)` with the constraint `n + m = N`;
+2. compute its archimedean size (the analogue of `j!` in the rank-one toy);
+3. compute its divisibility at inert primes (the analogue of
+   `j(p^{-1}+p^{-3}+...)`, now with the interaction of the two characters);
+4. show that the main terms cancel and the remainder is `O(N^{1/2+eps})`.
+
+The tensor-product collapse shows that step 1 cannot be a product of two independent
+one-variable lifts.  The interaction must be built into the theta correspondence, and
+the Rankin--Selberg local factor is the natural candidate.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
