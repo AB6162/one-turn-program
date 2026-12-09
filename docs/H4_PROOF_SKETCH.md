@@ -103,7 +103,10 @@ proves the first clause.
 * The first clause is proved at paper level, conditional on the finite product
   certificate `P_0` (a rational interval computation).
 * The second and third clauses of `H4` are not proved here.  They are
-  numerically consistent for the tested `m` and `D=10^6`.
+  numerically consistent for the tested `m` and `D=10^6`, including the
+  primorial `2·3·5·...·41 = 304250263527210` (which is allowed by the size
+  constraint `(2m)^3 < (D+1)^8` for `D=10^6`): `Ew=6.857716288`,
+  `Eabs/Ew=1.010052`, `Esqrt/Ew=33.163758 < 61.980642`.
 * This is not a Lean proof, and it is not a proof of Goldbach.  It removes one
   of the three `H4` clauses as a conceptual obstruction; the remaining `H4`
   clauses and the `H3`/Mertens-rate issues are separate.

@@ -57,14 +57,14 @@ def main() -> None:
     primes = primes_upto(D)
     third_const = (98.0 / 5.0) * math.exp(math.log(D) / 12.0)
     print(f"D={D} primes={len(primes)} third_const={third_const:.6f}")
-    print("m        Ew           Eabs/Ew     Esqrt/Ew    H4")
-    for m in [1, 3, 5, 7, 15, 30030, 510510]:
+    print("m                     Ew           Eabs/Ew     Esqrt/Ew    H4")
+    for m in [1, 3, 5, 7, 15, 30030, 510510, 304250263527210]:
         Ew, Eabs, Esqrt = audit(m, D, primes)
         ok1 = 1.31 < Ew
         ok2 = Eabs <= 2.17 * Ew
         ok3 = Esqrt <= third_const * Ew
         print(
-            f"{m:<8} {Ew:<12.9f} {Eabs/Ew:<11.6f} {Esqrt/Ew:<11.6f} "
+            f"{m:<21} {Ew:<12.9f} {Eabs/Ew:<11.6f} {Esqrt/Ew:<11.6f} "
             f"{ok1}/{ok2}/{ok3}"
         )
     print("\nNote: for m=1 the p=2 factor is 2, so Ew -> 2*C2 = 1.3203236...")
