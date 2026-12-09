@@ -208,6 +208,15 @@ B(x) ≤ -1.254        para todo x ≥ 59.                  (3.2)
 Numéricamente `B(x)≤-1.254` para `59≤x≤2·10^7`; el límite es `-1.3203`, así
 que el margen es `0.066`.  **Este es el input analítico central.**
 
+**Caveat verificado (2026-12-09):** el término de un primo medio aislado puede
+ser positivo si `n` también es divisible por `3,5,7`.  Ejemplo calculado:
+`D=10^6`, `p=111119`, `n=2·3·5·7·p`; el término `R_p(D)` vale
+`≈ +1.05·10^{-4}` (con `A(9;105)=1`, `C(9;105)=0`), no negativo.  Por tanto el
+lema de primos medios **no es independiente**: hay que combinarlo con el
+trade-off de primos pequeños.  La conjetura de dominación (2.2) sigue siendo el
+enunciado exacto; la reducción a `B(x)≤-1.254` es sólo la parte sin acoplamiento
+con `3,5,7`.  Esto refuerza el gate G2.
+
 La verificación segmentada en Python (`numerics/verify_B_python.py`) da un
 detalle importante: el máximo de `B(x)` para `x≥59` es
 
