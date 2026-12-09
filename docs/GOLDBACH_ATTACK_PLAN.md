@@ -244,6 +244,12 @@ trade-off de primos pequeños.  La conjetura de dominación (2.2) sigue siendo e
 enunciado exacto; la reducción a `B(x)≤-1.254` es sólo la parte sin acoplamiento
 con `3,5,7`.  Esto refuerza el gate G2.
 
+Sin embargo, la corrección **completa** para ese mismo `n` es negativa:
+calculando `S(n,10^6)-B(10^6)` con el sieve exacto se obtiene
+`R(23334990,10^6)≈-2.9035`.  El término positivo aislado del primo medio queda
+absorbido por los términos negativos de `3,5,7`.  La dominación no se rompe en
+este caso; el acoplamiento es real pero el trade-off lo compensa.
+
 La verificación segmentada en Python (`numerics/verify_B_python.py`) da un
 detalle importante: el máximo de `B(x)` para `x≥59` es
 
