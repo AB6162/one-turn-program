@@ -209,4 +209,17 @@ theorem oddCharSum_weighted (a b : ZMod N → ℂ) :
             - (∑ m : ZMod N, if IsUnit m then a (-m) * b m else 0)) := by
           rw [← Finset.mul_sum, Finset.sum_sub_distrib]
 
+/-- The Plancherel form of the Li--Liu projection: the odd-character moment of a finite
+function is the diagonal minus the reflection correlation.  This is the finite algebraic
+content of the identity `G(N) = D(N) - P(N)` in Li--Liu (2.1)--(2.2). -/
+theorem oddCharPlancherel (a : ZMod N → ℂ) :
+    2 * (∑ m : ZMod N,
+          if IsUnit m then (starRingEnd ℂ) (a m) * ∑ n, a n * oddCharSum N n m else 0)
+      = (N.totient : ℂ) *
+          ((∑ m : ZMod N,
+              if IsUnit m then a m * (starRingEnd ℂ) (a m) else 0)
+            - (∑ m : ZMod N,
+              if IsUnit m then a (-m) * (starRingEnd ℂ) (a m) else 0)) := by
+  simpa using oddCharSum_weighted a (fun m => (starRingEnd ℂ) (a m))
+
 end OneTurn
