@@ -69,6 +69,62 @@ for `m`, with the constraint `n + m = N` imposed by a delta kernel.  The theta-l
 would then have length comparable to `N` in each row, and the determinant would count
 pairs with multiplicity.
 
+## 3.1 What the rank-one toy says
+
+Banks' expository account of the GRH proof (arXiv:2612.09198, Section 2.3) isolates the
+mechanism with one derivative.  For an elliptic curve with CM by `K`, let
+`alpha_j = u^{(j)}(0)`, where `u` is the inverse formal logarithm.  Then:
+
+* size: `2 log |alpha_j| <= 2 log j! + O(j)`;
+* divisibility: at an inert prime `p`, `alpha_j` is divisible by
+  `p^{j(p^{-1}+p^{-3}+...)-O(log j/log p)}`.
+
+The product formula gives
+
+```
+j * sum_{n <= j} Lambda(n)(1 - chi_d(n))/n  <=  2 log j! + O(j),
+```
+
+which is an upper bound for a one-variable prime sum.  The factor two is too large;
+the full proof replaces the single derivative by a chain of `m` theta lifts, with
+`m ~ sqrt(x)`, and the factor `1/m` produces the exponent `1/2`.
+
+## 3.2 The chain-length budget is compatible with BSH
+
+The chain length in the GRH proof is constrained by
+
+```
+m^2 <= x * (log x)^O(1),
+```
+
+because the local loss at one lift grows like `m`, and the total loss over `m` lifts
+grows like `m^2`, while the budget is of size `x`.  This is exactly the constraint
+that produces `m ~ sqrt(x)` and the error `x^{1/2+eps}`.
+
+For a bilinear Goldbach sum of size `N`, the same budget reads `m^2 <= N`, so a chain
+of length `m ~ sqrt(N)` is compatible with an error `N^{1/2+eps}`.  The exponent in
+BSH is therefore not the obstruction.
+
+## 3.3 The tensor-product collapse
+
+The naive two-row construction, taking the tensor product of two one-variable theta
+lifts of orders `j_1` and `j_2`, does **not** give a pair correlation.  The product
+`alpha_{j_1} alpha_{j_2}` has:
+
+* size `j_1! j_2!`;
+* divisibility at an inert prime `(j_1+j_2)(p^{-1}+p^{-3}+...)`.
+
+The product formula then gives the one-variable bound with total order `j_1+j_2`, not
+a sum over pairs `n+m=N`.  The tensor product collapses to a linear estimate.
+
+The correct object must therefore be a **Rankin--Selberg / theta lift with a
+conjugate-character interaction**: the local factor must be `|L_p|^2` (or a product
+of two distinct characters), not the square of a single one-variable lift.  This is
+precisely the structure of the Li--Liu kernel
+`L'/L(1/2+s, chi) * L'/L(1/2+z, chi^{-1})`.  The open problem is to build the
+two-variable theta lift whose archimedean/height comparison has the same main-term
+cancellation as the GRH proof.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
