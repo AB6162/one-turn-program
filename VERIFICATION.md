@@ -15,6 +15,7 @@ lake env lean -j 1 -o OneTurn/DenseLimit.olean OneTurn/DenseLimit.lean
 lake env lean -j 1 -o OneTurn/AffineKernel.olean OneTurn/AffineKernel.lean
 lake env lean -j 1 -o OneTurn/HarmonicCushion.olean OneTurn/HarmonicCushion.lean
 lake env lean -j 1 -o OneTurn/LiuLiuProjection.olean OneTurn/LiuLiuProjection.lean
+lake env lean -j 1 -o OneTurn/HostGroup.olean OneTurn/HostGroup.lean
 ```
 
 Both exit with code `0`. The axiom audit was run with
@@ -34,6 +35,7 @@ Both exit with code `0`. The axiom audit was run with
 #print axioms OneTurn.oddCharSum_projection
 #print axioms OneTurn.oddCharSum_weighted
 #print axioms OneTurn.oddCharPlancherel
+#print axioms OneTurn.inflateDirichlet_injective
 ```
 
 ## Output (verbatim)
@@ -53,6 +55,7 @@ Both exit with code `0`. The axiom audit was run with
 'OneTurn.oddCharSum_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.oddCharSum_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneTurn.oddCharPlancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTurn.inflateDirichlet_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Statements (verbatim from Lean)
