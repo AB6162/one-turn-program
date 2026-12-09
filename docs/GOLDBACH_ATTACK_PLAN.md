@@ -7,14 +7,14 @@
 > **descomposición de paridad ya desarrollada en `parity-constant`**, que es
 > exactamente el mismo objeto que el certificado `H3` de la reducción `R2`.
 
-> **CORRECCIÓN CRÍTICA (2026-12-09, tarde): la reducción `R2` es VACUA.**
-> `H4` es falsa: para `m=1`, `E(w)=∏_{p≤D,p odd}(1-1/(p-1)^2)→C_2=0.66016...`,
-> mientras `H4` exige `131/100 < E(w)`.  Por tanto `R2.main` no prueba Goldbach;
-> es una implicación con antecedente falso.  La descomposición de
-> `parity-constant` sigue siendo válida, pero `H3` por sí sola no da Goldbach
-> sin una reducción válida.  La ruta principal se pivota al **Track C
-> (Bombieri–Vinogradov → Li–Liu `S`)** y a la **reparación del factor 2 de
-> `R2`**; el certificado `H3` queda como subproyecto.  Ver §2.0.
+> **Retractación de una falsa alarma (2026-12-09, tarde).**  Un borrador
+> anterior afirmó que `H4` era falsa porque para `m=1` se obtenía
+> `E(w)=C_2=0.66016...<1.31`.  Ese cálculo omitió el factor `p=2`: para `m=1`,
+> `2∣2m`, el factor local es `1+1/2+1/4+...=2`, y el producto correcto es
+> `E(w)=2C_2=1.3203236...>1.31`.  Por tanto `H4` **no** es falsa; sigue siendo
+> una hipótesis analítica abierta, y la reducción `R2` es condicional a ella,
+> no vacua.  El plan mantiene `R2`/`parity-constant` como ruta principal, con
+> la corrección de la tasa de Mertens (§4.1) y las rutas A′/B′.
 
 ---
 
@@ -51,7 +51,7 @@ de Hadamard ni la aplicación aritmética completa.
 | `one-turn ⇔ L(1/2,χ)≠0` para `q>97` bajo RH | `docs/CHOWLA_OBSTRUCTION.md` | Paper-level, usa Hadamard + cota de ceros |
 | Fórmula exacta del límite de `S(n,D)` | `parity-constant/paper/parity_constant.md` §4 | Paper-level, usa PNT |
 | Descomposición exacta `S=B+R` | `parity-constant/paper/parity_constant.md` §5.2.2 | Paper-level |
-| Reducción `R2` de Goldbach a `H1,H2,H3,H4` | wiki LTS, declaraciones 959600/959520 | Kernel-checked, pero **`H4` es falsa** (m=1): `main` vacuo |
+| Reducción `R2` de Goldbach a `H1,H2,H3,H4` | wiki LTS, declaraciones 959600/959520 | Kernel-checked; `H4` es hipótesis analítica abierta (no falsa) |
 | Núcleo algebraico de `parity-constant` (convolución, factores locales, hipérbola) | R2, declaraciones 959470–959512 | Kernel-checked en Lean (wiki) |
 | Reducción de Bombieri–Vinogradov a `H1,H2` | wiki LTS, declaración 842942 | Kernel-checked en Lean (wiki) |
 
@@ -134,38 +134,22 @@ legible; el punto pendiente es hacerla Lean.
 
 ## 2. La ruta principal: `S = B + R`
 
-### 2.0 La reducción `R2` está rota: `H4` es falsa
+### 2.0 Estado de la reducción `R2`: `H4` no es falsa
 
-Antes de usar la descomposición hay que arreglar la reducción.  En `H4`, tomar
-`m=1` y `D≥10^9`.  Para todo primo impar `p≤D`, `p∤2m`, así que el factor local
-es `1 - 1/(p-1)^2` y
+Un cálculo anterior omitió el factor `p=2` en `H4`.  Para `m=1`, `2∣2m`, el
+factor local de `p=2` es `1+1/2+1/4+...=2`, y el producto correcto es
+`E(w)=2C_2=1.3203236...>1.31`.  El segundo y tercer clauses también se cumplen
+(`E(|w|)/E(w)≈2.1407≤2.17`; `E(|w|√p^i)/E(w)≈7.10`, muy por debajo de la
+constante del tercer clause para `D≥10^6`).  Por tanto `H4` **no** es falsa;
+es una hipótesis analítica abierta, y la reducción `R2` es condicional a ella,
+no vacua.  El “fix del factor 2” no es necesario; la falsa alarma queda
+retractada.
 
-```
-E(w) = ∏_{p≤D, p odd} (1 - 1/(p-1)^2) → C_2 = 0.6601618158...
-```
-
-El primer clause de `H4` pide `131/100 = 1.31 < E(w)`, que es falso.  Por tanto
-`H4` no es un teorema; `R2.main` es una implicación vacuamente verdadera y no
-prueba Goldbach.  El factor que falta es `2`: la suma de paridad es
-`2C_2 = 1.3203...`, mientras que la función `h` de `R2` suma `C_2`.  El lema
-`boxed_coefficients` concluye `13/10 < H` con `H=∑ h`, que también es falso para
-`m=1`.
-
-Consecuencia: **la descomposición `S=B+R` y el certificado `H3` siguen siendo
-enunciados válidos, pero no basta con probar `H3`**: hace falta una reducción
-válida de `H3` a Goldbach.  Hay dos salidas:
-
-1. **Reparar `R2`:** introducir el factor `2` en `H4`/`boxed_coefficients`
-   (o en la normalización de `h`) y volver a verificar la cadena.  Es un bug
-   algebraico, no necesariamente fatal; el resto de la maquinaria puede
-   sobrevivir.
-2. **Track C (principal mientras tanto):** usar la reducción de
-   Bombieri–Vinogradov a `H1` (GRH, ya probada) + `H2` (segundo momento de
-   large sieve), y adaptar `H2` al promedio de caracteres impares de Li–Liu.
-   Esta reducción no tiene un `H4` falso.
-
-Hasta que `R2` se repare, el certificado `H3` es un subproyecto, no la ruta
-principal.
+La única corrección real es la **tasa de Mertens** (§4.1): la cota
+`ε(y)=O(y^{-1/2}log^2 y)` no está en la literatura.  Por tanto la ruta
+principal sigue siendo `R2`/`parity-constant`, pero el input analítico que hay
+que probar es A′ (extender `transfer_large`/`H4` a `D_0≤1500`) o B′
+(dominación directa con cotas finas de `A(k;m)`).
 
 Definir
 
@@ -564,22 +548,22 @@ Tests de falsación:
   máximo en `x=1417` (margen `1.41·10^{-4}`).  Es evidencia, no prueba para
   todo `x`.
 * La dominación de la corrección (2.2) y la envolvente siguen abiertas.
-* La reducción `R2` es kernel-checked **pero `H4` es falsa** (`m=1`,
-  `E(w)→C_2=0.66016<1.31`), luego `R2.main` es vacuo y **no** prueba Goldbach.
-  `H1/H2` son teoremas publicados; el problema es el factor `2` perdido en
-  `H4`/`boxed_coefficients`.
-* Goldbach sigue abierto.  La ruta principal mientras tanto es el **Track C**
-  (Bombieri–Vinogradov → Li–Liu `S`), que no tiene un `H4` falso.  La
-  reparación del factor `2` de `R2` es un subproyecto prioritario; si se
-  arregla, el certificado `H3` vuelve a ser útil.
+* La reducción `R2` es kernel-checked; `H4` es una **hipótesis analítica
+  abierta, no falsa**.  Para `m=1`, el factor `p=2` es `2`, así que
+  `E(w)=2C_2=1.3203236...>1.31`; el `main` es condicional a `H4`, no vacuo.
+  La falsa alarma del factor `2` queda retractada.
+* Goldbach sigue abierto.  La ruta principal sigue siendo
+  `R2`/`parity-constant`; el **Track C** (Bombieri–Vinogradov → Li–Liu `S`) es
+  paralelo.  La prioridad es A′ (extender `transfer_large`/`H4` a `D_0≤1500`)
+  o B′ (dominación directa con cotas finas de `A(k;m)`).
 * La ruta C′ (nueva tasa de Mertens) es un teorema nuevo, no una consecuencia
-  de RH; sólo tiene sentido si Track C y la reparación de `R2` fallan.
+  de RH; sólo tiene sentido si A′/B′ fallan.
 
 El objetivo del plan es producir una cadena verificada que termine en Goldbach.
-La prioridad actual es: (1) reparar `R2` o encontrar otra reducción válida de
-`H3`; (2) Track C (BV → Li–Liu).  La matemática nueva necesaria sigue siendo
-la dominación de la corrección o el segundo momento de BV; ambas tienen un
-enunciado preciso y datos numéricos que las hacen falsables.
+La prioridad actual es: (1) A′/B′ para `H3`; (2) Track C (BV → Li–Liu).  La
+matemática nueva necesaria sigue siendo la dominación de la corrección o el
+segundo momento de BV; ambas tienen un enunciado preciso y datos numéricos que
+las hacen falsables.
 
 ---
 

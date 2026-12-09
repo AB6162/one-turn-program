@@ -524,10 +524,11 @@ the separate one-turn/Chowla track; the Li--Liu projection identity is the
 bridge for the Bombieri--Vinogradov track.  The BSH theta-lift program remains
 an exploratory fallback, not the main route.
 
-**Critical correction (2026-12-09):** the `R2` main is vacuous because `H4` is
-false.  For `m=1`, `E(w)=∏_{p≤D,p odd}(1-1/(p-1)^2)→C_2=0.66016...`, while
-`H4` requires `131/100 < E(w)`.  The missing factor is `2`: the parity sum is
-`2C_2=1.3203...`.  Therefore proving `H3` alone is not enough without a valid
-reduction.  The priority is to repair the factor `2` in `R2` (or find another
-reduction of `H3` to Goldbach); meanwhile the primary analytic track is
-Bombieri–Vinogradov → Li–Liu `S`.
+**Correction of a false alarm (2026-12-09):** an earlier note claimed that the
+`R2` main is vacuous because `H4` is false.  That computation omitted the prime
+`p=2`: for `m=1`, `2 ∣ 2m`, so the local factor is `2`, and
+`E(w)=2C_2=1.3203236...>1.31`.  Therefore `H4` is **not** false; it is an open
+analytic hypothesis, and `R2.main` is conditional on it, not vacuous.  The
+factor-2 repair is unnecessary.  The valid correction that remains is the
+Mertens-rate issue (`docs/GOLDBACH_ATTACK_PLAN.md` §4.1).  The primary route
+stays `R2`/`parity-constant`; the Bombieri–Vinogradov track is parallel.

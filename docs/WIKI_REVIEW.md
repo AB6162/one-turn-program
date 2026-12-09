@@ -211,27 +211,23 @@ global minimality proof.  Any claim that Goldbach is reduced to "just a finite
 check" must include that global minimality proof; without it, `H3` remains an
 open parity statement.
 
-**Critical correction (2026-12-09): `H4` is false, so the `R2` main is
-vacuous.**  Take `m = 1` and any `D ≥ 10^9`.  In `H4`, for every odd prime
-`p ≤ D` one has `p ∤ 2m`, so the local factor is
+**Correction of a false alarm (2026-12-09).**  An earlier draft claimed that
+`H4` is false because for `m=1` one gets `E(w)=∏_{p≤D,p odd}(1-1/(p-1)^2)=C_2
+= 0.66016... < 1.31`.  That computation omitted the prime `p=2`.  In `H4`, for
+`m=1`, `2 ∣ 2m`, so `w(2,i)=1/2^i` and the local sum is
+`1+1/2+1/4+...=2`.  The correct product is
 
 ```
-1 - 1/(p-1)^2,
+E(w) = 2 · ∏_{p≤D, p odd}(1 - 1/(p-1)^2) = 2C_2 = 1.3203236... > 1.31,
 ```
 
-and therefore
-
-```
-E(w) = ∏_{p ≤ D, p odd} (1 - 1/(p-1)^2) → C_2 = 0.6601618158...,
-```
-
-which is **less than `131/100 = 1.31`**.  The first clause of `H4` fails for
-`m=1` (indeed `E(w) < 1` for every `D`).  Hence `H4` is not a true hypothesis;
-the theorem `R2.main : H1 → H2 → H3 → H4 → Goldbach` is vacuous and does not
-prove Goldbach.  The missing factor is exactly `2`: the parity sum is
-`2C_2 = 1.3203...`, while the `R2` function `h` sums to `C_2`.  The `R2` chain
-needs a factor-2 repair before it can be used.  This also means the wiki
-frontier's `H3` is not the only gap: `H4` is false as stated.
+with margin `0.0103`.  The second and third clauses also hold for `m=1`
+(`E(|w|)/E(w) ≈ 2.1407 ≤ 2.17`; `E(|w|√p^i)/E(w) ≈ 7.10`, well below the
+third constant for `D≥10^6`).  Therefore `H4` is **not** false; the earlier
+"vacuous R2" claim was a false alarm and is retracted.  `H4` remains an open
+analytic hypothesis (not proved in the wiki), but it is numerically consistent
+and the `R2` main is conditional on it, not vacuous.  The factor-2 repair
+proposed in the false-alarm note is unnecessary.
 
 ---
 
