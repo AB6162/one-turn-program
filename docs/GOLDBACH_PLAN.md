@@ -62,6 +62,19 @@ The paper defines, for each even N:
 Hypothesis S is a zero-free region for `X_N`, equivalently a bound on `||T_N||`
 much stronger than the bound `||T_N|| ≪ (log N)^2` that GRH alone gives.
 
+## 2.1 Formal status of the reduction
+
+The Li--Liu conditional theorem has already been formalized in Lean:
+
+* `subfish-zhou/conditional-goldbach-lean`: 102 reviewed declarations, 38 named results,
+  275 Lean files, comparator-checked.  The main theorems are
+  `theorem_1_1` (GRH + S ⇒ weighted Goldbach asymptotic) and `theorem_1_2`
+  (GRH + R ⇒ sharper error), both with the spectral hypothesis as an explicit
+  hypothesis.  The formalization does **not** prove S or R.
+
+So the formal chain is not the bottleneck.  The bottleneck is the analytic
+Hypothesis S.
+
 ## 3. What is actually missing
 
 The gap is **not** GRH, and it is **not** the abc/Vojta/Mordell circle.  The gap is a
