@@ -140,7 +140,10 @@ Un cálculo anterior omitió el factor `p=2` en `H4`.  Para `m=1`, `2∣2m`, el
 factor local de `p=2` es `1+1/2+1/4+...=2`, y el producto correcto es
 `E(w)=2C_2=1.3203236...>1.31`.  El segundo y tercer clauses también se cumplen
 (`E(|w|)/E(w)≈2.1407≤2.17`; `E(|w|√p^i)/E(w)≈7.10`, muy por debajo de la
-constante del tercer clause para `D≥10^6`).  Por tanto `H4` **no** es falsa;
+constante del tercer clause para `D≥10^6`).  El script `scripts/verify_h4.py`
+reproduce estos valores y comprueba los tres clauses para
+`m=1,3,5,7,15,30030,510510` en `D=10^6` (todos `True/True/True`).  Por tanto
+`H4` **no** es falsa;
 es una hipótesis analítica abierta, y la reducción `R2` es condicional a ella,
 no vacua.  El “fix del factor 2” no es necesario; la falsa alarma queda
 retractada.
