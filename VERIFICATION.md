@@ -138,11 +138,12 @@ lake env lean -j 1 -o OneTurn/LiuLiuProjection.olean OneTurn/LiuLiuProjection.le
 lake env lean -j 1 -o OneTurn/HostGroup.olean OneTurn/HostGroup.lean
 lake env lean -j 1 -o OneTurn/ParityConstant.olean OneTurn/ParityConstant.lean
 lake env lean -j 1 -o OneTurn/TotientMoebius.olean OneTurn/TotientMoebius.lean
+lake env lean -j 1 -o OneTurn/LogProduct.olean OneTurn/LogProduct.lean
 ```
 
-All ten exit with code `0` (only style warnings in `LiuLiuProjection.lean`
+All eleven exit with code `0` (only style warnings in `LiuLiuProjection.lean`
 and `HostGroup.lean`).  The `#print axioms` audit over the fifteen theorems
-listed above plus the five new theorems again gives
+listed above plus the seven new theorems again gives
 
 ```
 [propext, Classical.choice, Quot.sound]
@@ -168,7 +169,18 @@ OneTurn.TotientMoebius.g_zeta_eq_h
 
 and proves the Möbius--totient divisor identity
 `∑_{e ∣ d} μ(e)^2 / φ(e) = d / φ(d)` for `d > 0`, over `ℚ`.  This was the
-small missing lemma identified in the Mathlib audit.  The `.olean` files were
+small missing lemma identified in the Mathlib audit.
+
+The new file `OneTurn/LogProduct.lean` contains
+
+```
+OneTurn.LogProduct.one_add_sum_le_prod
+OneTurn.LogProduct.one_add_log_le_prod_primeFactors
+```
+
+and proves the domination `1 + log d ≤ ∏_{p^a || d}(1 + a log p)` used to
+repair the referee's gap in Lemma 3.2 of the parity-constant note.  The
+`.olean` files were
 placed in `.lake/build/lib/lean/OneTurn/` for the audit and are not committed.
 
 The numerical scripts of the companion repository `parity-constant` were also

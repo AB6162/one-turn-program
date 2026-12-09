@@ -205,3 +205,19 @@ imply (5.9), even if proved.
    \(n\le3\cdot10^8\)” claim.
 8. Add the missing references (Bruckman 2001, OEIS A005597) and fix the typos
    `rac` and the tab character in line 58.
+
+## 6. Status update (2026-12-09)
+
+* **Lemma 3.2 fix is now Lean-verified.**  `OneTurn/LogProduct.lean` proves
+  `one_add_sum_le_prod` and
+  `one_add_log_le_prod_primeFactors`, i.e.
+  `1 + log d ≤ ∏_{p^a || d}(1 + a log p)`, with standard axioms.  This closes
+  the minor multiplicity/domination gap in Lemma 3.2.
+* **`A(x;2) ≤ 1/12` is numerically verified for `10 ≤ x ≤ 10^9`.**
+  `parity-constant/numerics/verify_A.py 1000000000` gives
+  `max = 0.083333333333` at `x=10` and `A(10^9) = -0.000004020728...`;
+  the bound passes.  This is evidence, not a proof; the paper-level lemma is
+  still open.
+* The other referee gaps remain open: (5.5) for general `n`, the restricted
+  correction-domination conjecture for `n>3·10^8`, the `p≤√D` range, and the
+  small–middle cross terms (`{3,11}` etc.).
