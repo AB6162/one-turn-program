@@ -96,6 +96,32 @@ Consequences:
   nonvanishing conjecture (see `docs/CHOWLA_OBSTRUCTION.md`); it is also blocked by a
   binary/central nonvanishing problem, not by a zero-density estimate.
 
+## 3.1 Exact decomposition of the odd-character moment
+
+For `N = 2^k`, put
+
+```
+A_N(s) = (2/N) sum_{chi odd} |(L'/L)(1/2+s, chi)|^2.
+```
+
+Expanding the square and using the odd-character orthogonality (the Lean-verified
+`oddCharSum_projection`) gives the exact identity
+
+```
+A_N(s) = (phi(N)/N) * ( D_N(2s)
+          + sum_{n = m mod N, n != m} Lambda(n)Lambda(m)/(n m)^(1/2+s)
+          - sum_{n = -m mod N} Lambda(n)Lambda(m)/(n m)^(1/2+s) ).
+```
+
+The diagonal and the difference family are controlled by the Euler product and the
+Beta model.  The **sum family** `n + m = k N` is a shifted prime-pair correlation.
+For `s = c/log N` it is exactly the kind of binary prime-pair sum that the circle
+method and sieve methods cannot reach because of the parity barrier.
+
+This is the precise reason S is not a technical zero-density estimate: the moment
+`A_N` contains the prime-pair sum as a literal summand.  Any proof of S must
+control that summand, i.e. must break the parity barrier.
+
 ## 4. Work plan
 
 ### A. Formalize the exact projection identity
