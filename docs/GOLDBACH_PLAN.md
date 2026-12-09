@@ -262,3 +262,14 @@ The Lean assets in `OneTurn/` belong to the separate one-turn/Chowla track
 (`docs/CHOWLA_OBSTRUCTION.md`); they are verified, but they are not used by the
 `R2` parity-constant route.  The Li--Liu projection identity is the bridge for
 the parallel Bombieri--Vinogradov track in `docs/WIKI_REVIEW.md` §3.
+
+**Critical correction (2026-12-09):** the `R2` reduction is vacuous because
+`H4` is false.  For `m=1`, `E(w)=∏_{p≤D,p odd}(1-1/(p-1)^2)→C_2=0.66016...`,
+while `H4` requires `131/100 < E(w)`.  The missing factor is `2`: the parity
+sum is `2C_2=1.3203...`, while the `R2` `h` sums to `C_2`.  Therefore
+`R2.main : H1 → H2 → H3 → H4 → Goldbach` is vacuous and does not prove
+Goldbach.  Proving `H3` alone is not enough without a valid reduction.  The
+priority is to repair the factor `2` in `R2` (or find another reduction of
+`H3` to Goldbach); meanwhile the primary analytic track is Bombieri–Vinogradov
+→ Li–Liu `S` (`docs/WIKI_REVIEW.md` §3).  The parity-constant work remains a
+valid study of `H3`, but it is a subproject, not the current route.

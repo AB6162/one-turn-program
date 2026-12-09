@@ -211,6 +211,28 @@ global minimality proof.  Any claim that Goldbach is reduced to "just a finite
 check" must include that global minimality proof; without it, `H3` remains an
 open parity statement.
 
+**Critical correction (2026-12-09): `H4` is false, so the `R2` main is
+vacuous.**  Take `m = 1` and any `D ≥ 10^9`.  In `H4`, for every odd prime
+`p ≤ D` one has `p ∤ 2m`, so the local factor is
+
+```
+1 - 1/(p-1)^2,
+```
+
+and therefore
+
+```
+E(w) = ∏_{p ≤ D, p odd} (1 - 1/(p-1)^2) → C_2 = 0.6601618158...,
+```
+
+which is **less than `131/100 = 1.31`**.  The first clause of `H4` fails for
+`m=1` (indeed `E(w) < 1` for every `D`).  Hence `H4` is not a true hypothesis;
+the theorem `R2.main : H1 → H2 → H3 → H4 → Goldbach` is vacuous and does not
+prove Goldbach.  The missing factor is exactly `2`: the parity sum is
+`2C_2 = 1.3203...`, while the `R2` function `h` sums to `C_2`.  The `R2` chain
+needs a factor-2 repair before it can be used.  This also means the wiki
+frontier's `H3` is not the only gap: `H4` is false as stated.
+
 ---
 
 ## 2. The Liouville–Goldbach theorem
