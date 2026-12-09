@@ -230,3 +230,35 @@ non-transfer argument, is in `docs/WIKI_REVIEW.md`.  The numerical audit is
 This does not prove Goldbach.  It identifies the `R2` parity certificate as the
 most direct remaining target, and it explains why the wiki frontier's
 `R1.H2.R1.H2` leaf is not a genuine reduction.
+
+### 5.1 The parity-constant decomposition (the actual route to `H3`)
+
+The same inequality `S(n,D(n)) < -1` is the subject of the companion repository
+`AB6162/parity-constant`.  Its note
+`paper/parity_constant.md` proves, at paper level and using the prime number
+theorem, the exact limit
+
+```
+lim_{D→∞} S(n,D)
+  = - (n/φ(n)) · ∏_{p∤n} (1 - 1/(p-1)^2),
+```
+
+so for even `n` the limit is at most `-2C_2 = -1.3203236...`.  It also proves the
+exact decomposition `S(n,D) = B(D) + R(n,D)`, defines the correction maximum
+`R_max(D)`, and reduces `H3` to:
+
+1. the correction-domination inequality `R(n,D(n)) ≤ R_max(D(n))`;
+2. the one-variable envelope `B(D) + R_max(D) < -1`;
+3. the uniform odd-sum bound `B(x) ≤ -1.254`, which is the analytic input
+   behind the middle-prime lemma.
+
+The numerical scan covers `n ≤ 3·10^8` with the same worst case
+`n = 185074 = 2·92537`.  The unified, audited plan is
+`docs/GOLDBACH_ATTACK_PLAN.md` (v2).  Its primary analytic target is
+`B(x) ≤ -1.254`, not a generic Perron bound: the parity-constant decomposition
+already supplies the exact main term and the combinatorial reduction.
+
+The Lean assets in `OneTurn/` belong to the separate one-turn/Chowla track
+(`docs/CHOWLA_OBSTRUCTION.md`); they are verified, but they are not used by the
+`R2` parity-constant route.  The Li--Liu projection identity is the bridge for
+the parallel Bombieri--Vinogradov track in `docs/WIKI_REVIEW.md` §3.

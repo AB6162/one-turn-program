@@ -1,0 +1,417 @@
+# Plan verificado de ataque a Goldbach (v2, 2026-12-09)
+
+> Corrección de rumbo: la v1 de este plan (PTT/Perron) era demasiado especulativa
+> y no integraba el trabajo que ya existe.  Esta v2 se basa en una auditoría de
+> los repositorios `one-turn-program` y `parity-constant`, distingue lo verificado
+> de lo paper-level y de lo numérico, y elige como ruta principal la
+> **descomposición de paridad ya desarrollada en `parity-constant`**, que es
+> exactamente el mismo objeto que el certificado `H3` de la reducción `R2`.
+
+---
+
+## 0. Auditoría: qué hay realmente
+
+### 0.1 Lean verificado (recompilado en esta sesión)
+
+Los ocho archivos de `OneTurn/` compilan con `lake env lean -j 1` y sus teoremas
+dependen sólo de `[propext, Classical.choice, Quot.sound]`:
+
+| Archivo | Teoremas principales | Estado |
+|---|---|---|
+| `OneTurn/Harmonic.lean` | `star_harmonic` | Lean verificado |
+| `OneTurn/AffineCore.lean` | `affine_m0_core` | Lean verificado |
+| `OneTurn/Convexity.lean` | `hasOneTurn_of_convex`, `star_of_ratio`, `star_of_moment_doubling` | Lean verificado |
+| `OneTurn/DenseLimit.lean` | `star_continuum`, `quadratic_core_cont` | Lean verificado |
+| `OneTurn/AffineKernel.lean` | `moment_second_difference_nonneg`, `star_affine_kernel` | Lean verificado |
+| `OneTurn/HarmonicCushion.lean` | `hF_nonneg`, `middle_quad_nonneg` | Lean verificado |
+| `OneTurn/LiuLiuProjection.lean` | `oddCharSum_projection`, `oddCharSum_weighted`, `oddCharPlancherel` | Lean verificado |
+| `OneTurn/HostGroup.lean` | `inflateDirichlet_injective` | Lean verificado |
+
+Comando de auditoría usado: compilación secuencial de los ocho archivos y
+`#print axioms` sobre los quince teoremas.  El alcance es el que declara
+`VERIFICATION.md`: **núcleos algebraicos**, no la identificación con productos
+de Hadamard ni la aplicación aritmética completa.
+
+### 0.2 Paper-level verificado por lectura (no Lean)
+
+| Resultado | Fuente | Estado |
+|---|---|---|
+| GRH para `L` de Dirichlet | Alpöge 2026, Lean FRO/Mathlib | Teorema formal externo verificado |
+| `one-turn ⇔ L(1/2,χ)≠0` para `q>97` bajo RH | `docs/CHOWLA_OBSTRUCTION.md` | Paper-level, usa Hadamard + cota de ceros |
+| Fórmula exacta del límite de `S(n,D)` | `parity-constant/paper/parity_constant.md` §4 | Paper-level, usa PNT |
+| Descomposición exacta `S=B+R` | `parity-constant/paper/parity_constant.md` §5.2.2 | Paper-level |
+| Reducción `R2` de Goldbach a `H1,H2,H3,H4` | wiki LTS, declaraciones 959600/959520 | Kernel-checked en Lean (wiki) |
+| Reducción de Bombieri–Vinogradov a `H1,H2` | wiki LTS, declaración 842942 | Kernel-checked en Lean (wiki) |
+
+### 0.3 Numérico verificado en esta sesión
+
+Ejecutados desde `parity-constant/numerics/`:
+
+* `verify_limit.py 1000000`: reproduce `B(D)` y el límite `-2C_2 =
+  -1.320323631693739`.
+* `verify_general.py 1000000`: reproduce la fórmula general para
+  `n=6,74,202,185074`.
+* `scan_parity.py 1000000`: `max S = -1.103046716136` en `n=185074`, `D=96`;
+  `max correction S-B(D) = 0.357291979861` en `n=52762`, `D=59`.
+
+El escaneo completo del autor cubre `n ≤ 3·10^8` (149.975.000 pares) con el
+mismo mínimo.  Es evidencia numérica fuerte, **no** una prueba formal.
+
+### 0.4 Lo que no se puede rescatar como prueba
+
+* `docs/PARITY_BREAKING.md` (BSH/theta-lift): programa, no teorema.  La
+  obstrucción de rango alto (§3.12) sigue vigente.
+* `docs/GOLDBACH_ATTACK_PLAN.md` v1 (PTT/Perron): conjetura de trabajo; la
+  constante de Perron no está controlada.
+* Los escaneos numéricos de `parity-constant`: evidencia, no certificado Lean.
+* El preprint Li–Liu: condicional a `S`/`R`; no es una prueba de Goldbach.
+
+---
+
+## 1. El objeto unificado
+
+Para `n ≥ 1`, `D ≥ 1`:
+
+```
+S(n,D) = ∑_{d≤D, (d,n)=1} μ(d) log(d)/φ(d).
+```
+
+La reducción `R2` usa `n = 2m` y
+
+```
+D(n) = isqrt( n div isqrt(isqrt(n)) ).
+```
+
+El certificado `H3` es exactamente
+
+```
+S(2m, D(2m)) < -1        para todo m > 40000.          (H3)
+```
+
+El peor caso conocido es
+
+```
+n = 185074 = 2·37·41·61,   D = 96,   S = -1.103046716...
+```
+
+### 1.1 Fórmula exacta del límite (paper-level, PNT)
+
+`parity-constant/paper/parity_constant.md`, Teorema (1.1):
+
+```
+lim_{D→∞} S(n,D)
+  = - (n/φ(n)) · ∏_{p∤n} (1 - 1/(p-1)^2).              (1.1)
+```
+
+Para `n=2`:
+
+```
+lim S(2,D) = -2C_2,   C_2 = ∏_{p>2}(1 - 1/(p-1)^2) = 0.6601618158...
+```
+
+y `2C_2 = 1.3203236316...`.  Para `n` par, `n/φ(n) ≥ 2` y el producto sobre
+`p∤n` es `≥` el producto sobre los impares, así que el límite es `≤ -2C_2`.
+Esto da el margen asintótico `0.3203`.
+
+La prueba de (1.1) usa la convolución de Dirichlet `f_n = h_n * μ`, la
+convergencia dominada y las estimaciones clásicas del PNT
+`∑_{m≤y} μ(m)/m → 0`, `∑_{m≤y} μ(m) log m/m → -1`.  Es una prueba corta y
+legible; el punto pendiente es hacerla Lean.
+
+---
+
+## 2. La ruta principal: `S = B + R`
+
+Definir
+
+```
+B(D) = S(2,D) = ∑_{d≤D, d odd} μ(d) log(d)/φ(d),
+R(n,D) = S(n,D) - B(D).
+```
+
+La descomposición exacta (paper §5.2.2) es
+
+```
+R(n,D) = ∑_{∅≠E⊆P} (1/φ(e)) [ log(e) A(D/e;e) + C(D/e;e) ],   (2.1)
+```
+
+donde `P` son los primos impares que dividen a `n`, `e=∏E`, y `A,C` son las
+sumas de Möbius-totient restringidas.  Para `D≥100` y primos `p>D/10`, sólo
+contribuye `E={p}`, con el término explícito `R_p(D)` de la fórmula (5.8) del
+paper.
+
+### 2.1 Conjetura de dominación de la corrección
+
+El paper define `R_max(D)` como el máximo de `∑_{p∈Q} R_p(D)` sobre conjuntos
+`Q` de primos `D/10<p≤D` con `∏Q ≤ n_max(D)/2`, conservando sólo términos
+positivos.  La conjetura es
+
+```
+R(n,D(n)) ≤ R_max(D(n))       para todo n par.          (2.2)
+```
+
+Verificada exhaustivamente para `n≤3·10^8` y en tests aleatorios hasta
+`D=10^5`; **no probada**.
+
+### 2.2 Envolvente de una variable
+
+Numéricamente (paper §5.2.2):
+
+```
+B(D) + R_max(D) ≤ -1.0820088968     para 59 ≤ D ≤ 1518,
+```
+
+con el máximo en `D=95`.  Para `427≤D≤3000` el máximo es `-1.2091374134` en
+`D=553`.  Si (2.2) y esta envolvente valen para todo `D≥59`, entonces
+
+```
+S(n,D(n)) = B(D(n)) + R(n,D(n))
+          ≤ B(D(n)) + R_max(D(n))
+          < -1,
+```
+
+que es `H3`.  Por tanto la ruta principal se reduce a:
+
+1. probar la dominación (2.2);
+2. probar la envolvente `B(D)+R_max(D)<-1` para todo `D≥59`.
+
+---
+
+## 3. Los dos lemas combinatorios
+
+El paper §5.2.3 descompone `P = S ∪ M ∪ L`, con
+`S⊆{3,5,7}`, `M⊆[11,D/10]`, `L⊆(D/10,D]`.  Para `m∈M`, `ℓ∈L` se tiene
+`mℓ>D`, así que `M` no interactúa con `L`; sólo `S` se acopla con `L`.
+
+### 3.1 Primos medios son inofensivos
+
+Para `S⊆[11,D/10]`, se conjetura
+
+```
+R(S,D) ≤ 0.                                             (3.1)
+```
+
+Para un primo `p>√D`, esto se reduce a
+
+```
+log(D/x)/12 + B(x) ≤ 0,     x = D/p ∈ [10, D/11],
+```
+
+y por tanto a la cota uniforme
+
+```
+B(x) ≤ -1.254        para todo x ≥ 59.                  (3.2)
+```
+
+Numéricamente `B(x)≤-1.254` para `59≤x≤2·10^7`; el límite es `-1.3203`, así
+que el margen es `0.066`.  **Este es el input analítico central.**
+
+### 3.2 Trade-off de primos pequeños
+
+Para cada uno de los ocho subconjuntos `S⊆{3,5,7}`, hay que comprobar que
+
+```
+R(S,D) + (contribución máxima de L acoplada) ≤ R_max(D).   (3.3)
+```
+
+Es una verificación finita de 8 casos, numéricamente holgada (por ejemplo, en
+`D=10^4`, `S={3,5,7}` da `-2.73` frente a `R_max=0.00648`).
+
+---
+
+## 4. El input analítico: `B(x) ≤ -1.254`
+
+El paper §5.2.4 da la descomposición exacta
+
+```
+B(D) + 2C_2
+  = ∑_{d≤D} h_2(d) ( I_d(D/d) + 1/d )
+    + ∑_{d>D} h_2(d)/d,                                 (4.1)
+```
+
+con `h_2 = f_2 * 1`, `f_2(m)=μ(m)m/φ(m)` para `m` impar, y
+
+```
+I_d(y) = ∑_{e≤y} μ(e) log(de)/(de).
+```
+
+El segundo sumando es una cola **firmada**; numéricamente es
+`≤3·10^{-5}` para `10^3≤X≤10^6`, mucho menor que la cola absoluta
+(`≈0.2` en `X=10^3`).  Para el primer sumando, se parte en `d≤√D` y
+`d>√D`; en `d≤√D` se usa
+
+```
+|I_d(y)+1/d| ≤ (1+log d)/d · ε(y),
+ε(y) = sup_{t≥y} (|M_1(t)| + |M_2(t)+1|),
+M_1(t)=∑_{e≤t} μ(e)/e,   M_2(t)=∑_{e≤t} μ(e)log(e)/e.
+```
+
+Bajo GRH, `ε(y)=O(y^{-1/2} log^2 y)`; la cola firmada se espera
+`O(X^{-1/2+ε})`.  Esto sugiere un error `O(D^{-1/4+ε})` para `B(D)+2C_2`.
+El paper concluye que para `D≥10^6` el error sería `<0.01` si las constantes
+se controlan, dando
+
+```
+B(D) ≤ -2C_2 + 0.01 = -1.3103... < -1.254.
+```
+
+**Tarea analítica central:** convertir este esquema en un teorema explícito.
+Hay dos variantes:
+
+* **A (GRH):** usar la GRH verificada para acotar `ε(y)` y la cola firmada
+  con constantes explícitas.  Target: `B(D)≤-1.254` para `D≥10^6`.
+* **B (incondicional):** usar una región libre de ceros explícita para `ζ`
+  (y las cotas de Ramaré) para obtener `B(D)≤-1.254` para `D≥D_0`, con
+  `D_0` quizá `10^8` o `10^9`.  La parte finita se cubre con el escaneo
+  certificado.
+
+La variante A es preferible porque la GRH ya es un teorema formal.  La
+dificultad es extraer constantes explícitas del proof de Alpöge; si no es
+posible, la variante B usa la literatura clásica explícita.
+
+---
+
+## 5. Verificación finita
+
+El escaneo `scan_parity.py`/`scan_parity_fast.cs` cubre `n≤3·10^8`.  Para una
+prueba formal hacen falta:
+
+1. **Rango pequeño `D<59`:** `n` es pequeño; se puede certificar con el mismo
+   método de bloques de la wiki (`finite_box`, `decide +kernel`) o con un
+   certificado de intervalos.
+2. **Rango `59≤D<D_0`:** si el input analítico sólo cubre `D≥D_0`, este rango
+   se certifica por bloques.  Para `D_0=10^6`, el número de bloques es grande
+   pero la función `B(D)+R_max(D)` es de una variable; se puede certificar con
+   intervalos y `norm_num`.
+3. **Rango `D≥D_0`:** lo cubre el input analítico.
+
+El escaneo numérico existente sirve como **test de falsación** y como fuente de
+los intervalos; no sustituye al certificado.
+
+---
+
+## 6. Ensamblaje con la reducción `R2`
+
+Una vez probado `H3` (vía §2–§5):
+
+1. `H1` y `H2` son los Teoremas 1.2 y 1.5 de Ramaré (2015).  Son teoremas
+   publicados; en la reducción LTS pueden quedar como hipótesis verdaderas y
+   no triviales, con crédito.
+2. `H4` es el producto de Euler finito.  Se prueba con las cotas explícitas de
+   Chebyshev/PNT que ya están en la wiki
+   (`Chebyshev.theta_explicit_lower_large`, `...upper_large`) y las identidades
+   locales del archivo `R2.H2.R1.H1.R1.H2.R3`.
+3. Se crea una reducción LTS
+   `H1_Ramaré → H2_Ramaré → Goldbach` usando `R2.main`, `H3` probado y `H4`
+   probado.
+4. Se compila sólo el archivo nuevo y se ejecuta `tools/oma.sh check` una vez.
+
+Si se quiere Goldbach incondicional en Lean, falta formalizar `H1`/`H2`
+(Ramaré).  Es un proyecto separado, pero la reducción ya sería un avance
+verificado.
+
+---
+
+## 7. Track B: one-turn / Chowla (activos verificados, no ruta principal)
+
+Los ocho archivos Lean y `CHOWLA_OBSTRUCTION.md` forman un track independiente:
+
+* Lean verificado: cojín armónico, núcleo afín, proyección de caracteres
+  impares, inyección al grupo de Alpöge.
+* Paper-level: bajo RH, `one-turn ⇔ L(1/2,χ)≠0` para `q>97`.
+* Consecuencia: el one-turn no es un atajo a Goldbach; contiene Chowla
+  cuadrático.  Este track se conserva como resultado estructural y como
+  infraestructura para el Track C, pero **no** es la ruta principal.
+
+El intento de adaptar el grupo de Alpöge al toro `U(1)^r` está obstruido por el
+rango `r ~ x^5` (docs/PARITY_BREAKING.md §3.12); no se reintenta sin una idea
+nueva para el rango.
+
+---
+
+## 8. Track C: segundo momento de Bombieri–Vinogradov
+
+La wiki tiene una reducción kernel-checked de BV a:
+
+* `H1` pointwise GRH-strength (disponible desde la GRH verificada);
+* `H2` segundo momento de large sieve:
+  ```
+  ∑_{d≤k} d·P(x,d) ≤ C (log(xk))^3 (x + x^{5/6}k + x^{1/2}k^2).
+  ```
+
+Plan:
+
+1. Probar `H2` con el large sieve y Vaughan (los lemas
+   `BombieriVinogradov.*` de la wiki contienen el bookkeeping).
+2. Adaptar el promedio sobre conductores `d≤k` al promedio sobre caracteres
+   impares de un `N` fijo, usando `OneTurn/LiuLiuProjection.lean`.
+3. Si la adaptación funciona, se obtiene una segunda vía a `S` y a Goldbach.
+
+Es un track paralelo; no bloquea la ruta principal.
+
+---
+
+## 9. Go/no-go y falsación
+
+| Gate | Criterio | Si falla |
+|---|---|---|
+| G1 | `B(x)≤-1.254` para `x≥X_0` con `X_0≤10^6` | Subir `X_0`; usar la variante incondicional; o el método de bloques |
+| G2 | Primos medios inofensivos (3.1) | Reforzar el análisis de pares/triples; o usar la ruta PTT |
+| G3 | Trade-off de 8 casos (3.3) | Verificación finita más fina; es el gate más probable de pasar |
+| G4 | Envolvente `B(D)+R_max(D)<-1` para `D≥59` | Certificado de intervalos en una variable |
+| G5 | `H3` formalizado en Lean | Reducción LTS con `H3` como hipótesis (no cierra Goldbach) |
+| G6 | `H4` + ensamblaje | Reducción con `H4` como hipótesis |
+
+Tests de falsación:
+
+* Ejecutar `scan_parity.py` hasta `3·10^8` y comparar el mínimo.
+* Buscar violaciones de (2.2) para `n>3·10^8` con `D` grande y primos
+  pequeños; el paper ya hizo tests aleatorios hasta `D=10^5`.
+* Comprobar `B(x)≤-1.254` en el mayor rango posible.
+* Comprobar el trade-off de los 8 casos para `D` en una malla amplia.
+
+---
+
+## 10. Estado honesto
+
+* La fórmula exacta del límite y la descomposición `S=B+R` están probadas a
+  nivel paper (PNT); no están en Lean.
+* La dominación de la corrección (2.2), la cota uniforme `B(x)≤-1.254` y la
+  envolvente son los huecos reales.
+* El escaneo numérico hasta `3·10^8` es evidencia, no prueba.
+* La reducción `R2` es kernel-checked; `H1/H2` son teoremas publicados;
+  `H4` es analítico.
+* Goldbach sigue abierto.  La diferencia con la v1 es que ahora la ruta tiene
+  una descomposición exacta, un minimizador conocido y una literatura numérica
+  reproducible, en lugar de una conjetura de Perron sin constantes.
+
+El objetivo del plan es producir una cadena verificada que termine en Goldbach:
+`H1_Ramaré + H2_Ramaré + H3_probado + H4_probado → Goldbach`.  La matemática
+nueva necesaria es la cota explícita de `B(x)` y la dominación de la corrección;
+ambas tienen un enunciado preciso y datos numéricos que las hacen falsables.
+
+---
+
+## 11. Criterios de éxito
+
+| Hito | Entregable | Verificación |
+|---|---|---|
+| H1 | Prueba paper-level de `B(x) ≤ -1.254` para `x ≥ X_0` | Proofread + scripts numéricos |
+| H2 | Prueba paper-level de primos medios inofensivos | Reduce a H1 + álgebra |
+| H3 | Prueba paper-level del trade-off de 8 casos | Verificación finita certificada |
+| H4 | Prueba paper-level de `B(D)+R_max(D)<-1` | Cálculo de una variable + intervalos |
+| H5 | Prueba paper-level de `S(n,D(n))<-1` para todo `n` par grande | H1–H4 + R2 |
+| H6 | Formalización Lean de `H3` | `lake env lean -j 1`, axiomas estándar |
+| H7 | `H4` formalizado y ensamblaje `R2` | `tools/oma.sh check` |
+| H8 | `H1`/`H2` de Ramaré formalizados | Goldbach incondicional en Lean |
+
+El orden no es rígido: H6 puede empezar con la fórmula exacta (1.1) y la
+descomposición `S=B+R`, que son las piezas más autocontenidas.  H8 es el
+proyecto más largo y no bloquea H5/H7: la reducción LTS puede dejar `H1`/`H2`
+como hipótesis publicadas.
+
+**Criterio de falsación:** si aparece un `n` con `S(n,D(n)) ≥ -1`, o una
+violación de `R(n,D(n)) ≤ R_max(D(n))`, o un `x` con `B(x) > -1.254` en el rango
+relevante, el plan se detiene y se revisa la descomposición.  Los scripts
+`scan_parity.py`, `verify_limit.py` y `verify_general.py` son los tests
+inmediatos.

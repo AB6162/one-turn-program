@@ -122,3 +122,49 @@ The harmonic-cushion application additionally uses, at paper level:
   `docs/CHOWLA_OBSTRUCTION.md`.
 
 None of these paper-level steps is claimed as Lean-verified.
+
+## Audit 2026-12-09 (this session)
+
+Recompiled every file sequentially with the pinned toolchain:
+
+```
+lake env lean -j 1 -o OneTurn/Harmonic.olean OneTurn/Harmonic.lean
+lake env lean -j 1 -o OneTurn/AffineCore.olean OneTurn/AffineCore.lean
+lake env lean -j 1 -o OneTurn/Convexity.olean OneTurn/Convexity.lean
+lake env lean -j 1 -o OneTurn/DenseLimit.olean OneTurn/DenseLimit.lean
+lake env lean -j 1 -o OneTurn/AffineKernel.olean OneTurn/AffineKernel.lean
+lake env lean -j 1 -o OneTurn/HarmonicCushion.olean OneTurn/HarmonicCushion.lean
+lake env lean -j 1 -o OneTurn/LiuLiuProjection.olean OneTurn/LiuLiuProjection.lean
+lake env lean -j 1 -o OneTurn/HostGroup.olean OneTurn/HostGroup.lean
+```
+
+All eight exit with code `0` (only style warnings in `LiuLiuProjection.lean`
+and `HostGroup.lean`).  The `#print axioms` audit over the fifteen theorems
+listed above again gives
+
+```
+[propext, Classical.choice, Quot.sound]
+```
+
+for every theorem.  The `.olean` files were placed in
+`.lake/build/lib/lean/OneTurn/` for the audit and are not committed.
+
+The numerical scripts of the companion repository `parity-constant` were also
+re-run:
+
+```
+python3 numerics/verify_limit.py 1000000
+python3 numerics/verify_general.py 1000000
+python3 numerics/scan_parity.py 1000000
+```
+
+Outputs matched the committed README: `B(D)` approaches
+`-2C_2 = -1.320323631693739`; the general formula matches for
+`n=6,74,202,185074`; and `scan_parity.py` gives
+`max S = -1.103046716136` at `n=185074`, `D=96`, with
+`max correction S-B(D) = 0.357291979861` at `n=52762`, `D=59`.
+
+This audit verifies the Lean algebraic cores and the reproducibility of the
+numerical parity data.  It does **not** verify the paper-level parity-constant
+formula in Lean, nor the correction-domination conjecture, nor `H3`, nor
+Goldbach.

@@ -499,3 +499,27 @@ Goldbach target.  The Liouville--Goldbach theorem is a real parity-breaking
 theorem for `λ`, but its rigidity proof uses complete multiplicativity and
 `λ(2n) = -λ(n)`, so it does not transfer to the prime indicator; see
 `docs/WIKI_REVIEW.md` §2.
+
+### 7.1 The audited route: parity-constant decomposition
+
+The `R2` parity certificate is the same inequality as the one studied in the
+companion repository `AB6162/parity-constant`.  That repository proves at paper
+level (using the PNT) the exact limit
+
+```
+lim_{D→∞} S(n,D)
+  = - (n/φ(n)) · ∏_{p∤n} (1 - 1/(p-1)^2) ≤ -2C_2 = -1.3203236...
+```
+
+for even `n`, and the exact decomposition `S(n,D) = B(D) + R(n,D)`.  It reduces
+`H3` to the correction-domination inequality `R(n,D(n)) ≤ R_max(D(n))`, the
+one-variable envelope `B(D)+R_max(D)<-1`, and the uniform odd-sum bound
+`B(x) ≤ -1.254`.  The numerical scan covers `n ≤ 3·10^8` with worst case
+`n = 185074 = 2·92537`, `D = 96`.
+
+The audited, prioritized plan is `docs/GOLDBACH_ATTACK_PLAN.md` (v2).  Its
+primary analytic target is `B(x) ≤ -1.254`; the older PTT/Perron idea is kept
+only as a fallback.  The Lean assets in `OneTurn/` are verified but belong to
+the separate one-turn/Chowla track; the Li--Liu projection identity is the
+bridge for the Bombieri--Vinogradov track.  The BSH theta-lift program remains
+an exploratory fallback, not the main route.

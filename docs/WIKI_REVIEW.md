@@ -185,6 +185,23 @@ minimized at `m = 92537` (or, more generally, that (P') holds for every
 `40000 < m` with `D(m) < 10^9`).  This is a concrete, finite-looking
 computer-assisted target, not a vague analytic conjecture.
 
+The same inequality is the subject of the companion repository
+`AB6162/parity-constant`.  Its note proves at paper level (using the PNT) the
+exact limit
+
+```
+lim_{D→∞} S(n,D)
+  = - (n/φ(n)) · ∏_{p∤n} (1 - 1/(p-1)^2) ≤ -2C_2 = -1.3203236...
+```
+
+for even `n`, and the exact decomposition `S(n,D) = B(D) + R(n,D)`.  It reduces
+`H3` to the correction-domination inequality `R(n,D(n)) ≤ R_max(D(n))`, the
+one-variable envelope `B(D)+R_max(D)<-1`, and the uniform odd-sum bound
+`B(x) ≤ -1.254`.  The numerical scan covers `n ≤ 3·10^8` with worst case
+`n = 185074 = 2·92537`.  The audited, prioritized plan is
+`docs/GOLDBACH_ATTACK_PLAN.md` (v2); its primary analytic target is
+`B(x) ≤ -1.254`, not a generic global minimization.
+
 ### 1.4 What the `R2` reduction does and does not give
 
 The `R2` chain is a genuine reduction of Goldbach to `H1`, `H2`, `H3`, `H4`.
