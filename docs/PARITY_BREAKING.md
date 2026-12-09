@@ -391,6 +391,36 @@ toric product might not have enough theta correspondence to make Theorem B true.
 is the next thing to check: whether the spanning argument survives on
 `U(1) x ... x U(1)`.
 
+## 3.12 Parameter mismatch: the target rank is not small
+
+Table 1 of the GRH proof (as reproduced in Banks, arXiv:2612.09198) fixes the scales
+
+```
+r ~ x^5,    k = r + 1 - m,    t = 5r,
+```
+
+where `x` is the length of the prime sum and `m ~ sqrt(x)` is the number of theta
+lifts.  The target is a **single high-rank unitary group** of rank `r ~ x^5`, not a
+product of rank-one factors.  The finite group is `Gbar = prod_w GL_r(F_w)`, which is
+highly nonabelian.
+
+The toric adaptation `U(1)^r` changes the representation theory completely:
+
+* the theta correspondence on `U(1)` is one-dimensional and loses the factor two in
+  divisibility (the rank-one toy);
+* the spanning Theorem B uses the representation theory of `GL_r` with `r ~ x^5`, not
+  of a product of `GL_1` factors;
+* the rank increase per lift is `t = 5r`, so the chain is designed for a high-rank
+  group.
+
+A maximal torus of `U(r)` is abelian, but the theta lift restricted to the torus is not
+the same as the theta lift on `U(r)`.  The toric adaptation would require a new proof
+of Theorems A, B and C for the torus, not a substitution of groups.
+
+This is a concrete parameter mismatch.  It does not prove that the adaptation is
+impossible, but it shows that the high rank is essential to the GRH proof and cannot be
+removed by simply taking a product of `U(1)` factors.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
