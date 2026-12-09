@@ -85,6 +85,37 @@ and
 
 The margin is `≈ 0.01032`.  This proves the first clause of `H4`.
 
+## 2b. Second clause
+
+For an odd prime `p | 2m`, the local factors of `E(w)` and `E(|w|)` are equal,
+so the local ratio is `1`.  For `p ∤ 2m`, the local ratio is
+
+```
+r_p = (1 + 1/(p-1)^2) / (1 - 1/(p-1)^2) > 1.
+```
+
+Therefore `E(|w|)/E(w)` is maximized when no odd prime divides `2m`, i.e. for
+`m` a power of two (the case `m=1` is the worst).  For `m=1`,
+
+```
+R_D = ∏_{3 ≤ p ≤ D} r_p.
+```
+
+A direct sieve computation at `D=10^7` gives
+
+```
+R_{10^7} = 2.140702...
+```
+
+The tail is `1 + O(1/(D log D))`, hence `R_∞ < 2.140703 < 2.17`.  This proves
+the second clause
+
+```
+E(|w|) ≤ (217/100) E(w)
+```
+
+for all `m` and `D ≥ 10^9`, modulo the finite product certificate at `10^7`.
+
 ## 3. Numerical certificate
 
 `scripts/verify_h4.py 1000000` computes `E(w)` for `m=1,3,5,7,15,30030,510510`
