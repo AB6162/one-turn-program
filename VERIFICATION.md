@@ -186,6 +186,12 @@ Outputs matched the committed README: `B(D)` approaches
 `max S = -1.103046716136` at `n=185074`, `D=96`, with
 `max correction S-B(D) = 0.357291979861` at `n=52762`, `D=59`.
 
+The `H4` Euler-product clauses were also audited numerically with
+`scripts/verify_h4.py 1000000`.  For `m=1,3,5,7,15,30030,510510` all three
+clauses are `True/True/True`.  For `m=1`, `E(w)=1.320323721...=2C_2`, so the
+first clause `1.31 < E(w)` holds with margin `0.0103`; this confirms that the
+`p=2` local factor is `2` and retracts the earlier false alarm that omitted it.
+
 This audit verifies the Lean algebraic cores and the reproducibility of the
 numerical parity data.  It does **not** verify the paper-level parity-constant
 formula in Lean, nor the correction-domination conjecture, nor `H3`, nor
