@@ -380,6 +380,31 @@ Si se quiere Goldbach incondicional en Lean, falta formalizar `H1`/`H2`
 (Ramaré).  Es un proyecto separado, pero la reducción ya sería un avance
 verificado.
 
+### 6.2 Auditoría de Mathlib (2026-12-09)
+
+Se revisó el Mathlib pinneado (`leanprover/lean4:v4.33.1`) para la parte
+analítica de la fórmula (1.1).  Resultado:
+
+* **No hay PNT ni Mertens en Mathlib.**  No existe `∑ μ(n)/n → 0`,
+  `∑ μ(n) log n/n → -1`, ni cotas de la función de Mertens.  El único
+  “Mertens” es el lema de Dedekind–Mertens de contenido de polinomios.
+* **Sí hay** productos de Euler (`EulerProduct.Basic`,
+  `IsMultiplicative.eulerProduct*`), `ArithmeticFunction.μ/ζ`, inversión de
+  Möbius, convolución con `ζ`, convergencia dominada de Tannery
+  (`tendsto_tsum_of_dominated_convergence`), y cotas explícitas de Chebyshev
+  (`Chebyshev.theta_le_log4_mul_x`, `psi_le`, `theta_ge`, etc.).
+* **No hay** PNT (`ψ ~ x`, `π ~ x/log x`); sólo cotas tipo Chebyshev.
+* La identidad `1/φ(d) = (1/d)∑_{e|d} μ(e)^2/φ(e)` no está empaquetada, pero
+  es una prueba corta con `moebius_sq`, `prodPrimeFactors_one_add_of_squarefree`
+  y `totient_mul_prod_primeFactors`.
+
+Consecuencia: la fórmula exacta (1.1) **no se puede probar en Lean sólo con
+Mathlib**; requiere PNT/Mertens, que no está formalizado.  Por eso la ruta `R2`
+toma `H1`/`H2` de Ramaré como hipótesis: evita el PNT y ya tiene la parte
+algebraica (factores locales) formalizada en `OneTurn/ParityConstant.lean`.
+La fórmula (1.1) queda como guía paper-level y como objetivo de una
+formalización futura del PNT, no como un paso bloqueante de la reducción.
+
 ---
 
 ## 7. Track B: one-turn / Chowla (activos verificados, no ruta principal)
