@@ -200,6 +200,47 @@ therefore use the log-derivative of the theta function, and the diagonal integra
 the product of two log-derivatives is the convolution of the two prime measures.  This
 is the Rankin--Selberg object of 3.4.
 
+## 3.7 Host-group averaging: the most concrete adaptation
+
+The GRH proof uses a host field
+
+```
+E = K(zeta_{q_1}),    Gal(E/K) = (Z/q_1 Z)^x,
+```
+
+with `q_1 = q_0 T`, where `T` is a power of 3 times a power of 2.  If `N | q_1`, the
+reduction map `(Z/q_1 Z)^x -> (Z/N Z)^x` is surjective, so every Dirichlet character
+modulo `N` inflates to a character of the host group.  This is verified in Lean:
+`OneTurn.inflateDirichlet_injective` (`OneTurn/HostGroup.lean`).
+
+The host group has order `f = T phi(q_0)`, which in the GRH proof is
+`~ x^{2+8 eps}`.  For `x = N = 2^k` this is much larger than `N`, so the **full
+odd-character family modulo N fits inside the host group**.  The chain length
+`m ~ sqrt(N)` satisfies the same local-loss budget `m^2 <= N` that produces the
+`x^{1/2}` error in the GRH proof.
+
+This suggests the following adaptation:
+
+1. choose the host field with `N | q_1`;
+2. run the theta-lift/covolume comparison for the **full family** of odd characters
+   modulo `N`, not just the powers of one fixed character;
+3. the character average then produces the Li--Liu moment `A_N`, not a single
+   character sum;
+4. the main-term cancellation and the `1/m` factor give the `N^{1/2+eps}` bound.
+
+The open points are:
+
+* Theorems A, B, C of the GRH proof are stated for a fixed cyclic family (the powers
+  of one character).  Extending the spanning/second-moment argument (Theorem B) to
+  the full odd-character group is the main technical obstacle.
+* The local data (ramified source forms, good forms, twists) depend on the character;
+  one needs them to vary uniformly over the family.
+* The main term of the covolume comparison must match the Li--Liu singular series,
+  not the one-variable prime sum.
+
+This is the most concrete route we have found because it reuses the verified GRH
+machinery instead of inventing a new theta lift from scratch.
+
 ## 4. Proposed bilinear statement (BSH)
 
 **Bilinear Stepanov Hypothesis (BSH).**  For every fixed `eps > 0` and every smooth
