@@ -393,8 +393,16 @@ siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
   propio archivo `R2` vale `12.45` en `D=1500`, `6.94` en `10^4`, `1.55` en
   `10^6`, `0.377` en `10^8` y `0.217` en `10^9`.  El umbral `10^9` está
   forzado por esas estimaciones; bajarlo a `1500` requiere cotas de Mertens
-  nuevas, no sólo recalibrar `H4`.  Por eso A′ no es un simple cambio de
-  constantes: es un proyecto analítico.
+  nuevas, no sólo recalibrar `H4`.
+
+  **Peor aún, la cota de transferencia falla incluso con valores exactos.**
+  Usando `A(y),V(y)` exactos hasta `3470` (no las cotas de Ramaré), para
+  `m=1` y `D=2000` se obtiene `H=1.32027882`, `err=0.3225375`; entonces
+  `1+err=1.3225375 > H`, falla por `0.00226`.  En `D=1500` sí se cumple
+  (`err=0.2745934`, margen `0.3210232`), pero en `D=2000` ya no.  Por tanto
+  A′ **no se puede bajar** con este método: el umbral `10^9` es real, no un
+  artefacto de las constantes.  La ruta principal debe ser B′ (dominación
+  directa) o el certificado `H3` por bloques, no A′.
 * **B′ (dominación directa):** probar la versión **restringida**
   `R(n,D(n))≤R_max(D(n))` para `50000<n≤3·10^8` (y el tail por separado), sin
   pasar por la cota uniforme de `B(x)`, usando cotas directas de `A(k;m)` y
