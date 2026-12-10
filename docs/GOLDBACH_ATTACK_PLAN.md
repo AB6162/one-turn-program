@@ -563,6 +563,32 @@ Plan:
 
 Es un track paralelo; no bloquea la ruta principal.
 
+### 8.1 Track D: R3 / Hardy–Littlewood (verificado 2026-12-09)
+
+El step `GoldbachConjecture.goldbach.R3.H1.R2.H2` fue probado el 2026-12-09
+(PR #200841).  Su enunciado es `S(n) ≥ 1.32` para todo `n` par positivo, con
+
+```
+S(n) = 1.3203236316 *
+  ∏_{p | n, p > 2} (p-1)/(p-2).
+```
+
+La prueba es correcta: cada factor es `>1`, el producto es `≥1`, y
+`1.3203236316 > 1.32`.  Es la parte fácil de la reducción `R3`:
+
+* `H1`: asintótica cuantitativa de Hardy–Littlewood
+  `|T(n) - n S(n)| ≤ n/100` para `n > 10^8`; en la nota del padre es
+  condicional a GRH + Ratios Conjecture `RC_D` (Gou–Wang–Xu).
+* `H2`: serie singular `S(n) ≥ 1.32`; **probado** (este step).
+* `H3`: chequeo finito `T(n) > 3n/10` para `50000 < n ≤ 10^8`; abierto.
+
+El step `H2` **no** ayuda a los gaps actuales de `R2`/`parity-constant`
+(`A(x;2)≤1/12`, primos medios, dominación de la corrección, tasa de Mertens):
+esos usan `S(n,D)`, no la serie singular de Hardy–Littlewood.  Pero es un
+ingrediente correcto del Track D, y si algún día se prueban `H1` (RC_D) y `H3`,
+la ruta `R3` sería una vía paralela a Goldbach.  Estado: Track D abierto,
+`H2` proved, `H1`/`H3` abiertos.
+
 ---
 
 ## 9. Go/no-go y falsación

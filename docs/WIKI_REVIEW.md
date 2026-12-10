@@ -239,6 +239,53 @@ analytic hypothesis (not proved in the wiki), but it is numerically consistent
 and the `R2` main is conditional on it, not vacuous.  The factor-2 repair
 proposed in the false-alarm note is unnecessary.
 
+### 1.5 The R3 singular-series step (2026-12-09)
+
+The step
+
+```
+GoldbachConjecture.goldbach.R3.H1.R2.H2
+```
+
+was proved on 2026-12-09 (PR #200841, file
+`proofs/GoldbachConjecture.goldbach.R3.H1.R2.H2.lean`).  Its statement is
+
+```lean
+def H2 : Prop :=
+  ∀ n : ℕ, 0 < n → Even n → (1.32 : ℝ) ≤ S n
+```
+
+where, in the parent module `R3.H1.R2`,
+
+```
+S n = 1.3203236316 *
+  ∏ p ∈ (range (n+1)).filter (p.Prime ∧ 2 < p ∧ p ∣ n),
+    ((p : ℝ) - 1) / ((p : ℝ) - 2).
+```
+
+The proof is 12 lines: every factor `(p-1)/(p-2)` is `> 1`, the empty product
+is `1`, hence `S n ≥ 1.3203236316 > 1.32`; `nlinarith` closes.  There is no
+`sorry` and the declaration is kernel-checked.  **The proof is correct.**
+
+What it does and does not help:
+
+* It is a necessary piece of the **R3/Hardy–Littlewood route**: the parent
+  reduction proves `R3.H1` (`T(n) > 3n/10` for even `n > 50000`) from a
+  quantitative Hardy–Littlewood asymptotic `H1`, the singular-series lower
+  bound `H2`, and a finite check `H3`.
+* It does **not** help the current `R2` bottlenecks: the Möbius-totient
+  `A(x;2) ≤ 1/12`, the middle-prime lemma, the correction-domination gap, or
+  the Mertens rate.  Those involve `S(n,D)`, not the Hardy–Littlewood singular
+  series.
+* The R3 route still needs its `H1` (quantitative Hardy–Littlewood with
+  `|T(n) - n S(n)| ≤ n/100` for `n > 10^8`, conditional on GRH plus the
+  Ratios Conjecture `RC_D` in the parent note) and its `H3` finite check
+  (`T(n) > 3n/10` for `50000 < n ≤ 10^8`).  The proved `H2` is the easy
+  piece; it does not close R3.
+
+Verdict: correct and useful as a **Track D** ingredient, but not a tool for
+the current `H3`/parity-constant gap.
+
 ---
 
 ## 2. The Liouville–Goldbach theorem
