@@ -139,11 +139,12 @@ lake env lean -j 1 -o OneTurn/HostGroup.olean OneTurn/HostGroup.lean
 lake env lean -j 1 -o OneTurn/ParityConstant.olean OneTurn/ParityConstant.lean
 lake env lean -j 1 -o OneTurn/TotientMoebius.olean OneTurn/TotientMoebius.lean
 lake env lean -j 1 -o OneTurn/LogProduct.olean OneTurn/LogProduct.lean
+lake env lean -j 1 -o OneTurn/SingularSeries.olean OneTurn/SingularSeries.lean
 ```
 
-All eleven exit with code `0` (only style warnings in `LiuLiuProjection.lean`
+All twelve exit with code `0` (only style warnings in `LiuLiuProjection.lean`
 and `HostGroup.lean`).  The `#print axioms` audit over the fifteen theorems
-listed above plus the seven new theorems again gives
+listed above plus the eight new theorems again gives
 
 ```
 [propext, Classical.choice, Quot.sound]
@@ -179,8 +180,17 @@ OneTurn.LogProduct.one_add_log_le_prod_primeFactors
 ```
 
 and proves the domination `1 + log d ≤ ∏_{p^a || d}(1 + a log p)` used to
-repair the referee's gap in Lemma 3.2 of the parity-constant note.  The
-`.olean` files were
+repair the referee's gap in Lemma 3.2 of the parity-constant note.
+
+The new file `OneTurn/SingularSeries.lean` contains
+
+```
+OneTurn.SingularSeries.singular_series_ge
+```
+
+and independently verifies the content of the LTS step
+`GoldbachConjecture.goldbach.R3.H1.R2.H2`: `1.32 ≤ S n` for positive even `n`,
+where `S n = 1.3203236316 * ∏_{p|n,p>2}(p-1)/(p-2)`.  The `.olean` files were
 placed in `.lake/build/lib/lean/OneTurn/` for the audit and are not committed.
 
 The numerical scripts of the companion repository `parity-constant` were also

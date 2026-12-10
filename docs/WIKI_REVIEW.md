@@ -265,7 +265,10 @@ S n = 1.3203236316 *
 
 The proof is 12 lines: every factor `(p-1)/(p-2)` is `> 1`, the empty product
 is `1`, hence `S n ≥ 1.3203236316 > 1.32`; `nlinarith` closes.  There is no
-`sorry` and the declaration is kernel-checked.  **The proof is correct.**
+`sorry` and the declaration is kernel-checked.  **The proof is correct.**  We
+also reproduced it independently in `OneTurn/SingularSeries.lean`
+(`OneTurn.SingularSeries.singular_series_ge`), which compiles with axioms
+`[propext, Classical.choice, Quot.sound]`.
 
 What it does and does not help:
 
