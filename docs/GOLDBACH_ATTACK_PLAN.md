@@ -574,7 +574,9 @@ S(n) = 1.3203236316 *
 ```
 
 La prueba es correcta: cada factor es `>1`, el producto es `≥1`, y
-`1.3203236316 > 1.32`.  Es la parte fácil de la reducción `R3`:
+`1.3203236316 > 1.32`.  Reproducida independientemente en
+`OneTurn/SingularSeries.lean` (`OneTurn.SingularSeries.singular_series_ge`),
+con axiomas estándar.  Es la parte fácil de la reducción `R3`:
 
 * `H1`: asintótica cuantitativa de Hardy–Littlewood
   `|T(n) - n S(n)| ≤ n/100` para `n > 10^8`; en la nota del padre es
