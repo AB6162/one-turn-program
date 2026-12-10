@@ -242,8 +242,23 @@ El informe completo está en `docs/PARITY_CONSTANT_ERRATA.md`.  Resumen:
   \(11\le p\le\sqrt D\) no está cubierto, y los cross terms small–middle no
   están cubiertos.
 
-Consecuencia: la ruta `parity-constant` **no prueba `H3`**; es una colección de
-identidades exactas, escaneos numéricos y lemas parciales.  `H3` sigue abierto.
+**Progreso nuevo (2026-12-10):** `docs/MIDDLE_PRIME_RECURSION.md` da una
+recursión exacta que elimina la condición `p∤f` y ataca el rango
+`11≤p≤√D` que el referee marcó como no cubierto:
+
+```
+A(x;pn) = A(x;n) + (1/(p-1)) A(x/p;pn),
+C(x;pn) = C(x;n) + (1/(p-1)) (log p A(x/p;pn) + C(x/p;pn)).
+```
+
+Iterándola, el término de primo medio se reduce a argumentos más pequeños
+`D/p^j`; el input que queda es la cota uniforme de las sumas `p`-free
+(`A(x;2)≤1/12` es el caso `n=2`, verificado numéricamente hasta `10^9`).  La
+identidad está verificada numéricamente a `1e-16`; falta formalizarla en Lean.
+
+Consecuencia: la ruta `parity-constant` **no prueba `H3`** todavía; es una
+colección de identidades exactas, escaneos numéricos y lemas parciales.  `H3`
+sigue abierto.
 La conjetura restringida a \(D=D(n)\), \(50000<n\le3\cdot10^8\), sigue siendo
 numérica y no refutada; el tail \(n>3\cdot10^8\) queda abierto.
 

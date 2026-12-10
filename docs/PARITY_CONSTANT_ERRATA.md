@@ -221,3 +221,15 @@ imply (5.9), even if proved.
 * The other referee gaps remain open: (5.5) for general `n`, the restricted
   correction-domination conjecture for `n>3·10^8`, the `p≤√D` range, and the
   small–middle cross terms (`{3,11}` etc.).
+* **New exact recursion for the `p <= sqrt D` gap.**
+  `docs/MIDDLE_PRIME_RECURSION.md` proves (paper level, numerically checked to
+  `1e-16`) the identities
+  ```
+  A(x;pn) = A(x;n) + (1/(p-1)) A(x/p;pn),
+  C(x;pn) = C(x;n) + (1/(p-1)) (log p A(x/p;pn) + C(x/p;pn)).
+  ```
+  Iterating removes the `p`-coprimality condition and reduces the missing
+  `11 <= p <= sqrt D` range to smaller arguments `D/p^j`.  The remaining hard
+  input is the uniform bound on the `p`-free sums (`A(x;2) <= 1/12` is the
+  `n=2` case, numerically checked to `10^9`).  Lean formalization of the
+  recursion is pending.
