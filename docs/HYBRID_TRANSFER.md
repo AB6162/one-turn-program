@@ -192,13 +192,14 @@ H_m(D) = sum_{d<=D} g_m(d) H_1(D/d),
 Err_m(D;T) <= sum_{d<=D} g_m(d) Err_1(D/d;T),
 ```
 
-where `T = log D`.  Therefore, if the **master inequality**
+where `T = log D`.  The correct target is the **weighted master inequality**
 
 ```
-Err_1(X;T) <= c (H_1(X) - 1)       for all X <= D,  T = log D,   (M)
+sum_{d<=D} g_m(d) Err_1(D/d;T)
+  <= c sum_{d<=D} g_m(d)(H_1(D/d)-1)                         (M_w)
 ```
 
-holds with a constant `c < 1`, then
+for every `m` and some `c < 1`.  If (M_w) holds, then
 
 ```
 Err_m(D;T) <= c sum_{d<=D} g_m(d)(H_1(D/d)-1)
@@ -207,13 +208,14 @@ Err_m(D;T) <= c sum_{d<=D} g_m(d)(H_1(D/d)-1)
 ```
 
 because `G_m(D) = sum_{d<=D} g_m(d) >= 1`.  Hence HTL for **all** `m` follows
-from the single `m=1` master inequality (M).
+from (M_w).
 
-This replaces the vague “monotonicity in `m`” by an exact structural lemma.
-The remaining analytic input is (M): a one-dimensional inequality for the
-`m=1` function, with the exact `A,V` table and the Ramaré bounds.
+For `m=1`, `g_1(1)=1` and `g_1(d)=0` for `d>1`, so (M_w) is exactly the
+`m=1` HTL at `X=D`.  For `m>1`, the weights `g_m(d)` decay geometrically and
+the numerical HTL ratios are small (`0.048` for `m=3`, `0.042` for `m=15`,
+`0.051` for `m=30030` at `D=10^6`).
 
-The `m=1` data at `D=5000,...,50000` give ratios `0.51,...,0.70`, so (M) is
-numerically true at `X=D`.  The subtlety is that (M) is needed for `X=D/d < D`
-with `T=log D`; the exact table up to `Y0` and the geometric decay of `g_m(d)`
-must absorb the `T/log X` factor.  This is the next proof target.
+The **unweighted** inequality `Err_1(X;T)<=c(H_1(X)-1)` for all `X<=D` would
+be too strong: for fixed `X` and `D→∞`, the factor `T/log X` grows.  The
+weighted form (M_w) is the right target; the decay of `g_m(d)` absorbs that
+growth.  This is the remaining analytic input.
