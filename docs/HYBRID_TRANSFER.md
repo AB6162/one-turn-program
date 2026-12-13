@@ -309,10 +309,16 @@ function; the numerical margin is comfortable (`I log^2 R <= 0.83`).
 ### 8.2 A safer split: scan to `10^8` and a weaker interval bound
 
 A stronger computational certificate is obtained by extending the convolution
-scan to `N = 10^8` (the C# implementation `hybrid_scan.cs` uses the same
-Dirichlet convolution; the `N=10^6` run reproduces the Python maximum
-`0.39021529...` at `D=5616`).  If the `10^8` scan confirms the same maximum,
-then only `D > 10^8` remains for the analytic tail.
+scan to `N = 10^8`.  The C# implementation `hybrid_scan.cs` (same Dirichlet
+convolution) completed in `46` seconds and gives
+
+```
+N=100000000  max ratio 0.39021529192185384  at D=5616.
+```
+
+This is **identical** to the `N=10^6` maximum: no later spike up to `10^8`.
+The finite range `5000 <= D <= 10^8` is therefore covered by the scan, and only
+`D > 10^8` remains for the analytic tail.
 
 For `D > 10^8`, `R = D/5000 > 20000`.  At `R=20000` the numerical value is
 `I(R) log^2 R = 0.094`, and it decreases.  Therefore the much weaker interval
