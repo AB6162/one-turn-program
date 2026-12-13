@@ -16,6 +16,8 @@
 > no vacua.  El plan mantiene `R2`/`parity-constant` como ruta principal, con
 > la corrección de la tasa de Mertens (§4.1) y las rutas A′/B′.
 
+> **Revisión 2026-12-12:** el repo `openai/math` (`history.md`, `CONTENTS.md`, Lean docs 007/003/384/383/013) fue revisado a fondo.  No da un input directo, explícito y uniforme para Goldbach ni para `H3`: Chowla 007 es de shifts fijos; la quasi-RH 003 es cualitativa y sin constantes explícitas; la ERH 384 es para Dedekind/Hecke/Artin, no para el operador espectral de Li–Liu; abc/Vojta 383 no tienen implicación conocida a Goldbach; 013 es Ostmann inverso.  Detalle en `docs/OPENAI_MATH_REVIEW.md`.  El plan principal sigue.
+
 ---
 
 ## 0. Auditoría: qué hay realmente
