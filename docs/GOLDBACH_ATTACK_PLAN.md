@@ -421,6 +421,8 @@ Todos los ratios son `<1`; el peor es `0.6999` en `D=5500` con `Y0=5000`.
 Con `Y0=3470` el peor era `0.8496` en `D=3500`; extender el certificado a
 `5000` elimina los picos.
 
+Detalle completo y estrategia de prueba: `docs/HYBRID_TRANSFER.md`.
+
 **Lema HTL (target):** para todo `m≥1` y `D≥Y0`,
 
 ```
