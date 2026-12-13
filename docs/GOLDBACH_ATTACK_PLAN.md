@@ -433,6 +433,15 @@ convolución, `Err_m(D;T) ≤ ∑_{d≤D} g_m(d) Err_1(D/d;T)` y
 sin pesos para todo `X≤D` sería demasiado fuerte (`T/log X` crece con `D`);
 la forma ponderada es la correcta.  Detalle en `docs/HYBRID_TRANSFER.md` §7.
 
+**Reducción del caso `m=1` a una cota positiva de masa:** con
+`I(R)=∑_{R<r≤2R}|h_1(r)|`, la evidencia numérica da `I(R)≤1/log²R` para
+`R≥200` (`I(200)log²200≈0.831`, decreciente).  Con esa cota, el sumatorio
+diádico del error da `0.296` en `D=10^6`, `0.285` en `10^8`, `0.168` en
+`10^12`, `0.256` en `10^20`, todos por debajo del margen `0.3203`.  El scan
+por convolución cubre `5000≤D≤10^6` con máximo `0.3902`.  Por tanto el HTL de
+`m=1` se reduce a la cota positiva `I(R)≤1/log²R` (`R≥200`), mucho más
+concreta que la tasa de Mertens.  Detalle en `docs/HYBRID_TRANSFER.md` §8.1.
+
 **Lema HTL (target):** para todo `m≥1` y `D≥Y0`,
 
 ```
