@@ -140,3 +140,70 @@ middle-prime/cross-term gaps for the tail `D >= 5000`.  It does not need the
 strong Mertens rate.  The price is the finite range `D < 5000`, which is a
 large but finite computation.  This is currently the shortest visible path to
 `H3`.
+
+## 7. Exact monotonicity in `m`: the convolution identity
+
+The numerical monotonicity in `m` is not an accident; it is an exact
+convolution identity.
+
+Let `h_1` be the case `m=1`, and define a multiplicative function `g_m` by
+
+```
+g_m(1) = 1,
+g_m(p^a) = 1/(p-1)^a     if p is odd and p | m,
+g_m(p^a) = 0             otherwise (p=2 or p ∤ m, a >= 1).
+```
+
+All values of `g_m` are nonnegative.  Then
+
+```
+h_m = h_1 * g_m.                                           (C)
+```
+
+Proof at prime powers.  For `p | m` odd, the local generating functions are
+
+```
+H_1,p(t) = 1 - t/((p-1)(p-t)),
+H_m,p(t) = 1 + t/(p-t) = p/(p-t),
+G_m,p(t) = 1/(1 - t/(p-1)).
+```
+
+Their product is `H_m,p(t)`, so the local convolution matches at every
+`p^a`.  For `p=2` or `p ∤ m`, `g_m(p^a)=0` for `a>=1`, so the convolution is
+just `h_1(p^a)=h_m(p^a)`.  By `IsMultiplicative.eq_iff_eq_on_prime_powers`,
+(C) holds.  A numerical check for `m=3,15,30030` and `D=200` gives
+`H_m(D) - (h_1*g_m)(D) < 2e-15`.
+
+Consequences:
+
+```
+H_m(D) = sum_{d<=D} g_m(d) H_1(D/d),
+|h_m(r)| <= sum_{d|r} g_m(d) |h_1(r/d)|,
+Err_m(D;T) <= sum_{d<=D} g_m(d) Err_1(D/d;T),
+```
+
+where `T = log D`.  Therefore, if the **master inequality**
+
+```
+Err_1(X;T) <= c (H_1(X) - 1)       for all X <= D,  T = log D,   (M)
+```
+
+holds with a constant `c < 1`, then
+
+```
+Err_m(D;T) <= c sum_{d<=D} g_m(d)(H_1(D/d)-1)
+           = c (H_m(D) - G_m(D))
+           <= c (H_m(D)-1),
+```
+
+because `G_m(D) = sum_{d<=D} g_m(d) >= 1`.  Hence HTL for **all** `m` follows
+from the single `m=1` master inequality (M).
+
+This replaces the vague “monotonicity in `m`” by an exact structural lemma.
+The remaining analytic input is (M): a one-dimensional inequality for the
+`m=1` function, with the exact `A,V` table and the Ramaré bounds.
+
+The `m=1` data at `D=5000,...,50000` give ratios `0.51,...,0.70`, so (M) is
+numerically true at `X=D`.  The subtlety is that (M) is needed for `X=D/d < D`
+with `T=log D`; the exact table up to `Y0` and the geometric decay of `g_m(d)`
+must absorb the `T/log X` factor.  This is the next proof target.
