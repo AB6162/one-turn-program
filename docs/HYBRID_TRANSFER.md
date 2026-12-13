@@ -305,3 +305,32 @@ problem: `a(r)=|h_1(r)|` is nonnegative and multiplicative, with
 The remaining task is to prove (I) for all `R >= 200`.  This is a
 Selberg--Delange / Dirichlet-hyperbola estimate for a positive multiplicative
 function; the numerical margin is comfortable (`I log^2 R <= 0.83`).
+
+### 8.2 A safer split: scan to `10^8` and a weaker interval bound
+
+A stronger computational certificate is obtained by extending the convolution
+scan to `N = 10^8` (the C# implementation `hybrid_scan.cs` uses the same
+Dirichlet convolution; the `N=10^6` run reproduces the Python maximum
+`0.39021529...` at `D=5616`).  If the `10^8` scan confirms the same maximum,
+then only `D > 10^8` remains for the analytic tail.
+
+For `D > 10^8`, `R = D/5000 > 20000`.  At `R=20000` the numerical value is
+`I(R) log^2 R = 0.094`, and it decreases.  Therefore the much weaker interval
+bound
+
+```
+I(R) <= 0.2 / log^2 R        for R >= 20000                 (I')
+```
+
+has a factor-two numerical margin.  With `C=0.2` the dyadic bound for the
+`m=1` error is about `0.06` at `D=10^8`, far below the `0.3203` margin.
+
+So the practical proof architecture is:
+
+1. scan `5000 <= D <= 10^8` (finite, C# convolution);
+2. prove the positive interval estimate (I') for `R >= 20000`;
+3. combine with the exact `A,V` table and the `H1/H2` bounds.
+
+This avoids the sharp `C=1` constant and makes the remaining analytic lemma
+(Selberg--Delange for the positive multiplicative function `a`) more
+tractable.
