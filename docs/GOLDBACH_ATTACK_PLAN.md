@@ -403,23 +403,19 @@ siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
 La cota de transferencia del `R2` usa las cotas `H1/H2` para todo `y`.  Si se
 usan `A(y),V(y)` **exactos** hasta un cutoff `Y0` y las cotas `H1/H2` sólo para
 `y>Y0`, el error baja y la desigualdad de transferencia se cumple para
-`D≥Y0`.  Evidencia numérica para `m=1`:
+`D≥Y0`.  Evidencia numérica (scan completo `scripts/hybrid_scan.py 1000000`): para
+`m=1`, `Y0=5000`, `A,V` exactos hasta `5000` y cotas `H1/H2` por encima, el
+máximo de `err/(H-1)` sobre `5000≤D≤10^6` es
 
-| `Y0` | `D` | ratio `err/(H-1)` |
-|---:|---:|---:|
-| 3470 | 3500 | 0.8496 |
-| 5000 | 5000 | 0.5124 |
-| 5000 | 5500 | 0.6999 |
-| 5000 | 6000 | 0.5986 |
-| 5000 | 8000 | 0.6176 |
-| 5000 | 10000 | 0.5121 |
-| 5000 | 15000 | 0.4746 |
-| 5000 | 30000 | 0.4122 |
-| 5000 | 50000 | 0.3773 |
+```
+0.3902152818...   en D = 5616.
+```
 
-Todos los ratios son `<1`; el peor es `0.6999` en `D=5500` con `Y0=5000`.
-Con `Y0=3470` el peor era `0.8496` en `D=3500`; extender el certificado a
-`5000` elimina los picos.
+Valores de control: `D=5000:0.0759`, `5500:0.2463`, `5616:0.3902`,
+`10000:0.1760`, `100000:0.1583`, `10^6:0.1120`.  La tabla preliminar
+(`0.5124`, `0.6999`, ...) venía de un código directo con una inconsistencia de
+normalización; el scan por convolución es la fuente autoritativa.  El margen
+es ahora `≈0.61`, no `0.30`.
 
 Detalle completo y estrategia de prueba: `docs/HYBRID_TRANSFER.md`.
 

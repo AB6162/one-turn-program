@@ -68,19 +68,29 @@ For `m=1` and `Y0=5000`, exact `A,V` up to `5000` and the Ramaré bounds above:
 
 | `D` | `Err~/(H-1)` | `1+Err~ < H` |
 |---:|---:|:---:|
-| 5000 | 0.5124 | yes |
-| 5500 | 0.6999 | yes |
-| 6000 | 0.5986 | yes |
-| 7000 | 0.6573 | yes |
-| 8000 | 0.6176 | yes |
-| 10000 | 0.5121 | yes |
-| 15000 | 0.4746 | yes |
-| 30000 | 0.4122 | yes |
-| 50000 | 0.3773 | yes |
+| 5000 | 0.0759 | yes |
+| 5500 | 0.2463 | yes |
+| 5616 | 0.3902 | yes |
+| 6000 | 0.2349 | yes |
+| 8000 | 0.2441 | yes |
+| 10000 | 0.1760 | yes |
+| 15000 | 0.2296 | yes |
+| 30000 | 0.2357 | yes |
+| 50000 | 0.1953 | yes |
+| 100000 | 0.1583 | yes |
+| 1000000 | 0.1120 | yes |
 
-With `Y0=3470` the worst ratio was `0.8496` at `D=3500`; extending the exact
-table to `5000` removes the spikes.  The worst observed in the table is
-`0.6999` at `D=5500`, so the margin is about `0.30`.
+The full scan `scripts/hybrid_scan.py 1000000` gives the maximum over
+`5000 <= D <= 10^6` as
+
+```
+max ratio 0.39021528... at D = 5616.
+```
+
+The earlier preliminary table (`0.5124, 0.6999, ...`) came from a direct code
+with a normalization inconsistency; the convolution scan is authoritative.
+The margin is now about `0.61`, not `0.30`.  This is numerical evidence, not a
+proof.
 
 ## 4. Proof strategy
 
