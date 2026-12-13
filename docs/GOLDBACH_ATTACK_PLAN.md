@@ -396,9 +396,50 @@ disponible** con la literatura actual.  El límite exacto y la descomposición
 siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
 `B(x)≤-1.254` hasta `10^9` es evidencia, no una prueba para todo `x`.
 
-### 4.2 Las tres rutas reales que quedan
+### 4.2 Las rutas reales que quedan
 
-* **A′ (extensión de `transfer_large`):** el archivo `R2` ya prueba la
+#### A″ (ruta principal): transferencia híbrida con `A,V` exactos
+
+La cota de transferencia del `R2` usa las cotas `H1/H2` para todo `y`.  Si se
+usan `A(y),V(y)` **exactos** hasta un cutoff `Y0` y las cotas `H1/H2` sólo para
+`y>Y0`, el error baja y la desigualdad de transferencia se cumple para
+`D≥Y0`.  Evidencia numérica para `m=1`:
+
+| `Y0` | `D` | ratio `err/(H-1)` |
+|---:|---:|---:|
+| 3470 | 3500 | 0.8496 |
+| 5000 | 5000 | 0.5124 |
+| 5000 | 5500 | 0.6999 |
+| 5000 | 6000 | 0.5986 |
+| 5000 | 8000 | 0.6176 |
+| 5000 | 10000 | 0.5121 |
+| 5000 | 15000 | 0.4746 |
+| 5000 | 30000 | 0.4122 |
+| 5000 | 50000 | 0.3773 |
+
+Todos los ratios son `<1`; el peor es `0.6999` en `D=5500` con `Y0=5000`.
+Con `Y0=3470` el peor era `0.8496` en `D=3500`; extender el certificado a
+`5000` elimina los picos.
+
+**Lema HTL (target):** para todo `m≥1` y `D≥Y0`,
+
+```
+1 + ∑_{r≤D} |h_m(r)| ( Ṽ(D/r) + log D · Ã(D/r) ) < ∑_{r≤D} h_m(r),
+```
+
+donde `Ã(y)=|A(y)|` para `y≤Y0` y la cota `H1` para `y>Y0`, y `Ṽ` es
+análogo con `H2`.  Si HTL vale, el argumento de `transfer_large` da
+`S(2m,D)<-1` para todo `D≥Y0`.  Entonces `H3` se reduce a:
+
+* chequeo finito `D<Y0` (scan/bloques),
+* HTL para `D≥Y0`.
+
+Esto **bypasea** la conjetura de dominación de la corrección y los gaps del
+referee para el tail: no necesitamos probar `R(n,D)≤R_max(D)` para `D≥Y0`.
+El problema restante es doble: (i) probar HTL para todo `m,D≥Y0`; (ii)
+certificar el rango finito `D<Y0`, que es una computación grande pero finita.
+
+* **A′ (subsumido por A″):** el archivo `R2` ya prueba la
   desigualdad de paridad para `D≥10^9` usando sólo `H1`/`H2` de Ramaré y `H4`.
   El escaneo cubre `n≤3·10^8`, que corresponde a `D≤1500`.  Si se extiende
   `transfer_large`/`H4` a `D≥1500` (o a un umbral `D_0` factible), `H3` queda
