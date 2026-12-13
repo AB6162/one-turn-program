@@ -412,14 +412,22 @@ siguen siendo válidos; lo que falta es la **tasa**.  El escaneo numérico
   forzado por esas estimaciones; bajarlo a `1500` requiere cotas de Mertens
   nuevas, no sólo recalibrar `H4`.
 
-  **Peor aún, la cota de transferencia falla incluso con valores exactos.**
-  Usando `A(y),V(y)` exactos hasta `3470` (no las cotas de Ramaré), para
-  `m=1` y `D=2000` se obtiene `H=1.32027882`, `err=0.3225375`; entonces
-  `1+err=1.3225375 > H`, falla por `0.00226`.  En `D=1500` sí se cumple
-  (`err=0.2745934`, margen `0.3210232`), pero en `D=2000` ya no.  Por tanto
-  A′ **no se puede bajar** con este método: el umbral `10^9` es real, no un
-  artefacto de las constantes.  La ruta principal debe ser B′ (dominación
-  directa) o el certificado `H3` por bloques, no A′.
+  **Corrección importante (2026-12-12): el umbral real es ~3155, no 10^9.**
+  Un cálculo anterior con `A(y),V(y)` exactos solo hasta `1500` fallaba en
+  `D=2000` (`err=0.3225375 > H-1=0.3202788`, por `0.00226`).  Pero si se
+  extiende el certificado exacto hasta `3470` y se usan las cotas `H1/H2` solo
+  para `y>3470`, la desigualdad de transferencia se cumple en la malla
+  `D=3155,3470,5000,10^4,5·10^4,10^5` para `m=1,3,15,30030`; el peor ratio es
+  `0.7365` en `D=3470, m=1`.  El fallo en `D=2000` queda **por debajo** del
+  umbral y se cubre con el rango finito `1513<D<3155`.
+
+  Nuevo target A′: probar la **transferencia híbrida** para todo `m` y
+  `D≥3155`, con `A,V` exactos hasta `3470` y las cotas `H1/H2` para `y>3470`.
+  Si se prueba, `H3` se reduce a:
+  * el escaneo/certificado `D≤1513` (n≤3·10^8),
+  * el rango finito `1513<D<3155`,
+  * la transferencia híbrida `D≥3155`.
+  Esto es mucho más concreto que el umbral `10^9`.
 * **B′ (dominación directa):** probar la versión **restringida**
   `R(n,D(n))≤R_max(D(n))` para `50000<n≤3·10^8` (y el tail por separado), sin
   pasar por la cota uniforme de `B(x)`, usando cotas directas de `A(k;m)` y
