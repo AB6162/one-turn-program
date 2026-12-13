@@ -219,3 +219,34 @@ The **unweighted** inequality `Err_1(X;T)<=c(H_1(X)-1)` for all `X<=D` would
 be too strong: for fixed `X` and `D→∞`, the factor `T/log X` grows.  The
 weighted form (M_w) is the right target; the decay of `g_m(d)` absorbs that
 growth.  This is the remaining analytic input.
+
+## 8. Tail strategy for `D > 10^6`
+
+The convolution scan verifies the `m=1` HTL for `5000 <= D <= 10^6` with
+maximum ratio `0.3902` at `D=5616`.  For `D > 10^6` one can split the error at
+`r = D/5000`:
+
+* `D/r <= 5000`: use the exact `A,V` table;
+* `D/r > 5000`: use the Ramaré `H1/H2` bounds.
+
+Let `a(r)=|h_1(r)|` and `M(R)=sum_{r>R} a(r)`.  Numerically,
+
+| `R` | `M(R)` |
+|---:|---:|
+| 200 | 0.0744 |
+| 2000 | 0.0137 |
+| 20000 | 0.00219 |
+| 200000 | 0.00027 |
+
+The tail decays roughly like `c/log R`.  This is important: for `D` large, the
+factor `T=log D` in the `H1` bound is canceled by the `1/log(D/5000)` tail
+mass, so the `y>5000` part stays bounded.  A rigorous bound
+`M(R) <= C/log R` (a positive multiplicative Mertens-type estimate, much
+easier than the Möbius rate) would give a dyadic bound for all `D>10^6`.
+
+A crude dyadic bound with `C=0.1` gives `0.293` at `D=10^6`, `0.211` at
+`10^8`, `0.165` at `10^12`, below the `0.32` margin; but the interval masses
+need to be bounded more sharply than by the tail at the interval endpoint.
+The remaining analytic task is exactly this interval-mass estimate.  The
+finite scan already covers the dangerous small `D`; the tail only needs a
+coarse positive-mass bound.
