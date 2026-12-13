@@ -423,6 +423,13 @@ Con `Y0=3470` el peor era `0.8496` en `D=3500`; extender el certificado a
 
 Detalle completo y estrategia de prueba: `docs/HYBRID_TRANSFER.md`.
 
+**Monotonía exacta en `m` (probada a nivel paper):** `h_m = h_1 * g_m` con
+`g_m≥0`, donde `g_m(p^a)=1/(p-1)^a` para `p|m` impar y `0` en otro caso.  Por
+convolución, `Err_m(D;T) ≤ ∑_{d≤D} g_m(d) Err_1(D/d;T)` y
+`H_m(D)=∑ g_m(d)H_1(D/d)`.  Por tanto HTL para todo `m` se sigue de la
+**desigualdad maestra** `Err_1(X;T) ≤ c(H_1(X)-1)` para `m=1`, `X≤D`,
+`T=log D`, con `c<1`.  Detalle en `docs/HYBRID_TRANSFER.md` §7.
+
 **Lema HTL (target):** para todo `m≥1` y `D≥Y0`,
 
 ```
