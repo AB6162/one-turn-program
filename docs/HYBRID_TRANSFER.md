@@ -250,3 +250,58 @@ need to be bounded more sharply than by the tail at the interval endpoint.
 The remaining analytic task is exactly this interval-mass estimate.  The
 finite scan already covers the dangerous small `D`; the tail only needs a
 coarse positive-mass bound.
+
+### 8.1 Sharper interval mass and the dyadic bound
+
+The crude tail bound is too lossy because it overcounts the same mass in every
+dyadic interval.  The right object is the **interval mass**
+
+```
+I(R) = A(2R) - A(R),    A(R) = sum_{r<=R} |h_1(r)|.
+```
+
+Numerically:
+
+| `R` | `I(R)` | `I(R) log^2 R` |
+|---:|---:|---:|
+| 200 | 0.02960 | 0.831 |
+| 1000 | 0.00924 | 0.441 |
+| 10000 | 0.001665 | 0.141 |
+| 100000 | 0.0002767 | 0.0367 |
+| 10^6 | 4.40e-5 | 0.0084 |
+
+The quantity `I(R) log^2 R` decreases; numerically
+
+```
+I(R) <= 1/log^2 R        for R >= 200.                    (I)
+```
+
+Assume (I).  Split the `m=1` error into dyadic intervals
+`y = D/r in [2^j, 2^{j+1})`, i.e. `r in (D/2^{j+1}, D/2^j]`.  On the
+`j`-th interval use:
+
+* the exact `A,V` table if `2^{j+1} <= 5000`;
+* the Ramaré `H1/H2` bounds otherwise;
+* the interval mass bound `I(D/2^{j+1}) <= 1/log^2(D/2^{j+1})`.
+
+A direct evaluation of this dyadic sum gives
+
+| `D` | dyadic bound with `C=1` |
+|---:|---:|
+| `10^6` | 0.296 |
+| `10^8` | 0.285 |
+| `10^12` | 0.168 |
+| `10^20` | 0.256 |
+
+All are below the margin `H_1(D)-1 = 0.3203...`.  The finite convolution scan
+already covers `5000 <= D <= 10^6` with maximum `0.3902`; the dyadic bound
+covers `D > 10^6`.
+
+Therefore the `m=1` HTL follows from the single positive interval estimate
+(I).  This is much weaker and more concrete than the original Mertens-rate
+problem: `a(r)=|h_1(r)|` is nonnegative and multiplicative, with
+`a(p)=1/(p-1)`.
+
+The remaining task is to prove (I) for all `R >= 200`.  This is a
+Selberg--Delange / Dirichlet-hyperbola estimate for a positive multiplicative
+function; the numerical margin is comfortable (`I log^2 R <= 0.83`).
